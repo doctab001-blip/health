@@ -354,27 +354,32 @@ tailwind.config = {
   .hx-stage{display:grid;overflow:hidden;touch-action:pan-y}
   .hx-slide{grid-area:1/1;min-width:0;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateX(24px);transition:opacity .5s ease,transform .5s ease,visibility 0s .5s}
   .hx-slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s ease,transform .5s ease}
-  .hx-badge{display:inline-block;padding:.2rem .7rem;border-radius:9999px;background:#e4efe7;color:#143026;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
-  .hx-h{color:#143026;font-size:1.7rem;font-weight:700;line-height:1.2;margin:.5rem 0 .6rem}
-  .hx-list{display:flex;flex-direction:column;gap:.5rem}
-  .hx-row{display:flex;align-items:center;gap:.7rem;padding:.65rem .8rem;border-radius:16px;background:#f7faf8;border:1px solid #e0ede5}
-  .hx-cmp{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.3rem .7rem;padding:.4rem .8rem;border-radius:14px;background:#f7faf8;border:1px solid #e0ede5}
-  .hx-ic{font-size:1.35rem}
-  .hx-t{display:block;font-weight:700;color:#143026;font-size:.95rem;line-height:1.3}
-  .hx-s{display:block;color:#57534e;font-size:.82rem;line-height:1.35}
-  .hx-note{display:block;color:#8c2318;font-size:.76rem;line-height:1.3;margin-top:.15rem}
-  .hx-mini{font-size:.8rem;color:#57534e;margin:.4rem 0}
+  .hx-photo{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/10;background:#e4efe7}
+  .hx-photo img{width:100%;height:100%;object-fit:cover}
+  .hx-badge{position:absolute;left:.7rem;bottom:.7rem;padding:.25rem .75rem;border-radius:9999px;background:rgba(255,255,255,.94);color:#143026;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .hx-h{color:#143026;font-size:1.7rem;font-weight:700;line-height:1.2;margin:.8rem 0 .6rem}
+  .hx-chip{padding:.35rem .8rem;border-radius:9999px;font-size:.85rem;font-weight:600;color:#143026}
+  .c-leaf{background:#e3f3e6}.c-sun{background:#fdf0d2}.c-berry{background:#f8e4ee}.c-sky{background:#e2eff8}
   .hx-cta{display:inline-flex;align-items:center;min-height:44px;padding:.5rem 1.25rem;border-radius:9999px;background:#143026;color:#fff;font-weight:600;font-size:.9rem}
   .hx-nav{min-width:44px;min-height:44px;border-radius:9999px;border:1px solid #d1e7da;color:#143026;font-size:1.5rem;line-height:1;background:#fff}
-  .hx-dots{order:0}
-  @media (max-width:480px){#hx{padding:1rem}.hx-dots{order:1;width:100%;justify-content:center}.hx-ic{display:none}.hx-h{font-size:1.4rem}}
   .hx-dot{width:28px;height:44px;display:flex;align-items:center;justify-content:center}
   .hx-dot span{width:10px;height:10px;border-radius:9999px;background:#cfdfd5;transition:all .3s}
-  .hx-dot[aria-current="true"] span{width:24px;background:#143026}
-  .hx-pill{display:flex;align-items:center;gap:.75rem;padding:.8rem 1rem;border-radius:18px;background:#fff;border:1px solid #d1e7da;transition:border-color .2s,box-shadow .2s}
-  .hx-pill:hover{border-color:#143026;box-shadow:0 6px 18px rgba(20,48,38,.1)}
+  .hx-dot[aria-current="true"] span{width:22px;background:#143026}
+  .hx-t{display:block;font-weight:700;color:#143026;font-size:.95rem;line-height:1.3;min-width:0;overflow-wrap:anywhere}
+  .hx-emo{font-size:1.7rem;line-height:1}
+  .hx-pill,.hx-tile{display:flex;min-width:0;border-radius:20px;border:1px solid rgba(20,48,38,.08);transition:transform .2s,box-shadow .2s}
+  .hx-pill{align-items:center;gap:.7rem;padding:.9rem 1rem}
+  .hx-tile{flex-direction:column;align-items:center;text-align:center;gap:.5rem;padding:1rem .6rem}
+  .hx-pill:hover,.hx-tile:hover,.ph-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(20,48,38,.14)}
+  .ph-card{position:relative;display:block;height:15rem;border-radius:24px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+  .ph-card img{width:100%;height:100%;object-fit:cover}
+  .ph-cap{position:absolute;left:.8rem;bottom:.8rem;right:.8rem;width:max-content;max-width:calc(100% - 1.6rem);padding:.6rem 1rem;border-radius:16px;background:rgba(255,255,255,.94)}
+  .ph-t{display:block;font-weight:700;color:#143026;font-size:1.05rem;line-height:1.25}
+  .ph-s{display:block;color:#57534e;font-size:.82rem}
+  .pg-banner{width:100%;height:clamp(9rem,22vw,15rem);object-fit:cover;border-radius:24px;margin-bottom:1.25rem}
+  @media (max-width:480px){#hx{padding:1rem}.hx-pill{flex-direction:column;text-align:center;gap:.4rem;padding:.8rem .5rem}.hx-h{font-size:1.4rem}}
   @media (prefers-reduced-motion:reduce){.hx-slide,.hx-slide.on{transition:none;transform:none}}
-  @media print{#hx{display:none!important}}
+  @media print{#hx,.pg-banner{display:none!important}}
   .wl-picked{border-color:#1f4a3e!important;background:#e4efe7!important;box-shadow:inset 0 0 0 2px #1f4a3e}
   .wl-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.2rem;text-align:center}
   .wl-week li{display:flex;flex-direction:column;gap:.2rem;padding:.5rem .1rem;border-radius:12px;background:#f3f1ec;font-size:.72rem;min-width:0;overflow:hidden;color:#26312d}
@@ -531,65 +536,59 @@ tailwind.config = {
 
 <!-- HOME -->
 <section id="view-home" class="view">
-  <div class="grid lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-10 items-center">
-    <div class="min-w-0">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-100 text-[#143026] text-xs font-semibold tracking-wider uppercase mb-5">
-        A free guide · no ads · no payment
-      </div>
-      <h1 class="text-4xl sm:text-5xl font-bold leading-[1.12] text-[#143026]">
-        Natural options for your health, read alongside modern evidence.
-      </h1>
-      <p class="mt-5 text-stone-700 text-base sm:text-lg leading-relaxed">
-        Look up a condition, a food or a herb. See what Dr. Sebi, Arnold Ehret, Dr. Robert Morse, Max Gerson, Barbara O'Neill and Bernard Jensen taught, in their own names, and what clinical science says today.
-      </p>
-      <div class="mt-7 grid sm:grid-cols-2 gap-3">
-        <a class="hx-pill" href="#conditions"><span aria-hidden="true" class="text-2xl">🩺</span><span><span class="hx-t">Find a condition</span><span class="hx-s">Remedies with evidence grades</span></span></a>
-        <a class="hx-pill" href="#plan"><span aria-hidden="true" class="text-2xl">📋</span><span><span class="hx-t">Build my plan</span><span class="hx-s">A daily protocol with safety checks</span></span></a>
-        <a class="hx-pill" href="#wellness"><span aria-hidden="true" class="text-2xl">🌿</span><span><span class="hx-t">Senior Wellness</span><span class="hx-s">Bones, balance and meals</span></span></a>
-        <a class="hx-pill" href="#terrain"><span aria-hidden="true" class="text-2xl">⚖️</span><span><span class="hx-t">Compare Practitioners</span><span class="hx-s">What each taught, side by side</span></span></a>
-      </div>
-      <p class="mt-4 text-sm"><a class="underline font-semibold text-[#143026]" href="#protocols">Explore Complex Protocols</a></p>
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-6">
+    <div class="min-w-0 lg:col-start-1 lg:row-start-1 lg:self-end">
+      <p class="inline-block px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-100 text-[#143026] text-xs font-semibold tracking-wider uppercase mb-5">A free guide · no ads · no payment</p>
+      <h1 class="text-4xl sm:text-5xl xl:text-6xl font-bold leading-[1.12] text-[#143026]">Healthy food. Gentle habits. Honest evidence.</h1>
+      <p class="mt-4 text-stone-700 text-lg">Herbs, foods and daily routines, checked against modern science.</p>
     </div>
 
-    <div class="bg-white rounded-3xl shadow-lg border border-emerald-100 p-6 min-w-0" id="hx" role="region" aria-roledescription="carousel" aria-label="Highlights of the atlas">
+    <div class="bg-white rounded-3xl shadow-lg border border-emerald-100 p-6 min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-center" id="hx" role="region" aria-roledescription="carousel" aria-label="Highlights of the atlas">
       <div class="hx-stage" id="hxStage">
-        <div class="hx-slide on" id="hx0" role="group" aria-roledescription="slide" aria-label="Condition and herb explorer">
-          <p><span class="hx-badge">Evidence + tradition</span></p>
-          <h2 class="hx-h">Condition &amp; Herb Explorer</h2>
-          <ul class="hx-list"><li class="hx-row"><span class="hx-ic" aria-hidden="true">🌿</span><span class="grow min-w-0"><span class="hx-t">Turmeric &amp; black pepper</span><span class="hx-s">Traditional: joint comfort and inflammation</span><span class="block mt-1"><span class="ev ev-limited">Limited</span></span><span class="hx-note">Concentrated extracts: rare liver injury, blood-thinner risk</span></span></li><li class="hx-row"><span class="hx-ic" aria-hidden="true">🌱</span><span class="grow min-w-0"><span class="hx-t">Ashwagandha</span><span class="hx-s">Traditional: stress, calm and sleep</span><span class="block mt-1"><span class="ev ev-limited">Limited</span></span><span class="hx-note">Avoid in pregnancy and thyroid disease; rare liver injury</span></span></li><li class="hx-row"><span class="hx-ic" aria-hidden="true">🌺</span><span class="grow min-w-0"><span class="hx-t">Hibiscus tea &amp; magnesium</span><span class="hx-s">Blood pressure support, a small effect</span><span class="block mt-1"><span class="ev ev-some">Some support</span></span><span class="hx-note">Ask first with blood-pressure medicines or kidney disease</span></span></li></ul>
-          <div class="mt-auto pt-4 flex flex-wrap items-center gap-3"><a class="hx-cta" href="#conditions">Explore All Conditions →</a></div>
+        <div class="hx-slide on" id="hx0" role="group" aria-roledescription="slide" aria-label="Conditions &amp; Herbs">
+          <div class="hx-photo"><img src="images/home/superfoods.webp" alt="Greens, turmeric, seeds, berries and avocado in bowls" width="1100" height="690"><span class="hx-badge">Evidence + tradition</span></div>
+          <h2 class="hx-h">Conditions &amp; Herbs</h2>
+          <ul class="flex flex-wrap gap-2"><li class="hx-chip c-sun"><span aria-hidden="true">🌿</span> <span>Turmeric</span></li><li class="hx-chip c-leaf"><span aria-hidden="true">🌱</span> <span>Ashwagandha</span></li><li class="hx-chip c-berry"><span aria-hidden="true">🌺</span> <span>Hibiscus</span></li></ul>
+          <div class="mt-auto pt-4"><a class="hx-cta" href="#conditions">Explore All Conditions →</a></div>
         </div>
-<div class="hx-slide" id="hx1" role="group" aria-roledescription="slide" aria-label="My personal healing plan">
-          <p><span class="hx-badge">Custom daily protocol</span></p>
-          <h2 class="hx-h">My Personal Healing Plan</h2>
-          <p class="hx-mini" id="hxPlanNote">Preview: tap to try ticking a day</p><ul class="hx-list"><li><label class="hx-row cursor-pointer"><input type="checkbox" class="!w-6 !h-6 shrink-0"><span class="grow min-w-0"><span class="hx-t">Morning light &amp; hydration anchor</span><span class="hx-s">Start the day with daylight and water</span></span><span class="hx-ic" aria-hidden="true">🌅</span></label></li><li><label class="hx-row cursor-pointer"><input type="checkbox" class="!w-6 !h-6 shrink-0"><span class="grow min-w-0"><span class="hx-t">Herb choices &amp; safety interaction check</span><span class="hx-s">Flags clashes with your medicines and conditions</span></span><span class="hx-ic" aria-hidden="true">🛡️</span></label></li><li><label class="hx-row cursor-pointer"><input type="checkbox" class="!w-6 !h-6 shrink-0"><span class="grow min-w-0"><span class="hx-t">Daily symptom &amp; habit tracker</span><span class="hx-s">Note how you feel and what you did</span></span><span class="hx-ic" aria-hidden="true">📈</span></label></li></ul>
-          <div class="mt-auto pt-4 flex flex-wrap items-center gap-3"><a class="hx-cta" href="#plan">Build or Open My Plan →</a></div>
+<div class="hx-slide" id="hx1" role="group" aria-roledescription="slide" aria-label="My Healing Plan">
+          <div class="hx-photo"><img src="images/home/berry-chia.webp" alt="A glass of berry chia pudding topped with almonds" width="1100" height="690"><span class="hx-badge">Custom daily protocol</span></div>
+          <h2 class="hx-h">My Healing Plan</h2>
+          <ul class="flex flex-wrap gap-2"><li class="hx-chip c-sun"><span aria-hidden="true">🌅</span> <span>Morning routine</span></li><li class="hx-chip c-sky"><span aria-hidden="true">🛡️</span> <span>Safety check</span></li><li class="hx-chip c-leaf"><span aria-hidden="true">📈</span> <span>Daily tracker</span></li></ul>
+          <div class="mt-auto pt-4"><a class="hx-cta" href="#plan">Build or Open My Plan →</a></div>
         </div>
-<div class="hx-slide" id="hx2" role="group" aria-roledescription="slide" aria-label="Senior bone and natural rhythm">
-          <p><span class="hx-badge">For parents &amp; older adults</span></p>
-          <h2 class="hx-h">Senior Bone &amp; Natural Rhythm</h2>
-          <ul class="hx-list"><li class="hx-row"><span class="hx-ic" aria-hidden="true">🌞</span><span class="grow min-w-0"><span class="hx-t">7:00 AM · Morning sun &amp; soaked methi</span><span class="hx-s">Gentle breathing to start</span></span></li><li class="hx-row"><span class="hx-ic" aria-hidden="true">🦴</span><span class="grow min-w-0"><span class="hx-t">10:30 AM · 15-minute home bone routine</span><span class="hx-s">Seated and supported movements</span></span></li><li class="hx-row"><span class="hx-ic" aria-hidden="true">🍲</span><span class="grow min-w-0"><span class="hx-t">1:30 PM · Indian DASH meals &amp; calcium</span><span class="hx-s">Dal, greens, dahi and a short walk</span></span></li></ul><p class="hx-mini">With English &amp; Hindi read-aloud</p>
-          <div class="mt-auto pt-4 flex flex-wrap items-center gap-3"><a class="hx-cta" href="#wellness">Open Senior Wellness Plan →</a></div>
-        </div>
-<div class="hx-slide" id="hx3" role="group" aria-roledescription="slide" aria-label="Compare practitioners and protocols">
-          <p><span class="hx-badge">Side-by-side analysis</span></p>
-          <h2 class="hx-h">Compare Practitioners &amp; Protocols</h2>
-          <ul class="hx-list"><li class="hx-cmp"><span><span class="hx-t">Dr. Sebi</span><span class="hx-s">Alkaline, mucus-free foods</span></span><span class="ev ev-none">Unsupported</span></li><li class="hx-cmp"><span><span class="hx-t">Max Gerson</span><span class="hx-s">Juices and coffee enemas</span></span><span class="ev ev-harm">Safety concern</span></li><li class="hx-cmp"><span><span class="hx-t">Barbara O’Neill</span><span class="hx-s">Lifestyle advice and cure claims</span></span><span class="ev ev-harm">Safety concern</span></li><li class="hx-cmp"><span><span class="hx-t">Ayurveda</span><span class="hx-s">Traditional herbs and routines</span></span><span class="ev ev-limited">Limited</span></li><li class="hx-cmp"><span><span class="hx-t">DASH diet</span><span class="hx-s">Clinical eating pattern</span></span><span class="ev ev-some">Some support</span></li></ul><p class="hx-mini">Barbara O’Neill is banned from providing health services in New South Wales.</p>
-          <div class="mt-auto pt-4 flex flex-wrap items-center gap-3"><a class="hx-cta" href="#terrain">Compare Protocols →</a><a class="underline text-sm font-semibold text-[#143026]" href="#database">Food &amp; herb database</a></div>
+<div class="hx-slide" id="hx2" role="group" aria-roledescription="slide" aria-label="Senior Bone Care">
+          <div class="hx-photo"><img src="images/home/bone-foods.webp" alt="Milk, cheese, salmon, spinach and grains, foods for bones" width="1100" height="690"><span class="hx-badge">For parents &amp; older adults</span></div>
+          <h2 class="hx-h">Senior Bone Care</h2>
+          <ul class="flex flex-wrap gap-2"><li class="hx-chip c-sun"><span aria-hidden="true">🌞</span> <span>7:00 Sun &amp; methi</span></li><li class="hx-chip c-sky"><span aria-hidden="true">🦴</span> <span>10:30 Exercise</span></li><li class="hx-chip c-leaf"><span aria-hidden="true">🍲</span> <span>1:30 Bone-friendly meals</span></li></ul>
+          <div class="mt-auto pt-4"><a class="hx-cta" href="#wellness">Open Senior Wellness Plan →</a></div>
         </div>
       </div>
-      <div class="flex flex-wrap items-center justify-between gap-1 mt-4 pt-3 border-t border-emerald-100" dir="ltr">
+      <div class="flex items-center justify-between gap-1 mt-3" dir="ltr">
         <button type="button" class="hx-nav" id="hxPrev" aria-label="Previous slide">‹</button>
-        <div class="hx-dots flex items-center"><button type="button" class="hx-dot" data-hx="0" aria-label="Show Conditions" aria-controls="hx0"><span></span></button><button type="button" class="hx-dot" data-hx="1" aria-label="Show My Plan" aria-controls="hx1"><span></span></button><button type="button" class="hx-dot" data-hx="2" aria-label="Show Senior Wellness" aria-controls="hx2"><span></span></button><button type="button" class="hx-dot" data-hx="3" aria-label="Show Compare" aria-controls="hx3"><span></span></button>
-          <button type="button" class="hx-nav !text-sm ml-1" id="hxPlay" aria-label="Pause slideshow">❚❚</button></div>
+        <div class="flex items-center"><button type="button" class="hx-dot" data-hx="0" aria-label="Show Conditions" aria-controls="hx0"><span></span></button><button type="button" class="hx-dot" data-hx="1" aria-label="Show My Plan" aria-controls="hx1"><span></span></button><button type="button" class="hx-dot" data-hx="2" aria-label="Show Senior Wellness" aria-controls="hx2"><span></span></button><button type="button" class="hx-nav !text-sm ml-1" id="hxPlay" aria-label="Pause slideshow">❚❚</button></div>
         <button type="button" class="hx-nav" id="hxNext" aria-label="Next slide">›</button>
       </div>
     </div>
+
+    <div class="grid grid-cols-2 gap-3 min-w-0 lg:col-start-1 lg:row-start-2 lg:self-start">
+        <a class="hx-pill c-leaf" href="#conditions"><span class="hx-emo" aria-hidden="true">🩺</span><span class="hx-t">Find a condition</span></a>
+        <a class="hx-pill c-sun" href="#plan"><span class="hx-emo" aria-hidden="true">📋</span><span class="hx-t">Build my plan</span></a>
+        <a class="hx-pill c-sky" href="#wellness"><span class="hx-emo" aria-hidden="true">🦴</span><span class="hx-t">Senior Wellness</span></a>
+        <a class="hx-pill c-berry" href="#terrain"><span class="hx-emo" aria-hidden="true">⚖️</span><span class="hx-t">Compare Practitioners</span></a>
+    </div>
   </div>
 
-  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mt-8" id="homeCards"></div>
+  <div class="grid md:grid-cols-2 gap-5 mt-10">
+    <a class="ph-card" href="#database"><img src="images/home/food-groups.webp" alt="" loading="lazy"><span class="ph-cap"><span class="ph-t">Food &amp; Botanical Database</span><span class="ph-s">Foods and herbs, A to Z</span></span></a>
+    <a class="ph-card" href="#protocols"><img src="images/home/strawberry-chia.webp" alt="" loading="lazy"><span class="ph-cap"><span class="ph-t">Explore Complex Protocols</span><span class="ph-s">Step-by-step phases</span></span></a>
+  </div>
 
-  <div class="card p-7 sm:p-9 mt-8">
+  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 mt-5" id="homeCards"></div>
+
+  <details class="card p-5 sm:p-7 mt-6">
+    <summary class="cursor-pointer flex flex-wrap items-center gap-2"><span class="font-bold text-lg text-[#143026] mr-2">How we grade evidence</span><span class="ev ev-some">Some support</span><span class="ev ev-limited">Limited</span><span class="ev ev-none">Unsupported</span><span class="ev ev-harm">Safety concern</span></summary>
+    <div class="mt-5">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-2 border-b border-black/5 pb-5">
       <div>
         <span class="text-xs font-semibold uppercase tracking-widest text-champagne-600">Methodology</span>
@@ -620,10 +619,12 @@ tailwind.config = {
       </div>
     </div>
   </div>
+  </details>
 </section>
 
 <!-- SENIOR WELLNESS -->
 <section id="view-wellness" class="view">
+  <img class="pg-banner" src="images/home/bone-foods.webp" alt="" loading="lazy">
   <span class="text-xs font-semibold uppercase tracking-widest text-champagne-600" data-t="kicker">Senior Bone &amp; Mobility Wellness</span>
   <h1 class="text-4xl sm:text-5xl font-bold text-obsidian-900 mt-1" data-t="title">Stronger bones, steadier steps</h1>
   <p class="mt-2 text-stone-700 max-w-3xl text-base" data-t="intro">A gentle daily rhythm for older adults: food familiar from the Indian subcontinent, safe supported exercise and calm breathing. Answer five questions to shape it around you.</p>
@@ -713,6 +714,7 @@ tailwind.config = {
 
 <!-- DATABASE -->
 <section id="view-database" class="view">
+  <img class="pg-banner" style="object-fit:contain;background:#f3f3f3" src="images/home/food-groups.webp" alt="" loading="lazy">
   <span class="text-xs font-semibold uppercase tracking-widest text-champagne-600">Apothecary &amp; Nutrition</span>
   <h2 class="text-4xl sm:text-5xl font-bold text-obsidian-900 mt-1">Food &amp; Botanical Database</h2>
   <p class="mt-2 text-stone-600 max-w-3xl text-sm sm:text-base">Foods and medicinal herbs across these traditions, indexed by practitioner, organ system, mineral profile, preparation method, and evidence grade.</p>
@@ -750,6 +752,7 @@ tailwind.config = {
 
 <!-- PROTOCOLS -->
 <section id="view-protocols" class="view">
+  <img class="pg-banner" style="object-position:50% 85%" src="images/home/superfoods.webp" alt="" loading="lazy">
   <span class="text-xs font-semibold uppercase tracking-widest text-champagne-600">Phased Clinical Frameworks</span>
   <h2 class="text-4xl sm:text-5xl font-bold text-obsidian-900 mt-1">Complex Disorder Protocol Explorer</h2>
   <p class="mt-2 text-stone-600 max-w-3xl text-sm sm:text-base">Explore how traditional three-phase frameworks (Drainage, Deep Detoxification, Mineralization) map onto four chronic condition categories, paired with evidence verdicts and safety boundaries.</p>
@@ -832,11 +835,13 @@ tailwind.config = {
 
 <!-- MY PLAN -->
 <section id="view-plan" class="view">
+  <img class="pg-banner" src="images/home/berry-chia.webp" alt="" loading="lazy">
   <div id="planRoot"><noscript>The planner needs JavaScript.</noscript></div>
 </section>
 
 <!-- CONDITIONS -->
 <section id="view-conditions" class="view">
+  <img class="pg-banner" src="images/home/superfoods.webp" alt="" loading="lazy">
   <span class="text-xs font-semibold uppercase tracking-widest text-champagne-600">Find natural options by condition</span>
   <h1 class="text-4xl sm:text-5xl font-bold text-obsidian-900 mt-1">Conditions A–Z</h1>
   <p class="mt-2 text-stone-700 max-w-3xl text-sm sm:text-base">Twelve common conditions. Six have a full guide with a clinical diet explained, a food matrix and a sample one-day plan. Each page shows what the named practitioners taught, what modern evidence supports, which natural measures are reasonably safe to try alongside medical care, and when to see a doctor. Every traditional statement is credited to the person who made it.</p>
@@ -1549,21 +1554,12 @@ $$('#lensBar button,#lensBarM button').forEach(b=>b.onclick=()=>setLens(b.datase
 
 /* ============ HOME ============ */
 $('#homeCards').innerHTML=[
- ['conditions','🩺','Conditions A–Z','Twelve common conditions: what each practitioner taught, what evidence says, what is reasonable to try, and when to see a doctor.'],
- ['terrain','⚗️','Philosophy & Terrain Hub','Compare six pioneers across core theory, dietary rules, targeted organs, and historical credentials.'],
- ['database','🌿','Food & Botanical Database',DB.length+' foods and herbs filterable by practitioner, organ system, mineral profile, and evidence grade.'],
- ['protocols','🧭','Complex Protocol Explorer','Four chronic-disorder categories mapped across three phases with physiological rationales.'],
- ['physiology','⚖️','Physiology vs. Tradition','Thirteen core naturopathic doctrines examined alongside modern biochemistry and pH homeostasis.'],
- ['safety','⚠️','Safety & Risk Registry','Documented organ toxicities, herb–drug interactions, and essential clinical boundaries.'],
- ['sources','📚','Primary Sources & Evidence','Peer-reviewed papers, regulatory records and fact-checks behind the key claims.'],
- ['learn','📖','Glossary & FAQ','Plain-language definitions and answers to the questions people ask first.'],
- ['about','ℹ️','About this guide','Our aim, how statements are credited, how evidence is graded and our editorial standards.']
-].map(([k,i,t,d])=>`
-<a href="#${k}" class="card card-hover p-6 block group">
-  <div class="w-11 h-11 rounded-2xl bg-alabaster-200 border border-black/5 flex items-center justify-center text-xl group-hover:bg-obsidian-900 group-hover:text-white transition-colors">${i}</div>
-  <h3 class="text-2xl font-bold text-obsidian-900 mt-4 group-hover:text-sage-700 transition-colors">${t}</h3>
-  <p class="text-sm mt-1.5 text-stone-600 leading-relaxed">${d}</p>
-</a>`).join('');
+ ['physiology','🔬','Physiology vs. Tradition','c-sky'],
+ ['safety','🛟','Safety & Risk Registry','c-sun'],
+ ['sources','📚','Primary Sources & Evidence','c-leaf'],
+ ['learn','📖','Glossary & FAQ','c-berry'],
+ ['about','🌿','About this guide','c-leaf']
+].map(([k,i,t,c])=>`<a href="#${k}" class="hx-tile ${c}"><span class="hx-emo" aria-hidden="true">${i}</span><span class="hx-t">${t}</span></a>`).join('');
 
 /* ============ TERRAIN ============ */
 const ROWS=[['Era & credentials','era'],['Core theory','theory'],['Dietary rules','diet'],['Primary organs targeted','organs'],['Signature herbs & therapies','herbs'],['Modern assessment','modern'],['Key safety flags','risk']];
@@ -3634,8 +3630,6 @@ $('#view-sources').lastElementChild.querySelector('ul')?.insertAdjacentHTML('bef
     if(e.target.closest('#hxPrev'))show(n-1);else if(e.target.closest('#hxNext'))show(n+1);else if(e.target.closest('#hxPlay'))setPaused(!paused);
     const d=e.target.closest('[data-hx]');if(d)show(+d.dataset.hx);
   });
-  /* only say that a plan exists: its title can name a health condition */
-  try{if(JSON.parse(localStorage.getItem('nha:plans')||'[]').length)$('#hxPlanNote').textContent='You have a saved plan on this device'}catch(e){}
   show(0);setPaused(paused);
 })();
 
