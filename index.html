@@ -336,8 +336,19 @@ tailwind.config = {
   #fsBar button[aria-pressed="true"],.wl-fs button[aria-pressed="true"]{background:#121715;color:#fff}
 
   /* ===== SENIOR WELLNESS ===== */
+<<<<<<< Updated upstream
   .wl-lang button{min-height:2.1rem;padding:0 .7rem;border-radius:9999px;font-weight:700;font-size:.9rem;color:#26312d;line-height:1.2;white-space:nowrap}
   .wl-lang button[aria-pressed="true"]{background:#1f4a3e;color:#fff}
+=======
+  .wl-lang button{min-height:2.1rem;padding:0 .7rem;border-radius:9999px;font-weight:700;font-size:.9rem;color:#333d1f;line-height:1.2;white-space:nowrap}
+  .wl-lang button[aria-pressed="true"]{background:#4b5d23;color:#fff}
+  .wl-qsum{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;cursor:pointer;list-style:none}
+  .wl-qsum::-webkit-details-marker{display:none}
+  .wl-qsum h2{flex:1 1 14rem}
+  .wl-qarrow{font-size:2rem;line-height:1;transition:transform .2s}
+  #wellness-planner[open] .wl-qarrow{transform:rotate(180deg)}
+  #wellness-planner[open] .wl-qhint{display:none}
+>>>>>>> Stashed changes
   #view-wellness:lang(hi){font-family:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif;line-height:1.7}
   #view-wellness:lang(hi) :is(.serif,h1,h2,h3){font-family:'Playfair Display','Noto Serif Devanagari',serif;line-height:1.4;letter-spacing:0}
   .wl-bi{display:block}
@@ -857,12 +868,15 @@ tailwind.config = {
   </div>
   <div class="card p-4 mt-5 border-l-8 border-[#a33e30] text-sm text-stone-800" data-t="before"><b>Before you start:</b> this is general education, not a prescription. Please ask your doctor or physiotherapist first if you have had a fracture or a fall in the past year, have heart or kidney disease, take insulin or blood thinners, or feel dizzy on standing. <b>Call emergency services</b> for chest pain, breathlessness, fainting, sudden severe back pain, new leg weakness or numbness, or if you cannot stand after a fall.</div>
 
-  <div id="wellness-planner" class="card p-5 sm:p-8 mt-8 scroll-mt-4">
+  <details id="wellness-planner" class="card p-5 sm:p-8 mt-8 scroll-mt-4" open>
+    <summary class="wl-qsum">
     <h2 class="text-3xl font-bold text-obsidian-900" data-t="q">Your five questions</h2>
+      <span class="wl-qhint pill-btn wl-big" data-t="qedit">Show or change answers</span><span class="wl-qarrow" aria-hidden="true">▾</span>
+    </summary>
     <p class="text-sm text-stone-700 mt-1" data-t="qsub">A family member can fill this in with you. Answers stay in this browser only.</p>
     <form id="wlForm" class="mt-5 space-y-6" novalidate></form>
     <p id="wlErr" class="text-base font-semibold text-[#8c2318] mt-3" role="alert"></p>
-  </div>
+  </details>
   <div id="wlFeel" class="mt-8 scroll-mt-4 wl-noprint"></div>
   <div id="wlResult" class="mt-4 scroll-mt-4"></div>
   <div id="wlWeek" class="mt-6 wl-noprint"></div>
@@ -3385,6 +3399,7 @@ const WL_TEAM_HI=[
  ['चिकित्सीय योग और श्वास मार्गदर्शक',['साँस रोके बिना, रीढ़ के लिए सुरक्षित प्राणायाम','दीवार के सहारे संतुलन वाले आसन','ज़बरदस्ती आगे झुकना नहीं']]
 ];
 const WL_PAGE_HI={
+ qedit:'जवाब देखें या बदलें',
  kicker:'वरिष्ठजनों के लिए हड्डी और चलने-फिरने की सेहत',title:'मज़बूत हड्डियाँ, सधे हुए क़दम',intro:'बुज़ुर्गों के लिए एक कोमल दिनचर्या: जाना-पहचाना भारतीय भोजन, सहारे के साथ सुरक्षित व्यायाम और शांत साँस। पाँच सवालों के जवाब दें और इसे अपने हिसाब से ढालें।',
  share:'🔗 योजना का लिंक भेजें',remind:'⏰ रोज़ के फ़ोन रिमाइंडर लगाएँ',print:'🖨 फ्रिज चार्ट प्रिंट करें',start:'सवाल शुरू करें',see:'व्यायाम देखें',roles:'विशेषज्ञ भूमिकाएँ',
  before:'<b>शुरू करने से पहले:</b> यह सामान्य जानकारी है, डॉक्टर का पर्चा नहीं। अगर पिछले एक साल में फ्रैक्चर हुआ हो या आप गिरे हों, दिल या गुर्दे की बीमारी हो, इंसुलिन या खून पतला करने की दवा लेते हों, या खड़े होने पर चक्कर आता हो, तो पहले अपने डॉक्टर या फ़िज़ियोथेरेपिस्ट से पूछें। सीने में दर्द, साँस फूलना, बेहोशी, अचानक तेज़ कमर दर्द, पैरों में नई कमज़ोरी या सुन्नपन हो, या गिरने के बाद खड़े न हो पाएँ तो <b>तुरंत आपातकालीन सेवा को फ़ोन करें।</b>',
@@ -3768,8 +3783,14 @@ function wlDrawPage(){
   $('#view-wellness').lang=window.I18N&&I18N.lang==='ur'?'ur':wlLang;
   $$('.wl-lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===wlLang));
 }
+<<<<<<< Updated upstream
 function wlAll(){wlStop();wlVoiceBar();wlDrawPage();wlDrawForm();wlDrawFeel();wlDrawResult();wlDrawEx();wlDrawWeek();wlDrawPrep();wlDrawInstall();wlDrawTeam();$('#wlShare').innerHTML='';$('#wlErr').textContent='';wlAttrs()}
 function wlPickLang(l){window.I18N&&I18N.lang==='ur'?I18N.setLang(l):wlSetLang(l)} /* leaving Urdu switches the whole site */
+=======
+function wlAll(){wlStop();wlVoiceBar();wlDrawPage();wlDrawForm();wlDrawFeel();wlDrawResult();wlDrawEx();wlDrawWeek();wlDrawPrep();wlDrawInstall();wlDrawTeam();$('#wlShare').innerHTML='';$('#wlErr').textContent=''}
+/* The five questions fold into a drop-down once there is a plan. */
+function wlFold(){$('#wellness-planner').open=!wlValid(wlAns)}
+>>>>>>> Stashed changes
 function wlSetLang(l){wlLang=l==='hi'?'hi':'en';wlSet('nha:wl:lang',wlLang);wlAll()}
 
 const wlMsg=t=>{$('#wlShare').innerHTML=`<p class="text-base font-semibold text-[#8c2318]">${wlT(t)}</p>`};
@@ -3783,9 +3804,10 @@ $('#wlForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormDa
   if(!wlValid(a)){$('#wlErr').textContent=wlP('Please answer all five questions.');return}
   wlStop();$('#wlErr').textContent='';$('#wlShare').innerHTML='';wlAns=a;wlSet('nha:wl:ans',a);wlSet('nha:wl:done',{date:ymd(new Date()),ids:[]});wlLv=a.mobility;wlArea='all';
   if(location.search||location.hash.startsWith('#wellness?'))history.replaceState(null,'',location.pathname+'#wellness');
-  wlLog();wlDrawResult();wlDrawEx();wlDrawWeek();wlDrawPrep();$('#wlFeel').scrollIntoView({behavior:'smooth'});$('#wlResultH').focus({preventScroll:true})});
+  wlLog();wlDrawResult();wlDrawEx();wlDrawWeek();wlDrawPrep();wlFold();$('#wlFeel').scrollIntoView({behavior:'smooth'});$('#wlResultH').focus({preventScroll:true})});
 $('#view-wellness').addEventListener('click',e=>{
   const q=s=>e.target.closest(s);
+  if(q('a[href="#wellness-planner"]'))$('#wellness-planner').open=true;
   const l=q('[data-wllv]'),r=q('[data-wlarea]'),f=q('.wl-fs [data-fs]'),say=q('[data-say]'),count=q('[data-count]'),wa=q('[data-wlcheckin]'),lang=q('[data-lang]');
   if(l){wlStop();wlLv=l.dataset.wllv;wlDrawEx();$(`[data-wllv="${wlLv}"]`).focus()}
   if(r){wlStop();wlArea=r.dataset.wlarea;wlDrawEx();$(`[data-wlarea="${wlArea}"]`).focus()}
@@ -3813,14 +3835,14 @@ $('#view-wellness').addEventListener('change',e=>{
   if(night)wlTick('nha:wl:night',night.dataset.night,night.checked);
 });
 window.addEventListener('afterprint',()=>document.body.classList.remove('printing-fridge'));
-window.addEventListener('hashchange',()=>{wlStop();if(location.hash.startsWith('#wellness?')&&wlFromURL())wlAll()});
+window.addEventListener('hashchange',()=>{wlStop();if(location.hash.startsWith('#wellness?')&&wlFromURL()){wlAll();wlFold()}});
 window.addEventListener('pagehide',wlStop);
 $$('#langBar button').forEach(b=>b.onclick=()=>wlPickLang(b.dataset.lang));
 function setFS(n){document.documentElement.dataset.fs=n;$$('#fsBar button,.fsd button,.wl-fs button[data-fs]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fs===String(n)));wlSet('nha:fs',n)}
 $$('#fsBar button,.fsd button').forEach(b=>b.onclick=()=>setFS(+b.dataset.fs));
 setFS([0,1,2].includes(wlGet('nha:fs',0))?wlGet('nha:fs',0):0);
 
-wlFromURL();wlAll();
+wlFromURL();wlAll();wlFold();
 if(new URLSearchParams(location.search).has('mobility')&&!location.hash)history.replaceState(null,'',location.pathname+location.search+'#wellness');
 drawApo();initSim();drawSources();
 function onLang(l){
