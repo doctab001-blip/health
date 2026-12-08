@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>try{var _l=localStorage.getItem("nha.lang");if(_l==="hi"||_l==="ur"){document.documentElement.lang=_l;document.documentElement.dir=_l==="ur"?"rtl":"ltr"}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Natural Healing Atlas — A free guide to natural health options, read with modern evidence</title>
 <meta name="description" content="Free educational guide to natural health options by condition, with what Dr. Sebi, Gerson, Ehret, Morse, O'Neill and Jensen taught, what modern evidence says, and when to see a doctor.">
@@ -14,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Serif+Devanagari:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
 tailwind.config = {
   theme: {
@@ -378,6 +380,48 @@ tailwind.config = {
     #wlPrint h2{font-size:11pt;margin:5pt 0 1pt}
     #wlPrint td{text-align:center;vertical-align:middle;font-size:20pt;color:#777}
   }
+
+  /* ===== Languages: pill, fonts, RTL ===== */
+  .nlang button{padding:.25rem .7rem;border-radius:9999px;transition:all .15s;color:#57534e;font-size:.75rem;line-height:1.3;white-space:nowrap}
+  .nlang button:hover{color:#121715}
+  .nlang button.on{background:#121715;color:#fff;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+  html[lang="hi"] body,html[lang="hi"] h1,html[lang="hi"] h2,html[lang="hi"] h3,html[lang="hi"] h4,html[lang="hi"] .serif,html[lang="hi"] button,html[lang="hi"] input,html[lang="hi"] select,html[lang="hi"] textarea,html[lang="hi"] th{font-family:"Noto Sans Devanagari","Plus Jakarta Sans",system-ui,sans-serif}
+  html[lang="ur"] body,html[lang="ur"] h1,html[lang="ur"] h2,html[lang="ur"] h3,html[lang="ur"] h4,html[lang="ur"] .serif,html[lang="ur"] button,html[lang="ur"] input,html[lang="ur"] select,html[lang="ur"] textarea,html[lang="ur"] th{font-family:"Noto Nastaliq Urdu","Noto Sans Arabic",system-ui,serif}
+  html[lang="hi"] *,html[lang="ur"] *{letter-spacing:0!important}
+  html[lang="hi"] .uppercase,html[lang="ur"] .uppercase{text-transform:none!important}
+  html[lang="hi"] p,html[lang="hi"] li,html[lang="hi"] td,html[lang="hi"] th,html[lang="hi"] label,html[lang="hi"] summary,html[lang="hi"] .text-sm,html[lang="hi"] .text-xs{line-height:1.75!important}
+  html[lang="hi"] h1,html[lang="hi"] h2,html[lang="hi"] h3,html[lang="hi"] h4{line-height:1.4!important}
+  html[lang="ur"] p,html[lang="ur"] li,html[lang="ur"] td,html[lang="ur"] th,html[lang="ur"] label,html[lang="ur"] summary,html[lang="ur"] .text-sm,html[lang="ur"] .text-xs,html[lang="ur"] div{line-height:2.15}
+  html[lang="ur"] h1,html[lang="ur"] h2,html[lang="ur"] h3,html[lang="ur"] h4{line-height:1.95!important}
+  html[lang="ur"] .pill-btn,html[lang="ur"] .act-btn,html[lang="ur"] .navlink,html[lang="ur"] .tag,html[lang="ur"] .ev,html[lang="ur"] .nlang button{line-height:1.9!important}
+  html[lang="ur"] .text-xs,html[lang="ur"] .text-sm{font-size:.95em}
+  html[lang="hi"] .tag,html[lang="ur"] .tag{white-space:normal}
+  .p2note{background:#fbf3e2;border:1px solid #e5cfa8;color:#6b4e1f;border-radius:14px;padding:.55rem .9rem;font-size:.8rem;margin-bottom:1rem}
+  .p2note[hidden]{display:none}
+  .alt-note{margin-top:.75rem;padding:.55rem .8rem;border-radius:12px;background:#eef5f0;border:1px dashed #9cc2b3;font-size:.85rem;color:#1d473b}
+  .alt-h{font-size:.7rem;font-weight:700;color:#275c4d;margin-bottom:.15rem}
+  [dir="rtl"] .text-right{text-align:left}[dir="rtl"] .text-left{text-align:right}
+  [dir="rtl"] table.mx th,[dir="rtl"] table.mx td{text-align:right}
+  [dir="rtl"] table.mx td:first-child,[dir="rtl"] table.mx th:first-child{left:auto;right:0;border-right:0;border-left:1px solid rgba(20,25,23,.07)}
+  [dir="rtl"] .lensL,[dir="rtl"] .lensM{border-left:0;padding:6px 14px 6px 0;border-radius:8px 0 0 8px}
+  [dir="rtl"] .lensL{border-right:2.5px solid #b48a4e;background:linear-gradient(270deg,rgba(180,138,78,.05) 0%,transparent 100%)}
+  [dir="rtl"] .lensM{border-right:2.5px solid #275c4d;background:linear-gradient(270deg,rgba(39,92,77,.05) 0%,transparent 100%)}
+  [dir="rtl"] .flagcard{border-left:0;border-right:6px solid #a33e30}[dir="rtl"] .okcard{border-left:0;border-right:6px solid #2f5a43}
+  [dir="rtl"] .border-l-4{border-left-width:0;border-right-width:4px}[dir="rtl"] .border-l-8{border-left-width:0;border-right-width:8px}
+  [dir="rtl"] .ml-1{margin-left:0;margin-right:.25rem}[dir="rtl"] .ml-2{margin-left:0;margin-right:.5rem}[dir="rtl"] .mr-1\.5{margin-right:0;margin-left:.375rem}
+  [dir="rtl"] .pl-5{padding-left:0;padding-right:1.25rem}[dir="rtl"] .pl-4{padding-left:0;padding-right:1rem}
+  [dir="rtl"] .-right-8{right:auto;left:-2rem}
+  [dir="rtl"] .skip-link{left:auto;right:-9999px}[dir="rtl"] .skip-link:focus{right:12px;left:auto}
+  [dir="rtl"] select{background-position:left .75rem center;padding-left:2rem;padding-right:.85rem}
+  [dir="rtl"] #sim .gauge,[dir="rtl"] #sim .gauge+div{direction:ltr}
+  [dir="rtl"] input[type="email"],[dir="rtl"] #chkIn::placeholder{direction:rtl}
+  [dir="rtl"] input[type="email"]{text-align:left;direction:ltr}
+
+  [dir="rtl"] .skip{left:auto;right:-999px}[dir="rtl"] .skip:focus{right:12px;left:auto}
+  html[dir="rtl"] #view-wellness,html[dir="rtl"] #wellness-planner,html[dir="rtl"] #fsBar,html[dir="rtl"] #langBar{direction:ltr;text-align:left}
+  html[lang="ur"] #view-wellness,html[lang="ur"] #view-wellness *,html[lang="ur"] #langBar *,html[lang="ur"] #fsBar *{font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:inherit}
+  html[lang="ur"] #view-wellness h1,html[lang="ur"] #view-wellness h2,html[lang="ur"] #view-wellness h3{font-family:"Playfair Display",serif}
+  html[lang="hi"] #view-wellness:lang(en),html[lang="hi"] #view-wellness:lang(en) *{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
 </style>
 </head>
 <body data-lens="both">
@@ -385,7 +429,7 @@ tailwind.config = {
 <noscript><p style="padding:16px;text-align:center">This guide needs JavaScript to display its content.</p></noscript>
 
 <!-- TOP EDUCATIONAL BANNER -->
-<div class="bg-obsidian-950 text-alabaster-200 text-xs px-4 py-2 text-center leading-snug border-b border-white/10 no-print" role="note">
+<div class="bg-obsidian-950 text-alabaster-200 text-xs px-4 py-2 text-center leading-snug border-b border-white/10 no-print" role="note" data-i18nh="live.banner">
   <span class="inline-block w-1.5 h-1.5 rounded-full bg-champagne-400 mr-1.5 align-middle"></span>
   <strong class="text-white font-semibold">Free educational guide, not medical advice.</strong> Use natural options alongside your doctor’s care, never instead of it; none of these protocols is proven to cure disease. <a href="#safety" class="text-champagne-300 underline hover:text-white ml-1 font-medium">Safety &amp; evidence guidelines →</a>
 </div>
@@ -415,6 +459,7 @@ tailwind.config = {
           <button data-l="both" class="px-3 py-1 rounded-full transition-all">Both</button>
           <button data-l="modern" class="px-3 py-1 rounded-full transition-all">Modern</button>
         </div>
+        <div class="hidden sm:flex items-center p-1 rounded-full glass-pill-bar text-xs nlang" id="nlangBar" role="group" aria-label="Language"><button type="button" data-nlang="en" lang="en">English</button><button type="button" data-nlang="hi" lang="hi">हिंदी</button><button type="button" data-nlang="ur" lang="ur">اردو</button></div>
         <div class="hidden flex items-center p-0.5 rounded-full glass-pill-bar wl-lang" id="langBar" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="hi" lang="hi">हिंदी<span class='hidden sm:inline'>&nbsp;(Hindi)</span></button></div>
         <div class="flex items-center p-0.5 rounded-full glass-pill-bar" id="fsBar" role="group" aria-label="Text size">
           <button type="button" data-fs="0" aria-label="Normal text size" style="font-size:13px">A</button>
@@ -433,13 +478,12 @@ tailwind.config = {
 </div>
 
 <!-- Mobile Lens Bar -->
-<div class="md:hidden px-4 pt-3 flex justify-center">
-  <div class="inline-flex items-center p-1 rounded-full glass-pill-bar text-xs" id="lensBarM">
+<div class="px-4 pt-3 flex flex-col items-center gap-2"><div class="sm:hidden inline-flex items-center p-1 rounded-full glass-pill-bar text-xs nlang" id="nlangBarM" role="group" aria-label="Language"><button type="button" data-nlang="en" lang="en">English</button><button type="button" data-nlang="hi" lang="hi">हिंदी</button><button type="button" data-nlang="ur" lang="ur">اردو</button></div>
+  <div class="md:hidden inline-flex items-center p-1 rounded-full glass-pill-bar text-xs" id="lensBarM">
     <button data-l="trad" class="px-3.5 py-1 rounded-full transition-all">Traditional</button>
     <button data-l="both" class="px-3.5 py-1 rounded-full transition-all">Both</button>
     <button data-l="modern" class="px-3.5 py-1 rounded-full transition-all">Modern</button>
-  </div>
-</div>
+  </div></div>
 
 <main id="main" tabindex="-1" class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
 
@@ -491,12 +535,12 @@ tailwind.config = {
 
     <div class="grid md:grid-cols-2 gap-8 mt-6">
       <div>
-        <p class="text-sm text-stone-700 leading-relaxed">
+        <p class="text-sm text-stone-700 leading-relaxed" data-i18nh="meth.p">
           Every module presents two parallel frameworks. <span class="font-semibold text-champagne-600">Traditional naturopathic reasoning</span> captures the practitioner's internal logic, while the <span class="font-semibold text-sage-700">modern biochemical parallel</span> examines the exact same mechanism through human physiology and clinical evidence.
         </p>
         <div class="mt-5 space-y-3 text-sm">
-          <div class="lensL"><strong class="text-obsidian-900">Traditional:</strong> "Mucus and acid clog the body; clear them and the body self-heals."</div>
-          <div class="lensM"><strong class="text-obsidian-900">Modern:</strong> "Diet changes urinary pH and net acid load, while blood pH stays tightly buffered at 7.35–7.45."</div>
+          <div class="lensL" data-i18nh="meth.l1"><strong class="text-obsidian-900">Traditional:</strong> "Mucus and acid clog the body; clear them and the body self-heals."</div>
+          <div class="lensM" data-i18nh="meth.l2"><strong class="text-obsidian-900">Modern:</strong> "Diet changes urinary pH and net acid load, while blood pH stays tightly buffered at 7.35–7.45."</div>
         </div>
       </div>
 
@@ -573,9 +617,9 @@ tailwind.config = {
     <div class="card p-7">
       <h3 class="text-3xl font-bold text-obsidian-900">Terrain theory vs. germ theory</h3>
       <div class="mt-5 space-y-4 text-sm text-stone-700 leading-relaxed">
-        <div class="lensL"><strong class="text-obsidian-900">Terrain theory (traditional):</strong> Disease follows an internal environment of congestion, acidity, and mineral depletion. Microbes flourish in a compromised terrain, so the remedy is to purify the internal milieu.</div>
-        <div class="lensM"><strong class="text-obsidian-900">Germ theory (modern):</strong> Specific pathogens cause specific infectious diseases. Host resilience (nutrition, immunity, microbiome) modulates severity, but an alkaline diet cannot prevent tuberculosis, HIV, or malaria—and most chronic conditions are non-infectious.</div>
-        <div class="p-4 rounded-xl bg-sage-50 border border-sage-200/70 text-obsidian-900">
+        <div class="lensL" data-i18nh="terrain.l1"><strong class="text-obsidian-900">Terrain theory (traditional):</strong> Disease follows an internal environment of congestion, acidity, and mineral depletion. Microbes flourish in a compromised terrain, so the remedy is to purify the internal milieu.</div>
+        <div class="lensM" data-i18nh="terrain.l2"><strong class="text-obsidian-900">Germ theory (modern):</strong> Specific pathogens cause specific infectious diseases. Host resilience (nutrition, immunity, microbiome) modulates severity, but an alkaline diet cannot prevent tuberculosis, HIV, or malaria—and most chronic conditions are non-infectious.</div>
+        <div class="p-4 rounded-xl bg-sage-50 border border-sage-200/70 text-obsidian-900" data-i18nh="terrain.syn">
           <strong>Clinical Synthesis:</strong> The valid kernel of terrain thinking is <em>host resilience</em>. Diet quality, sleep, metabolic health, and microbiome diversity measurably reduce chronic disease risk, though terrain does not replace antimicrobials or vaccines.
         </div>
       </div>
@@ -601,7 +645,7 @@ tailwind.config = {
 
   <div class="card p-5 mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
     <div class="lg:col-span-2"><label class="text-[12.3px] font-semibold uppercase tracking-wider text-stone-500 block mb-1">Search</label><input id="q" placeholder="Name, Latin binomial, compound, or action (e.g. iodine, bile, nettle)…"></div>
-    <div><label class="text-[12.3px] font-semibold uppercase tracking-wider text-stone-500 block mb-1">Category</label><select id="fKind"><option value="">All entries</option><option>Food</option><option>Herb</option></select></div>
+    <div><label class="text-[12.3px] font-semibold uppercase tracking-wider text-stone-500 block mb-1">Category</label><select id="fKind"><option value="">All entries</option><option value="Food">Food</option><option value="Herb">Herb</option></select></div>
     <div><label class="text-[12.3px] font-semibold uppercase tracking-wider text-stone-500 block mb-1">Practitioner</label><select id="fP"></select></div>
     <div><label class="text-[12.3px] font-semibold uppercase tracking-wider text-stone-500 block mb-1">Organ system</label><select id="fO"></select></div>
     <div><label class="text-[12.3px] font-semibold uppercase tracking-wider text-stone-500 block mb-1">Mineral</label><select id="fM"></select></div>
@@ -649,7 +693,7 @@ tailwind.config = {
 
   <div class="card p-7 mt-6" id="sim">
     <h3 class="text-3xl font-semibold text-obsidian-900">Interactive pH homeostasis simulator</h3>
-    <p class="text-sm mt-2 max-w-3xl">Diet can move <b>urine</b> pH across a wide range because the kidneys excrete the acid or base load. <b>Blood</b> pH is held at 7.35–7.45 by three tiers working at different speeds. Choose a challenge, then step through time to see which tier carries the load.</p>
+    <p class="text-sm mt-2 max-w-3xl" data-i18nh="sim.intro">Diet can move <b>urine</b> pH across a wide range because the kidneys excrete the acid or base load. <b>Blood</b> pH is held at 7.35–7.45 by three tiers working at different speeds. Choose a challenge, then step through time to see which tier carries the load.</p>
     <div id="simStates" class="flex flex-wrap gap-2 mt-4"></div>
     <div class="flex flex-wrap items-center gap-2 mt-3"><span class="text-xs font-semibold text-stone-600">Time after the challenge:</span><div id="simTimes" class="flex gap-2 flex-wrap"></div></div>
     <div class="grid md:grid-cols-2 gap-8 mt-6">
@@ -816,6 +860,17 @@ tailwind.config = {
 <button id="toTop" class="pill-btn no-print" aria-label="Back to top">↑ Top</button>
 <div id="wlPrint" aria-hidden="true"></div>
 
+<script src="i18n/ui.en.js"></script>
+<script src="i18n/ui.hi.js"></script>
+<script src="i18n/ui.ur.js"></script>
+<script src="i18n/labels.js"></script>
+<script src="i18n/ingredients.js"></script>
+<script src="i18n/entries.hi.js"></script>
+<script src="i18n/entries.ur.js"></script>
+<script src="i18n/phase2.js"></script>
+<script src="i18n/phase2x.js"></script>
+<script src="i18n/live.js"></script>
+<script src="i18n/core.js"></script>
 <script>
 /* ============ DATA ============ */
 /* ============ IMAGES (Wikimedia Commons, free licences; credited on Sources page) ============ */
@@ -1228,6 +1283,7 @@ const DB=[
  c:'Potassium load in kidney disease or with potassium-sparing drugs.'}
 ];
 
+DB.forEach(x=>x.s=x.n.toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
 const CATS=[
 {id:'auto',icon:'🛡️',name:'Autoimmune & Chronic Inflammatory',
  summary:'Rheumatoid arthritis, lupus, inflammatory bowel disease, psoriasis, thyroiditis and similar conditions in which the immune system damages the body.',
@@ -1463,19 +1519,19 @@ const COND={
  preg:{l:'Pregnancy',re:/pregnan|labour/i}};
 let condSel=new Set();
 function drawCond(){
-  $('#condChips').innerHTML=Object.entries(COND).map(([k,c])=>`<button class="pill-btn ${condSel.has(k)?'on':''}" data-k="${k}">${c.l}</button>`).join('');
+  $('#condChips').innerHTML=Object.entries(COND).map(([k,c])=>`<button class="pill-btn ${condSel.has(k)?'on':''}" data-k="${k}">${I18N.CL(k)}</button>`).join('');
   $$('#condChips button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;condSel.has(k)?condSel.delete(k):condSel.add(k);drawCond();drawDB()});
 }
-function hlC(text){let out=text;condSel.forEach(k=>{out=out.replace(new RegExp(COND[k].re.source,'gi'),m=>`<mark class="cm">${m}</mark>`)});return out}
+function hlC(text){if(I18N.lang!=='en')return text;let out=text;condSel.forEach(k=>{out=out.replace(new RegExp(COND[k].re.source,'gi'),m=>`<mark class="cm">${m}</mark>`)});return out}
 function drawDB(){
   const q=$('#q').value.trim().toLowerCase(),k=$('#fKind').value,p=$('#fP').value,o=$('#fO').value,m=$('#fM').value,pr=$('#fPr').value,e=$('#fE').value;
   const sel=[...condSel],hide=$('#hideFlag').checked;
   let res=DB.filter(x=>(!k||x.k===k)&&(!p||x.p.includes(p))&&(!o||x.o.includes(o))&&(!m||x.m.includes(m))&&(!pr||x.pr.includes(pr))&&(!e||x.ev===e)&&
-    (!q||(x.n+' '+x.lat+' '+x.t+' '+x.mo+' '+x.c+' '+x.o.join(' ')+' '+x.m.join(' ')).toLowerCase().includes(q)));
+    (!q||(x.n+' '+x.lat+' '+x.t+' '+x.mo+' '+x.c+' '+x.o.join(' ')+' '+x.m.join(' ')+' '+I18N.haystack(x)).toLowerCase().includes(q)));
   const flags=x=>sel.filter(c=>COND[c].re.test(x.c));
   const nFlag=res.filter(x=>flags(x).length).length;
   if(sel.length){
-    $('#condMsg').textContent=`${nFlag} of ${res.length} matching entries carry a caution relevant to: ${sel.map(c=>COND[c].l).join(', ')}.`;
+    $('#condMsg').textContent=I18N.T('db.condMsg',nFlag,res.length,sel.map(c=>I18N.CL(c)).join(I18N.lang==='ur'?'، ':', '));
     if(hide)res=res.filter(x=>!flags(x).length);
     res=[...res].sort((a,b)=>(flags(b).length>0)-(flags(a).length>0));
   } else $('#condMsg').textContent='';
@@ -1484,12 +1540,12 @@ function drawDB(){
   <details class="card p-4 ${sel.length?(f.length?'flagcard':'okcard'):''}" ${allExpanded?'open':''}>
     <summary class="flex justify-between gap-2 items-start">
       <div class="flex items-start gap-3">${wikiBox(x.n)}<div><h3 class="text-2xl font-semibold text-obsidian-900 leading-tight">${x.n}</h3><p class="text-xs italic text-stone-600">${x.lat}</p>${WIKI[x.n]?`<p class="text-[13.5px] text-stone-700 mt-0.5"><b>Also called:</b> ${WIKI[x.n].a}</p>`:""}
-        ${sel.length?(f.length?`<div class="mt-1">${f.map(c=>`<span class="fl">⚠ ${COND[c].l}</span>`).join('')}</div>`:`<div class="mt-1 text-[12.3px] text-sage-700">No listed caution for your selection</div>`):''}</div></div>
+        ${sel.length?(f.length?`<div class="mt-1">${f.map(c=>`<span class="fl">⚠ ${I18N.CL(c)}</span>`).join('')}</div>`:`<div class="mt-1 text-[12.3px] text-sage-700">No listed caution for your selection</div>`):''}</div></div>
       <div class="text-right shrink-0">${evBadge(x.ev)}<div class="text-[12.3px] text-stone-600 mt-1">${x.k}</div></div>
     </summary>
     <div class="mt-2">${x.p.map(a=>`<span class="tag">${PR[a].name}</span>`).join('')}${x.o.map(a=>`<span class="tag" style="background:#d7e3d8">${a}</span>`).join('')}${x.m.map(a=>`<span class="tag" style="background:#f6e3b4">${a}</span>`).join('')}${x.pr.map(a=>`<span class="tag" style="background:#fff;border:1px solid #d9c9a3">${a}</span>`).join('')}</div>
     <p class="mt-3 text-xs text-stone-600">Traditional claim credited to <b>${x.p.map(a=>PR[a].name).join(', ')}</b>. The modern note reflects current clinical literature.</p>
-    <div class="mt-2">${lens(x.t,x.mo)}</div>
+    <div class="mt-2">${lens(x.t,x.mo)}${I18N.altHTML(x)}</div>
     <div class="mt-3 text-sm p-2 rounded-lg bg-[#a33e30]/10 border border-[#a33e30]/20 text-[#7a261b]"><b>Cautions:</b> ${hlC(x.c)}</div>
   </details>`}).join(''):`<p class="col-span-full text-center text-stone-600 py-10">No entries match these filters.</p>`;
 }
@@ -3306,7 +3362,13 @@ setFS([0,1,2].includes(wlGet('nha:fs',0))?wlGet('nha:fs',0):0);
 wlFromURL();wlAll();
 if(new URLSearchParams(location.search).has('mobility')&&!location.hash)history.replaceState(null,'',location.pathname+location.search+'#wellness');
 drawApo();initSim();drawSources();
+function onLang(l){
+  drawCond();drawDB();
+  if(l==='hi'||l==='en'){try{wlSetLang(l)}catch(e){}}
+}
 $('#view-sources').lastElementChild.querySelector('ul')?.insertAdjacentHTML('beforeend','<li>Senior Wellness exercise pictures: AI-generated illustrations (Google Gemini), provided by the site author. They show the general idea; follow the written steps and safety notes.</li>');setLens('both');route();
+I18N.boot({DB,PR,COND,RISKS,onLang});
+onLang();
 </script>
 </body>
 </html>
