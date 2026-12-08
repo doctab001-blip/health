@@ -654,6 +654,17 @@ tailwind.config = {
   @media (max-width:479px){#view-physiology .flex.justify-between{flex-wrap:wrap}#view-physiology .card{min-width:0;overflow-wrap:anywhere}}
   .xt-ico{display:flex;width:52px;height:52px;border-radius:16px;align-items:center;justify-content:center;background:#e0f2ef;border:1px solid #c9e6e0;font-size:1.4rem}
   .sticky.top-3{top:calc(var(--hh,64px) + 4px)}
+  /* header name and menu 30% larger */
+  .hd-name{font-size:20.8px}
+  .hd-logo{width:39px;height:39px}
+  .hd-nav>a.navlink,.hd-nav>a.navlink.active:not(.nav-wl){font-size:20.8px}
+  #navM .navlink{font-size:20.8px}
+  @media (min-width:1024px) and (max-width:1279px){.hd-nav>a.navlink,.hd-nav>a.navlink.active:not(.nav-wl){font-size:19.5px}}
+  .hd-row.tight .hd-nav>a.navlink,.hd-row.two .hd-nav>a.navlink,.hd-row.two .hd-nav>a.navlink.active:not(.nav-wl){font-size:19.5px}
+  @media (min-width:1280px){.hd-row.two .hd-nav>a.navlink,.hd-row.two .hd-nav>a.navlink.active:not(.nav-wl){font-size:20.8px}}
+  @media (max-width:899px){.hd-row.two .hd-nav>a.navlink,.hd-row.two .hd-nav>a.navlink.active:not(.nav-wl){font-size:18.85px}}
+  @media (max-width:479px){.hd-name{font-size:16.9px}.hd-logo{width:30px;height:30px}}
+  @media (max-width:359px){.hd-name{font-size:15.6px}}
 </style>
 </head>
 <body data-lens="both">
@@ -1784,7 +1795,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePop();drawer(f
 function fitNav(){
   const row=$('#hdRow');row.classList.remove('tight','tighter','two');
   const over=()=>row.scrollWidth>row.clientWidth+1;
-  if(innerWidth>=1024){['tight','tighter'].forEach(c=>{if(over())row.classList.add(c)});if(over()){row.classList.remove('tight','tighter');row.classList.add('two')}}
+  if(innerWidth>=1024){if(over())row.classList.add('two')} /* wrap rather than shrink the text */
   else if(innerWidth>=768)row.classList.add('two');
   document.documentElement.style.setProperty('--hh',$('#siteHead').offsetHeight+'px');
 }
