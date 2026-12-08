@@ -1760,11 +1760,11 @@ const TITLES={home:'Nature & Wellness — A free guide to natural health options
 VIEWS.forEach(([k,l])=>TITLES[k]=TITLES[k]||l+' · Nature & Wellness');TITLES.terms+=' · Nature & Wellness';
 const NAV=[
  ['home','Home',[['home','Home']]],
- ['guide','Condition Guide',[['guide','Kitchen Guide'],['conditions','Condition Library']]],
- ['wellness','Senior Wellness',[['wellness','Senior Wellness']]],
+ ['guide','Conditions',[['guide','Kitchen Guide'],['conditions','Condition Library']]],
+ ['wellness','Seniors',[['wellness','Senior Wellness']]],
  ['plan','My Plan',[['plan','My Plan']]],
- ['terrain','Compare & Protocols',[['terrain','Compare Practitioners'],['protocols','Complex Protocols'],['physiology','Physiology vs. Tradition']]],
- ['safety','Safety & Evidence',[['safety','Safety & Risk Registry'],['sources','Primary Sources'],['learn','Glossary & FAQ'],['about','About this guide']]]
+ ['terrain','Protocols',[['terrain','Compare Practitioners'],['protocols','Complex Protocols'],['physiology','Physiology vs. Tradition']]],
+ ['safety','Safety',[['safety','Safety & Risk Registry'],['sources','Primary Sources'],['learn','Glossary & FAQ'],['about','About this guide']]]
 ];
 const groupOf=h=>NAV.find(g=>g[2].some(x=>x[0]===h));
 const link=(k,l,c='')=>`<a class="navlink ${c}" data-v="${k}" href="#${k}">${l}</a>`;
