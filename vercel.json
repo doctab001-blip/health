@@ -1,6 +1,6 @@
 {
   "cleanUrls": true,
-  "redirects": [{"source": "/wellness", "destination": "/#wellness", "permanent": false}],
+  "redirects": [{"source": "/wellness", "destination": "/#wellness", "permanent": false}, {"source": "/conditions", "destination": "/#conditions", "permanent": false}, {"source": "/my-plan", "destination": "/#plan", "permanent": false}, {"source": "/compare", "destination": "/#terrain", "permanent": false}],
   "headers": [
     {"source": "/(.*)", "headers": [
       {"key": "X-Content-Type-Options", "value": "nosniff"},
