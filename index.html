@@ -574,6 +574,48 @@ tailwind.config = {
   .wl-opt{min-width:0;overflow-wrap:anywhere}
   html[data-fs="2"] #view-wellness .grid.sm\:grid-cols-3{grid-template-columns:repeat(auto-fit,minmax(min(11rem,100%),1fr))}
   @media (max-width:767px){main .flex.justify-between:has(>.pill-btn){flex-wrap:wrap}}
+  /* ===== Condition Guide ===== */
+  .kg-tabs{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.75rem}
+  .kg-tab{flex:1 1 15rem;padding:.85rem 1rem;border-radius:9999px;border:2px solid #d5e5bd;background:#fff;font-weight:700;font-size:1.05rem;color:#3a471c}
+  .kg-tab.on{background:#3a471c;border-color:#3a471c;color:#fff}
+  .kg-conds{display:grid;gap:.9rem;margin-top:1rem;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr))}
+  .kg-cond{display:flex;flex-direction:column;text-align:left;background:#fff;border:3px solid transparent;border-radius:1.5rem;overflow:hidden;box-shadow:0 8px 22px rgba(58,71,28,.1);transition:transform .15s}
+  .kg-cond:hover{transform:translateY(-3px)}.kg-cond.on{border-color:#b48a4e;background:#fffaf0}
+  .kg-ph{margin:0;background:linear-gradient(135deg,#e8f1da,#f6e9c9);position:relative;overflow:hidden}
+  .kg-noph{display:flex;align-items:center;justify-content:center;font-size:3.5rem}
+  .kg-ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .kg-ph figcaption{position:absolute;right:0;bottom:0;max-width:100%;background:rgba(0,0,0,.55);padding:1px 8px;border-radius:8px 0 0 0;font-size:11px;line-height:1.5}
+  .kg-ph figcaption a{color:#fff}
+  .kg-cph{display:block;height:7.5rem;width:100%}.kg-rph{height:11rem}
+  .kg-ct{display:block;font-weight:800;font-size:1.12rem;color:#3a471c;padding:.7rem .9rem .2rem;line-height:1.3}
+  .kg-cs{display:block;font-size:.92rem;color:#57534e;padding:0 .9rem .9rem;line-height:1.4}
+  .kg-title{font-size:1.9rem;font-weight:700;color:#3a471c;scroll-margin-top:1rem;line-height:1.25}
+  .kg-doc{margin-top:.75rem;padding:.8rem 1rem;border-radius:1rem;background:#fbf3df;border:1px solid #e5cfa8;font-size:.94rem}
+  .kg-sum{margin-top:.75rem;font-weight:600;font-size:.94rem;color:#3a471c}
+  .kg-hint{margin-top:1rem;text-align:center;padding:1.5rem;border:2px dashed #d5e5bd;border-radius:1.5rem;color:#4a5230;font-weight:600;grid-column:1/-1}
+  .kg-grid{display:grid;gap:1rem;margin-top:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr))}
+  .kg-card{display:flex;flex-direction:column;background:#fff;border-radius:1.5rem;overflow:hidden;box-shadow:0 10px 28px rgba(58,71,28,.1);border:2px solid transparent}
+  .kg-card.kg-flag{border-color:#d9962f}.kg-card.kg-block{border-color:#a33e30}
+  .kg-body{display:flex;flex-direction:column;gap:.65rem;padding:1rem 1.1rem 1.1rem;flex:1;font-size:.95rem;line-height:1.5}
+  .kg-body h3{font-size:1.4rem;font-weight:700;color:#3a471c;line-height:1.25}.kg-body h3 span{color:#8a5d1f}
+  .kg-body ol{list-style:decimal;padding-left:1.25rem}
+  .kg-h{font-size:.82rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#5c7029}
+  .kg-facts{display:grid;gap:.4rem}.kg-facts>div{background:#eef5e2;border-radius:.8rem;padding:.45rem .7rem}
+  .kg-facts dt{font-size:.82rem;font-weight:700;color:#4a5230}.kg-facts dd{font-weight:700;color:#3a471c}
+  .kg-safe{background:#fdf1ee;border:1px solid #efc7be;border-radius:1rem;padding:.7rem .8rem;color:#5f2018}
+  .kg-safe .kg-h{color:#8c2318}.kg-safe ul{margin-top:.25rem}.kg-safe li{margin-top:.25rem}
+  .kg-safe summary{cursor:pointer;font-weight:600;margin-top:.25rem}
+  .kg-mine li{background:#fff;border-left:4px solid #d9962f;padding:.3rem .5rem;border-radius:.4rem}
+  .kg-mine li.kg-av{border-color:#a33e30;background:#a33e30;color:#fff}
+  .kg-ok{color:#556b2f}
+  .kg-add{margin-top:auto;width:100%;padding:.8rem;border-radius:9999px;font-weight:800;background:#3a471c;color:#fff}
+  .kg-add.added{background:#e0ecc9;color:#3a471c}.kg-add:disabled{background:#e7e5df;color:#57534e;cursor:not-allowed}
+  .kg-go{display:block;text-align:center;margin-top:1rem;padding:.8rem;border-radius:9999px;background:#e0ecc9;font-weight:800;color:#3a471c}
+  .kg-slot{margin-top:1rem;font-weight:800;color:#8a5d1f}
+  .kg-item{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:space-between;align-items:flex-start;border:1px solid #e3ded2;border-radius:1rem;padding:.7rem .8rem;margin-top:.5rem;background:#fff}
+  .kg-item label{display:flex;gap:.7rem;flex:1 1 14rem;cursor:pointer;font-size:.95rem}
+  .kg-item.kg-block{border:2px solid #a33e30}.kg-for{color:#57534e;font-size:.9rem}.kg-warn{color:#8c2318;font-weight:600}
+  @media print{.kg-add,.kg-go,.kg-ph,.kg-tabs,.kg-conds,#kgSafety{display:none!important}.kg-grid{display:block}.kg-card{box-shadow:none;border:1px solid #bbb;margin-bottom:8px;break-inside:avoid}}
 </style>
 </head>
 <body data-lens="both">
@@ -632,7 +674,7 @@ tailwind.config = {
         <input id="heroQ" type="search" enterkeyhint="search" autocomplete="off" aria-label="Search conditions, herbs or routines" placeholder="Search: Haldi, Adrak, Joint care…">
       </form>
       <div class="flex flex-wrap gap-3 mt-4">
-        <a class="hx-cta grow sm:grow-0 justify-center gap-1.5" href="#conditions"><span>Explore Conditions</span> <span class="arr" aria-hidden="true">→</span></a>
+        <a class="hx-cta grow sm:grow-0 justify-center gap-1.5" href="#guide"><span>Explore Conditions</span> <span class="arr" aria-hidden="true">→</span></a>
         <a class="hx-cta alt grow sm:grow-0 justify-center" href="#plan">Build My Plan</a>
       </div>
     </div>
@@ -647,13 +689,13 @@ tailwind.config = {
           <ul class="flex flex-wrap gap-2"><li class="hx-chip c-sun"><span aria-hidden="true">🌞</span> <span>7:00 Sun &amp; methi</span></li><li class="hx-chip c-sky"><span aria-hidden="true">🦴</span> <span>10:30 Exercise</span></li><li class="hx-chip c-leaf"><span aria-hidden="true">🍲</span> <span>1:30 Bone-friendly meals</span></li></ul>
           <div class="mt-auto pt-4"><a class="hx-cta" href="#wellness">Open Senior Wellness Plan <span class="arr" aria-hidden="true">→</span></a></div>
         </div>
-        <div class="hx-slide" id="hx1" role="group" aria-roledescription="slide" aria-label="Conditions &amp; Herbs">
+        <div class="hx-slide" id="hx1" role="group" aria-roledescription="slide" aria-label="Condition Guide">
           <span class="hx-badge">Evidence + tradition</span>
-          <h2 class="hx-h">Conditions &amp; Herbs</h2>
+          <h2 class="hx-h">Condition Guide</h2>
           <div class="hx-photo"><img src="images/home/superfoods.webp" alt="Greens, turmeric, seeds, berries and avocado in bowls" width="1100" height="690"></div>
           
-          <ul class="flex flex-wrap gap-2"><li class="hx-chip c-sun"><span aria-hidden="true">🌿</span> <span>Turmeric</span></li><li class="hx-chip c-leaf"><span aria-hidden="true">🌱</span> <span>Ashwagandha</span></li><li class="hx-chip c-berry"><span aria-hidden="true">🌺</span> <span>Hibiscus</span></li></ul>
-          <div class="mt-auto pt-4"><a class="hx-cta" href="#conditions">Explore All Conditions <span class="arr" aria-hidden="true">→</span></a></div>
+          <ul class="flex flex-wrap gap-2"><li class="hx-chip c-sun"><span aria-hidden="true">🌿</span> <span>Turmeric</span></li><li class="hx-chip c-leaf"><span aria-hidden="true">🌱</span> <span>Methi</span></li><li class="hx-chip c-berry"><span aria-hidden="true">🌺</span> <span>Ragi</span></li></ul>
+          <div class="mt-auto pt-4"><a class="hx-cta" href="#guide">Open the Condition Guide <span class="arr" aria-hidden="true">→</span></a></div>
         </div>
         <div class="hx-slide" id="hx2" role="group" aria-roledescription="slide" aria-label="My Healing Plan">
           <span class="hx-badge">Custom daily protocol</span>
@@ -673,7 +715,7 @@ tailwind.config = {
   </div>
 
   <div class="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6 mt-8 lg:mt-10">
-    <a class="ph-card" href="#database"><img src="images/home/food-groups.webp" alt="" loading="lazy"><span class="ph-cap"><span class="ph-t">Food &amp; Botanical Database</span><span class="ph-s">Foods and herbs, A to Z</span></span></a>
+    <a class="ph-card" href="#guide"><img src="images/home/food-groups.webp" alt="" loading="lazy"><span class="ph-cap"><span class="ph-t">Condition Guide</span><span class="ph-s">Everyday kitchen remedies</span></span></a>
     <a class="ph-card" href="#protocols"><img src="images/home/strawberry-chia.webp" alt="" loading="lazy"><span class="ph-cap"><span class="ph-t">Explore Complex Protocols</span><span class="ph-s">Step-by-step phases</span></span></a>
   </div>
 
@@ -805,42 +847,27 @@ tailwind.config = {
   </div>
 </section>
 
-<!-- DATABASE -->
-<section id="view-database" class="view">
-  <img class="pg-banner" style="object-fit:contain;background:#f3f3f3" src="images/home/food-groups.webp" alt="" loading="lazy">
-  <span class="text-xs font-semibold uppercase tracking-widest text-champagne-600">Apothecary &amp; Nutrition</span>
-  <h2 class="text-4xl sm:text-5xl font-bold text-obsidian-900 mt-1">Food &amp; Botanical Database</h2>
-  <p class="mt-2 text-stone-600 max-w-3xl text-sm sm:text-base">Foods and medicinal herbs across these traditions, indexed by practitioner, organ system, mineral profile, preparation method, and evidence grade.</p>
+<!-- CONDITION GUIDE -->
+<section id="view-guide" class="view">
+  <span class="text-xs font-semibold uppercase tracking-widest text-champagne-600">Kitchen &amp; Pantry Guide</span>
+  <h1 class="text-4xl sm:text-5xl font-bold text-obsidian-900 mt-1">Condition Guide</h1>
+  <p class="mt-2 text-stone-700 max-w-3xl text-base">Start with what is troubling you. Each remedy uses everyday food from an Indian-subcontinent kitchen. These are supports alongside your doctor’s care, not cures.</p>
 
-  <div class="card p-5 mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-    <div class="lg:col-span-2"><label class="text-[12.3px] font-semibold uppercase tracking-wider text-stone-500 block mb-1">Search</label><input id="q" placeholder="Name, Latin binomial, compound, or action (e.g. iodine, bile, nettle)…"></div>
-    <div><label class="text-[12.3px] font-semibold uppercase tracking-wider text-stone-500 block mb-1">Category</label><select id="fKind"><option value="">All entries</option><option value="Food">Food</option><option value="Herb">Herb</option></select></div>
-    <div><label class="text-[12.3px] font-semibold uppercase tracking-wider text-stone-500 block mb-1">Practitioner</label><select id="fP"></select></div>
-    <div><label class="text-[12.3px] font-semibold uppercase tracking-wider text-stone-500 block mb-1">Organ system</label><select id="fO"></select></div>
-    <div><label class="text-[12.3px] font-semibold uppercase tracking-wider text-stone-500 block mb-1">Mineral</label><select id="fM"></select></div>
-    <div><label class="text-[12.3px] font-semibold uppercase tracking-wider text-stone-500 block mb-1">Preparation</label><select id="fPr"></select></div>
-    <div><label class="text-[12.3px] font-semibold uppercase tracking-wider text-stone-500 block mb-1">Evidence grade</label><select id="fE"><option value="">All grades</option><option value="some">Some support</option><option value="limited">Limited</option><option value="none">Unsupported</option><option value="harm">Safety concern</option></select></div>
-  </div>
+  <h2 class="text-2xl font-bold text-obsidian-900 mt-6">Step 1: Pick a condition</h2>
+  <div class="kg-tabs" id="kgTabs" role="tablist" aria-label="Who is this for"></div>
+  <div class="kg-conds" id="kgConds" role="tabpanel"></div>
 
-  <div class="card p-5 mt-5 border-l-8 border-[#a33e30]">
+  <div class="card p-5 mt-5 border-l-8 border-[#a33e30]" id="kgSafety">
     <div class="flex flex-wrap items-center justify-between gap-2">
-      <h3 class="text-2xl font-semibold text-[#8c2318]">Check contraindications</h3>
-      <label class="flex items-center gap-2 text-sm cursor-pointer"><input type="checkbox" id="hideFlag" style="width:auto"> Hide entries with a matching caution</label>
+      <h2 class="text-2xl font-semibold text-[#8c2318]">Safety check: do any of these apply?</h2>
+      <label class="flex items-center gap-2 text-sm cursor-pointer"><input type="checkbox" id="kgHide"> Hide remedies flagged for me</label>
     </div>
-    <p class="text-xs text-stone-700 mt-1">Select any that apply. Entries whose listed cautions mention that condition are flagged and the matching words are highlighted. A missing flag does not mean an item is safe; confirm with your prescriber or pharmacist.</p>
-    <div id="condChips" class="flex flex-wrap gap-2 mt-3"></div>
-    <p id="condMsg" class="text-sm font-semibold mt-3 text-[#8c2318]"></p>
+    <div id="kgChecks" class="flex flex-wrap gap-2 mt-3"></div>
+    <p class="text-xs text-stone-700 mt-2">A missing warning does not mean a food is safe for you. Check with your doctor or pharmacist, especially with several medicines, kidney disease or pregnancy.</p>
   </div>
 
-  <div class="flex flex-wrap items-center justify-between gap-3 mt-5">
-    <p id="count" class="text-sm font-semibold text-obsidian-900"></p>
-    <div class="flex items-center gap-2">
-      <button class="pill-btn" id="toggleAll">Expand all cards</button>
-      <button class="pill-btn" id="reset">Reset filters</button>
-    </div>
-  </div>
-  <p class="text-xs text-stone-500 mt-2">Tip: expand all cards, then use the Traditional / Both / Modern pill in the header to see the lens change on every card.</p>
-  <div id="dbGrid" class="grid md:grid-cols-2 xl:grid-cols-3 gap-4 mt-4"></div>
+  <div id="kgBar"></div>
+  <div id="kgStep2" class="mt-6"></div>
 </section>
 
 <!-- PROTOCOLS -->
@@ -929,6 +956,7 @@ tailwind.config = {
 <!-- MY PLAN -->
 <section id="view-plan" class="view">
   <img class="pg-banner" src="images/home/berry-chia.webp" alt="" loading="lazy">
+  <div id="kgPlan"></div>
   <div id="planRoot"><noscript>The planner needs JavaScript.</noscript></div>
 </section>
 
@@ -1006,7 +1034,7 @@ tailwind.config = {
     <h2 class="text-2xl font-semibold text-obsidian-900">Privacy</h2>
     <ul class="list-disc pl-5 space-y-1.5">
       <li>There is no advertising, no analytics and no server-side account on this site, and it sets no cookies. If you use the optional My Plan profile, your name, email, plans and daily logs are stored only in your own browser’s local storage on this device. They are never sent to us or anyone else. Clearing browser data deletes them, so download a backup if you want to keep them. Your searches and filter choices also stay in your browser.</li>
-      <li>Senior Wellness answers, today’s ticked boxes and your text-size, language, daily energy check-in, weekly tracker and shopping ticks are also kept only in this browser’s local storage. Clearing your browser data removes them. The read-aloud buttons use your device’s own speech voices (some browsers send the text to their voice provider), and the WhatsApp buttons open WhatsApp with a message that you choose whether to send.</li>
+      <li>Senior Wellness answers, today’s ticked boxes and your text-size, language, daily energy check-in, weekly tracker and shopping ticks, and your Condition Guide safety choices and kitchen remedy list, are also kept only in this browser’s local storage. Clearing your browser data removes them. The read-aloud buttons use your device’s own speech voices (some browsers send the text to their voice provider), and the WhatsApp buttons open WhatsApp with a message that you choose whether to send.</li>
       <li>The page loads fonts from Google Fonts and a styling library from the Tailwind CDN, so those providers can see your IP address and browser details under their own policies.</li>
       <li>The site is hosted on Vercel, which keeps standard server logs (such as IP address and requested page) for security and operation.</li>
     </ul>
@@ -1021,7 +1049,7 @@ tailwind.config = {
   <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid md:grid-cols-3 gap-8">
     <div class="space-y-2.5">
       <p class="serif text-2xl text-white font-semibold">The Natural Healing Atlas</p>
-      <p class="leading-relaxed">A free educational guide. Not medical advice; it does not replace diagnosis or treatment by a licensed clinician. Doses are deliberately omitted. If you think you have an emergency, call your local emergency number.</p>
+      <p class="leading-relaxed">A free educational guide. Not medical advice; it does not replace diagnosis or treatment by a licensed clinician. Food portions shown are everyday kitchen amounts, not prescribed doses. If you think you have an emergency, call your local emergency number.</p>
       <p class="text-stone-500">Last reviewed 24 Nov 2026 · No ads · No tracking</p>
     </div>
     <nav aria-label="Footer" class="grid grid-cols-2 gap-x-6 gap-y-1.5 content-start" id="footNav"></nav>
@@ -1609,12 +1637,12 @@ const evBadge=e=>`<span class="ev ev-${e}">${EVL[e]}</span>`;
 const lens=(trad,mod)=>`<div class="trad lensL text-sm mb-2.5"><div class="text-[11.2px] uppercase tracking-widest text-champagne-600 font-bold mb-0.5">Traditional reasoning</div>${trad}</div><div class="modern lensM text-sm"><div class="text-[11.2px] uppercase tracking-widest text-sage-700 font-bold mb-0.5">Modern biochemical parallel</div>${mod}</div>`;
 
 /* ============ NAV & ROUTING ============ */
-const VIEWS=[['home','Home'],['conditions','Conditions'],['wellness','Senior Wellness'],['plan','My Plan'],['terrain','Practitioners'],['database','Database'],['protocols','Protocols'],['physiology','Physiology'],['safety','Safety'],['sources','Sources'],['learn','Glossary & FAQ'],['about','About']];
-const MORE=['protocols','physiology','safety','sources','learn','about'];
+const VIEWS=[['home','Home'],['guide','Condition Guide'],['wellness','Senior Wellness'],['plan','My Plan'],['terrain','Practitioners'],['conditions','Condition Library'],['protocols','Protocols'],['physiology','Physiology'],['safety','Safety'],['sources','Sources'],['learn','Glossary & FAQ'],['about','About']];
+const MORE=['conditions','protocols','physiology','safety','sources','learn','about'];
 const DLAB={terrain:'Compare'};
 const TITLES={home:'Natural Healing Atlas — A free guide to natural health options',terms:'Terms, Privacy & Disclaimer'};
 VIEWS.forEach(([k,l])=>TITLES[k]=TITLES[k]||l+' · Natural Healing Atlas');TITLES.terms+=' · Natural Healing Atlas';
-const FULL={protocols:'Explore Complex Protocols',physiology:'Physiology vs. Tradition',safety:'Safety & Risk Registry',sources:'Primary Sources & Evidence',learn:'Glossary & FAQ',about:'About this guide'};
+const FULL={conditions:'Condition Library',protocols:'Explore Complex Protocols',physiology:'Physiology vs. Tradition',safety:'Safety & Risk Registry',sources:'Primary Sources & Evidence',learn:'Glossary & FAQ',about:'About this guide'};
 const MAIN=VIEWS.filter(v=>!MORE.includes(v[0]));
 const link=(k,l,c='')=>`<a class="navlink ${c}" data-v="${k}" href="#${k}">${l}</a>`;
 $('#navD').innerHTML=MAIN.map(([k,l])=>link(k,DLAB[k]||l)).join('')+`<div class="relative" id="moreWrap"><button type="button" id="moreBtn" class="navlink" aria-haspopup="true" aria-expanded="false" aria-controls="moreMenu"><span>More</span> <span aria-hidden="true">▾</span></button><div id="moreMenu" class="hidden">${MAIN.map(([k,l])=>link(k,DLAB[k]||l,'ov')).join('')}${MORE.map(k=>link(k,FULL[k])).join('')}</div></div>`;
@@ -1649,26 +1677,26 @@ function fitNav(){
     if(innerWidth<1024)['wellness','terrain'].forEach(k=>link(k).classList.add('off'));
     if(over())row.classList.add('tight');
     if(over())row.classList.add('tighter');
-    for(const k of ['terrain','wellness','database','plan','conditions']){if(!over())break;link(k).classList.add('off')}
+    for(const k of ['terrain','wellness','plan','guide']){if(!over())break;link(k).classList.add('off')}
   }
   nav.querySelectorAll('#moreMenu a.ov').forEach(a=>a.classList.toggle('off',!nav.querySelector(`:scope>a[data-v="${a.dataset.v}"]`).classList.contains('off')));
 }
 addEventListener('resize',()=>{closeMore();closePop();if(innerWidth>=768)drawer(false);fitNav()});
 document.fonts&&document.fonts.ready.then(fitNav);
 
-/* hero search: routines → Senior Wellness, conditions → Conditions, everything else → Database */
-const ALIAS={haldi:'turmeric',methi:'fenugreek',adrak:'ginger',lehsun:'garlic',kalonji:'nigella'};
+/* hero search: routines → Senior Wellness, kitchen conditions and foods → Condition Guide, other illnesses → Condition Library */
+const ALIAS={sugar:'diabetes',cholestrol:'cholesterol'};
 $('#heroSearch').onsubmit=e=>{
-  e.preventDefault();let q=$('#heroQ').value.trim().toLowerCase();if(!q)return;q=ALIAS[q]||q;
-  const toDB=()=>{$('#q').value=q;['#fKind','#fP','#fO','#fM','#fPr','#fE'].forEach(x=>$(x).value='');drawDB();location.hash='database'};
-  if(/senior|elder|bone|routine|exercise|balance|yoga/.test(q)){location.hash='wellness';return}
+  e.preventDefault();let q=$('#heroQ').value.trim().toLowerCase();if(!q)return;
+  if(/senior|elder|routine|exercise|balance|yoga/.test(q)){location.hash='wellness';return}
+  if(window.kgSearch&&window.kgSearch(q))return;
+  q=ALIAS[q]||q;
   const hit=w=>CONDS.some(c=>(c.n+' '+c.sum).toLowerCase().includes(w));
   const word=hit(q)?q:q.split(/\s+/).find(w=>w.length>3&&w!=='care'&&w!=='pain'&&hit(w));
-  const herb=DB.some(x=>(x.n+' '+I18N.haystack(x)).toLowerCase().includes(q));
-  if(word&&!herb){$('#cq').value=word;drawConds();location.hash='conditions'}else toDB();
+  if(word){$('#cq').value=word;drawConds();location.hash='conditions'}else location.hash='guide';
 };
 function route(){
-  let h=location.hash.slice(1),sub=''; if(h.startsWith('wellness-')){sub=h;h='wellness'} if(h.startsWith('wellness?')){sub='wlResult';h='wellness'} if(!VIEWS.some(v=>v[0]===h)&&h!=='terms') h='home';
+  let h=location.hash.slice(1),sub=''; if(h.startsWith('wellness-')){sub=h;h='wellness'} if(h.startsWith('wellness?')){sub='wlResult';h='wellness'} if(h==='database')h='guide'; if(!VIEWS.some(v=>v[0]===h)&&h!=='terms') h='home';
   document.title=TITLES[h];
   $$('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+h));
   $$('.navlink').forEach(a=>a.classList.toggle('active',a.dataset.v===h));
@@ -1716,58 +1744,13 @@ $('#emunct').innerHTML=EMUNCT.map(e=>`<div class="pb-3 border-b border-black/5 l
 $('#threads').innerHTML=THREADS.map(t=>`<li>${t}</li>`).join('');
 $('#diverge').innerHTML=DIVERGE.map(t=>`<li>${t}</li>`).join('');
 
-/* ============ DATABASE ============ */
-let allExpanded=false;
-function opts(el,label,arr,labelFn){el.innerHTML=`<option value="">${label}</option>`+arr.map(a=>`<option value="${a}">${labelFn?labelFn(a):a}</option>`).join('')}
-opts($('#fP'),'All practitioners',Object.keys(PR),k=>PR[k].name);
-opts($('#fO'),'All systems',ORGANS);opts($('#fM'),'Any mineral',MINERALS);opts($('#fPr'),'Any preparation',PREPS);
+/* Condition labels still used by the translation layer */
 const COND={
  thy:{l:'Thyroid disease',re:/thyroid|iodine/i},
  kid:{l:'Kidney disease / hyperkalaemia',re:/kidney|renal|hyperkal|potassium load|oxalate|stone/i},
  bleed:{l:'Anticoagulants / bleeding risk',re:/anticoag|bleed|antiplatelet|warfarin|vitamin K|blood.thin/i},
  dia:{l:'Diabetes / hypoglycaemia',re:/glucose|diabet|hypoglyc|insulin|sugar|metformin/i},
  preg:{l:'Pregnancy',re:/pregnan|labour/i}};
-let condSel=new Set();
-function drawCond(){
-  $('#condChips').innerHTML=Object.entries(COND).map(([k,c])=>`<button class="pill-btn ${condSel.has(k)?'on':''}" data-k="${k}">${I18N.CL(k)}</button>`).join('');
-  $$('#condChips button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;condSel.has(k)?condSel.delete(k):condSel.add(k);drawCond();drawDB()});
-}
-function hlC(text){if(I18N.lang!=='en')return text;let out=text;condSel.forEach(k=>{out=out.replace(new RegExp(COND[k].re.source,'gi'),m=>`<mark class="cm">${m}</mark>`)});return out}
-function drawDB(){
-  const q=$('#q').value.trim().toLowerCase(),k=$('#fKind').value,p=$('#fP').value,o=$('#fO').value,m=$('#fM').value,pr=$('#fPr').value,e=$('#fE').value;
-  const sel=[...condSel],hide=$('#hideFlag').checked;
-  let res=DB.filter(x=>(!k||x.k===k)&&(!p||x.p.includes(p))&&(!o||x.o.includes(o))&&(!m||x.m.includes(m))&&(!pr||x.pr.includes(pr))&&(!e||x.ev===e)&&
-    (!q||(x.n+' '+x.lat+' '+x.t+' '+x.mo+' '+x.c+' '+x.o.join(' ')+' '+x.m.join(' ')+' '+I18N.haystack(x)).toLowerCase().includes(q)));
-  const flags=x=>sel.filter(c=>COND[c].re.test(x.c));
-  const nFlag=res.filter(x=>flags(x).length).length;
-  if(sel.length){
-    $('#condMsg').textContent=I18N.T('db.condMsg',nFlag,res.length,sel.map(c=>I18N.CL(c)).join(I18N.lang==='ur'?'، ':', '));
-    if(hide)res=res.filter(x=>!flags(x).length);
-    res=[...res].sort((a,b)=>(flags(b).length>0)-(flags(a).length>0));
-  } else $('#condMsg').textContent='';
-  $('#count').textContent=`${res.length} of ${DB.length} entries`;
-  $('#dbGrid').innerHTML=res.length?res.map(x=>{const f=flags(x);return `
-  <details class="card p-4 ${sel.length?(f.length?'flagcard':'okcard'):''}" ${allExpanded?'open':''}>
-    <summary class="flex justify-between gap-2 items-start">
-      <div class="flex items-start gap-3">${wikiBox(x.n)}<div><h3 class="text-2xl font-semibold text-obsidian-900 leading-tight">${x.n}</h3><p class="text-xs italic text-stone-600">${x.lat}</p>${WIKI[x.n]?`<p class="text-[13.5px] text-stone-700 mt-0.5"><b>Also called:</b> ${WIKI[x.n].a}</p>`:""}
-        ${sel.length?(f.length?`<div class="mt-1">${f.map(c=>`<span class="fl">⚠ ${I18N.CL(c)}</span>`).join('')}</div>`:`<div class="mt-1 text-[12.3px] text-sage-700">No listed caution for your selection</div>`):''}</div></div>
-      <div class="text-right shrink-0">${evBadge(x.ev)}<div class="text-[12.3px] text-stone-600 mt-1">${x.k}</div></div>
-    </summary>
-    <div class="mt-2">${x.p.map(a=>`<span class="tag">${PR[a].name}</span>`).join('')}${x.o.map(a=>`<span class="tag" style="background:#d7e3d8">${a}</span>`).join('')}${x.m.map(a=>`<span class="tag" style="background:#f6e3b4">${a}</span>`).join('')}${x.pr.map(a=>`<span class="tag" style="background:#fff;border:1px solid #d9c9a3">${a}</span>`).join('')}</div>
-    <p class="mt-3 text-xs text-stone-600">Traditional claim credited to <b>${x.p.map(a=>PR[a].name).join(', ')}</b>. The modern note reflects current clinical literature.</p>
-    <div class="mt-2">${lens(x.t,x.mo)}${I18N.altHTML(x)}</div>
-    <div class="mt-3 text-sm p-2 rounded-lg bg-[#a33e30]/10 border border-[#a33e30]/20 text-[#7a261b]"><b>Cautions:</b> ${hlC(x.c)}</div>
-  </details>`}).join(''):`<p class="col-span-full text-center text-stone-600 py-10">No entries match these filters.</p>`;
-}
-['#q','#fKind','#fP','#fO','#fM','#fPr','#fE','#hideFlag'].forEach(s=>$(s).addEventListener('input',drawDB));
-$('#reset').onclick=()=>{['#q','#fKind','#fP','#fO','#fM','#fPr','#fE'].forEach(s=>$(s).value='');$('#hideFlag').checked=false;condSel.clear();allExpanded=false;$('#toggleAll').textContent='Expand all cards';drawCond();drawDB()};
-$('#toggleAll').onclick=()=>{
-  allExpanded=!allExpanded;
-  $('#toggleAll').textContent=allExpanded?'Collapse all cards':'Expand all cards';
-  $$('#dbGrid details').forEach(d=>d.open=allExpanded);
-};
-function jumpDB(prep){$('#fPr').value=prep;['#q','#fKind','#fP','#fO','#fM','#fE'].forEach(s=>$(s).value='');drawDB();location.hash='database'}
-drawCond();drawDB();
 
 /* ============ ROUTINES & APOTHECARY DATA ============ */
 const RHYTHM={
@@ -1804,9 +1787,9 @@ const APO=[
   warn:'Never apply to open wounds, burns or infected skin. Stop for burning, rash or blistering. Do not sleep on a heat pad over a pack. Clays can be contaminated with lead or arsenic.'}];
 function drawApo(){
   $('#apo').innerHTML=`<h3 class="text-4xl font-bold text-obsidian-900">Apothecary Preparation Guide</h3>
-  <p class="text-sm text-stone-700 mt-1 max-w-3xl">How the traditional methods are prepared. This explains technique, not dosing. Never prepare herbs graded "Safety concern" in the database, and check every herb with a pharmacist if you take medicines.</p>
-  <div class="grid md:grid-cols-2 gap-4 mt-4">${APO.map(a=>{const n=DB.filter(x=>x.pr.includes(a.n)).length;return `
-   <div class="card p-5"><div class="flex items-center justify-between gap-2"><h4 class="text-3xl font-semibold text-obsidian-900">${a.icon} ${a.n}</h4><button class="pill-btn text-xs" onclick="jumpDB('${a.n}')">${n} database entries →</button></div>
+  <p class="text-sm text-stone-700 mt-1 max-w-3xl">How the traditional methods are prepared. This explains technique, not dosing. Never prepare anything listed as a danger on the Safety page, and check every herb with a pharmacist if you take medicines.</p>
+  <div class="grid md:grid-cols-2 gap-4 mt-4">${APO.map(a=>{return `
+   <div class="card p-5"><div class="flex items-center justify-between gap-2"><h4 class="text-3xl font-semibold text-obsidian-900">${a.icon} ${a.n}</h4></div>
    <p class="text-sm mt-1 text-stone-700"><b>Best for:</b> ${a.best}</p>
    <ol class="mt-3 text-sm list-decimal pl-5 space-y-1.5">${a.steps.map(t=>`<li>${t}</li>`).join('')}</ol>
    <div class="mt-3 text-sm p-2 rounded-lg bg-[#a33e30]/10 border border-[#a33e30]/20 text-[#7a261b]"><b>Watch-outs:</b> ${a.warn}</div></div>`}).join('')}</div>
@@ -2224,7 +2207,7 @@ CONDS.forEach(c=>{c.med=MEDNOTE[c.id]||{}});
 /* ============ CONDITIONS RENDER ============ */
 const medSel=new Set(),tabState={};
 const TABS=[['Overview & Practitioners','ov'],['Clinical Diet Explained','diet'],['Food Matrix','mx'],['Sample 1-Day Meal Plan','plan']];
-const condRel=c=>c.rel.map(nm=>DB.find(x=>x.n.toLowerCase().startsWith(nm.toLowerCase()))).filter(Boolean);
+const KGMAP={diabetes:'sugar',bp:'bp',digestive:'gut',arthritis:'joints',mood:'sleep'};
 function mxItem(it){
   const [n,f=[],w='']=it, hit=f.filter(m=>medSel.has(m));
   const note=hit.length?`<div class="text-[11.5px] mt-0.5 font-normal">⚠ ${hit.map(m=>MEDS[m]).join(' · ')}: ${w}</div>`:'';
@@ -2245,7 +2228,7 @@ function panels(c){
     <div class="modern lensM text-sm"><div class="text-[10px] uppercase tracking-widest text-sage-700 font-bold mb-0.5">What modern evidence says</div>${c.modern}</div>
     <div class="mt-3 p-3 rounded-xl bg-sage-50 border border-sage-100 text-sm"><b class="text-sage-800">Reasonable to try alongside medical care</b><ul class="list-disc pl-5 mt-1 space-y-0.5">${c.safe.map(s=>`<li>${s}</li>`).join('')}</ul></div>
     <div class="mt-3 p-3 rounded-xl bg-[#a33e30]/10 border border-[#a33e30]/20 text-sm text-[#7a261b]"><b>See a doctor:</b> ${c.doctor}</div>
-    ${condRel(c).length?`<div class="mt-3 text-xs"><span class="text-stone-500 font-semibold uppercase tracking-wider">Related database entries</span><div class="mt-1">${condRel(c).map(x=>`<a href="#database" class="tag hover:bg-black/10" data-q="${x.n.replace(/"/g,'')}">${x.n}</a>`).join('')}</div></div>`:''}`;
+    ${KGMAP[c.id]?`<div class="mt-3"><a href="#guide" class="pill-btn" data-kgopen="${KGMAP[c.id]}">🍲 See kitchen remedies in the Condition Guide →</a></div>`:''}`;
   if(!c.full)return [ov];
   const d=c.diet,m=c.mx,p=c.plan;
   const diet=`${medBox}<h3 class="text-2xl font-semibold text-obsidian-900">${d.title}</h3><p class="text-sm mt-1.5 text-stone-700">${d.intro}</p>
@@ -2278,7 +2261,6 @@ function drawConds(){
       ${ps.map((h,i)=>`<div class="cpanel ${i===t?'':'hidden'}" data-p="${i}" role="tabpanel">${h}</div>`).join('')}
     </div>
   </details>`}).join(''):'<p class="col-span-full text-center text-stone-600 py-10">No conditions match. Try a different word.</p>';
-  $$('#condList a[data-q]').forEach(a=>a.onclick=()=>{setTimeout(()=>{$('#q').value=a.dataset.q;['#fKind','#fP','#fO','#fM','#fPr','#fE'].forEach(s=>$(s).value='');drawDB()},0)});
 }
 $('#condList').addEventListener('click',e=>{
   const b=e.target.closest('.ctab');
@@ -2299,7 +2281,7 @@ const FAQ=[
 ['Why include practitioners who made claims that science does not support?','People already ask about them. Showing exactly what each one taught, next to what the evidence says, helps you judge for yourself. Credit is not endorsement.'],
 ['How do I find natural options for my condition?','Open Conditions A–Z, search for it, and read the four parts: what was taught, what evidence says, what is reasonable to try, and when to see a doctor. The related database entries link to the foods and herbs mentioned.'],
 ['What do the evidence grades mean?','Some support means a plausible mechanism plus human evidence. Limited means mostly lab, animal, small-trial or traditional use. Unsupported means no credible evidence or evidence against. Safety concern means documented serious harm.'],
-['Can I use these remedies with my medicines?','Many herbs change how drugs work. Use the contraindication checker in the Database and show the list to your pharmacist or doctor first. A missing warning does not prove safety.'],
+['Can I use these remedies with my medicines?','Many herbs change how drugs work. Use the safety check in the Condition Guide and show the list to your pharmacist or doctor first. A missing warning does not prove safety.'],
 ['What are the Traditional and Modern lenses?','Traditional shows the reasoning the practitioner gave. Modern shows the matching physiology and clinical findings. Use the switch in the header to read either one alone.'],
 ['Does it cost anything, and is my data collected?','It is free, has no ads and no server accounts, and does not collect personal data. The optional My Plan profile is stored only in your browser on your own device. See the Terms &amp; Privacy page for the details.']
 ];
@@ -3233,7 +3215,7 @@ function drawTaxo(){const box=$('#taxo');if(!box)return;
 document.addEventListener('click',e=>{const t=e.target.closest('[data-tx]');if(t){TX.gid=TX.gid===t.dataset.tx?null:t.dataset.tx;drawTaxo();return}const p=e.target.closest('[data-plan]');if(p){const id=p.dataset.plan;location.hash='#plan';setTimeout(()=>{startWizard(id==='custom'?null:id);if(id==='custom'){PL.W.gid='cardio';PL.W.cid='custom';PL.W.cg='cardio';plRender()}},30)}});
 
 (function(){const hv=document.getElementById('view-home');if(hv){const keys=['salmon','olive','kale','berries','lentils','oats','walnuts','ginger'];const d=document.createElement('section');d.className='mt-12';d.innerHTML='<span class="text-xs font-semibold uppercase tracking-widest text-champagne-600">Food, plants and movement</span><h2 class="text-3xl sm:text-4xl font-bold text-obsidian-900 mt-1">What this looks like on the plate</h2><p class="mt-2 text-stone-700 max-w-3xl">Most natural-health advice, in practice, is food, plants, movement and sleep. A few of the staples that appear throughout the guide.</p><div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-5">'+keys.map(k=>fig(imgBy(k),'h-44')).join('')+'</div>';hv.appendChild(d)}
-const sv=document.getElementById('view-sources');if(sv){const c=document.createElement('div');c.className='card p-6 mt-6';c.innerHTML='<h3 class="text-2xl font-semibold text-obsidian-900">Image credits</h3><p class="text-sm text-stone-700 mt-1">Photographs are from Wikimedia Commons under the licences shown (CC0 and public domain need no credit; others are credited as required). Click a title for the original file page. Pictures in the Food &amp; Botanical Database and in your plan\'s herb cards are each item\'s lead image from its Wikipedia article, loaded live (free licences; follow the article to the file page for author and licence).</p><ul class="mt-3 text-sm space-y-1.5 list-disc pl-5">'+IMGS.concat(Object.values(ANAT)).map(m=>`<li><a class="underline" href="${imgPage(m)}" target="_blank" rel="noopener noreferrer">${m.n}</a>: ${m.a}, ${m.l}</li>`).join('')+'</ul>';sv.appendChild(c)}})();
+const sv=document.getElementById('view-sources');if(sv){const c=document.createElement('div');c.className='card p-6 mt-6';c.innerHTML='<h3 class="text-2xl font-semibold text-obsidian-900">Image credits</h3><p class="text-sm text-stone-700 mt-1">Photographs are from Wikimedia Commons under the licences shown (CC0 and public domain need no credit; others are credited as required). Click a title for the original file page. Pictures in your plan\'s herb cards are each item\'s lead image from its Wikipedia article, loaded live (free licences; follow the article to the file page for author and licence).</p><ul class="mt-3 text-sm space-y-1.5 list-disc pl-5">'+IMGS.concat(Object.values(ANAT)).map(m=>`<li><a class="underline" href="${imgPage(m)}" target="_blank" rel="noopener noreferrer">${m.n}</a>: ${m.a}, ${m.l}</li>`).join('')+'</ul>';sv.appendChild(c)}})();
 drawTaxo();plInit();
 /* ============ SENIOR WELLNESS ============ */
 /* Images: images/wellness/<file>.webp (4:3). Replace a file to change a picture; */
@@ -3745,7 +3727,7 @@ wlFromURL();wlAll();
 if(new URLSearchParams(location.search).has('mobility')&&!location.hash)history.replaceState(null,'',location.pathname+location.search+'#wellness');
 drawApo();initSim();drawSources();
 function onLang(l){
-  drawCond();drawDB();l=l||I18N.lang;
+  l=l||I18N.lang;
   $('#heroQ').placeholder=({hi:'खोजें: हल्दी, अदरक, जोड़ों की देखभाल…',ur:'تلاش کریں: ہلدی، ادرک، جوڑوں کی دیکھ بھال…'})[l]||'Search: Haldi, Adrak, Joint care…';
   requestAnimationFrame(fitNav);
   if(l==='hi'||l==='en'){try{wlSetLang(l)}catch(e){}}
@@ -3777,5 +3759,6 @@ $('#view-sources').lastElementChild.querySelector('ul')?.insertAdjacentHTML('bef
 I18N.boot({DB,PR,COND,RISKS,onLang});
 onLang();
 </script>
+<script src="guide.js"></script>
 </body>
 </html>
