@@ -8,6 +8,8 @@
 var KEY='nha.lang',LANGS=['en','hi','ur'];
 var META={en:{dir:'ltr',loc:'en-GB',sep:', '},hi:{dir:'ltr',loc:'hi-IN',sep:', '},ur:{dir:'rtl',loc:'ur-PK',sep:'، '}};
 var NOTR=window.I18N_SKIP||'#nlangBar-none';
+/* Some areas have their own Hindi; Urdu may need a different (smaller) skip list. */
+function notr(){return lang==='ur'&&window.I18N_SKIP_UR||NOTR}
 var lang='en',ctx=null,rev={},pats=[],glossRes=null,booted=false,busy=false;
 var origText=new WeakMap(),origHTML=new WeakMap();
 var SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,NOSCRIPT:1};
@@ -121,7 +123,7 @@ function gloss(s){
 /* ---------- DOM pass ---------- */
 function inGloss(p){return p.closest&&p.closest(P2VIEWS.map(function(v){return '#view-'+v}).join(','))}
 function applyText(n){
-  var p=n.parentElement;if(!p||SKIP[p.tagName]||(p.closest&&p.closest(NOTR)))return;
+  var p=n.parentElement;if(!p||SKIP[p.tagName]||(p.closest&&p.closest(notr())))return;
   var o=origText.get(n);if(o===undefined){o=n.nodeValue;origText.set(n,o)}
   var t=null,nn=norm(o);
   if(nn){
@@ -136,7 +138,7 @@ function applyText(n){
 /* words that live in attributes: placeholders, screen-reader labels, picture descriptions */
 var ATTRS=['placeholder','aria-label','title','alt'],origAttr=new WeakMap();
 function applyAttrsOf(el){
-  if(!el.getAttribute||(el.closest&&el.closest(NOTR)))return;
+  if(!el.getAttribute||(el.closest&&el.closest(notr())))return;
   ATTRS.forEach(function(a){
     var cur=el.getAttribute(a);if(cur==null)return;
     var m=origAttr.get(el);if(!m){m={};origAttr.set(el,m)}
@@ -148,7 +150,7 @@ function applyAttrsOf(el){
 function applyTree(root){
   if(root.nodeType===3){applyText(root);return}
   if(root.nodeType===1&&root.querySelectorAll){applyAttrsOf(root);[].forEach.call(root.querySelectorAll('[placeholder],[aria-label],[title],[alt]'),applyAttrsOf)}
-  if(root.nodeType!==1||SKIP[root.tagName]||(root.closest&&root.closest(NOTR)))return;
+  if(root.nodeType!==1||SKIP[root.tagName]||(root.closest&&root.closest(notr())))return;
   var w=document.createTreeWalker(root,4),n,list=[];
   while((n=w.nextNode()))list.push(n);
   list.forEach(applyText);
