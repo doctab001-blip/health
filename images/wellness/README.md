@@ -1,4 +1,4 @@
-Add 4:3 `.webp` pictures here (about 800×600) with these exact names. Each appears on its card automatically.
-
-chair-sit-to-stand.webp · counter-heel-raises.webp · wall-push-ups.webp · seated-towel-rows.webp ·
-supported-tree-pose.webp · pelvic-bridge.webp · seated-marching.webp · seated-heel-toe-raises.webp
+Exercise pictures (4:3).
+- chair-sit-to-stand.webp, counter-heel-raises.webp: BruceBlaus, Wikimedia Commons, CC BY-SA 4.0 (resized).
+- *.svg: original drawings.
+To use your own picture, add it here and set `ext` (for example 'webp') for that exercise in WL_EX in index.html, removing any `credit`.
