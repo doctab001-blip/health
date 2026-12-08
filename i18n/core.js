@@ -127,6 +127,7 @@ function applyText(n){
     else if(inGloss(p)){var g=gloss(o);if(g!=null)t=g}
   }
   var v=t==null?o:t;
+  if(lang==='ur')v=v.replace(/→(\s*)$/,'←$1'); /* trailing arrows point the reading way */
   if(n.nodeValue!==v)n.nodeValue=v;
 }
 function applyTree(root){

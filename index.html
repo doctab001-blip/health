@@ -9,13 +9,13 @@
 <meta property="og:title" content="Natural Healing Atlas">
 <meta property="og:description" content="Natural options by condition, credited to the practitioners who taught them and graded against modern evidence. Free, no ads, optional on-device profile.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#1f4a3e">
+<meta name="theme-color" content="#4b5d23">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Healing Atlas">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23121715'/%3E%3Cpath d='M16 5c6 3.5 9 9 5.500 16-2 3.500-5.500 6-5.500 7 0-1-3.500-3.500-5.500-7C7 14 10 8.500 16 5Z' fill='%23cfa96e'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%232a3314'/%3E%3Cpath d='M16 5c6 3.5 9 9 5.500 16-2 3.500-5.500 6-5.500 7 0-1-3.500-3.500-5.500-7C7 14 10 8.500 16 5Z' fill='%23cfa96e'/%3E%3C/svg%3E">
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,9 +26,9 @@ tailwind.config = {
   theme: {
     extend: {
       colors: {
-        obsidian: { 950: '#0b0e0d', 900: '#121715', 800: '#1a221f', 700: '#26312d' },
+        obsidian: { 950: '#1f260f', 900: '#2a3314', 800: '#36421a', 700: '#333d1f' },
         alabaster: { 50: '#ffffff', 100: '#faf9f6', 200: '#f3f1ec', 300: '#e6e2d8' },
-        sage: { 50: '#f1f6f4', 100: '#dce8e3', 200: '#b8d1c7', 600: '#275c4d', 700: '#1d473b', 800: '#14332a' },
+        sage: { 50: '#f4f8ec', 100: '#e6efd6', 200: '#cfdfb3', 600: '#5c7029', 700: '#46571f', 800: '#3a471c' },
         champagne: { 300: '#e5cfa8', 400: '#cfa96e', 500: '#b48a4e', 600: '#936d38' }
       },
       fontFamily: {
@@ -54,7 +54,7 @@ tailwind.config = {
     background-color: var(--bg-canvas);
     background-image:
       radial-gradient(at 0% 0%, rgba(180, 138, 78, 0.07) 0px, transparent 48%),
-      radial-gradient(at 100% 15%, rgba(39, 92, 77, 0.06) 0px, transparent 52%);
+      radial-gradient(at 100% 15%, rgba(92, 112, 41, 0.06) 0px, transparent 52%);
     color: var(--ink-primary);
     font-family: "Plus Jakarta Sans", system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
@@ -115,7 +115,7 @@ tailwind.config = {
     border-radius: 9999px;
     font-size: 16.4px;
     font-weight: 500;
-    color: #26312d;
+    color: #333d1f;
     background: rgba(255, 255, 255, 0.65);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
@@ -130,9 +130,9 @@ tailwind.config = {
     transform: translateY(-1px);
   }
   .pill-btn.on {
-    background: #121715;
+    background: #2a3314;
     color: #faf9f6;
-    border-color: #121715;
+    border-color: #2a3314;
     box-shadow: 0 4px 14px rgba(18, 23, 21, 0.2);
   }
 
@@ -145,7 +145,7 @@ tailwind.config = {
     border-radius: 9999px;
     background: rgba(20, 25, 23, 0.045);
     border: 1px solid rgba(20, 25, 23, 0.07);
-    color: #26312d;
+    color: #333d1f;
     margin: 2px 4px 2px 0;
   }
 
@@ -161,7 +161,7 @@ tailwind.config = {
     gap: 5px;
     backdrop-filter: blur(8px);
   }
-  .ev-some { background: rgba(39, 92, 77, 0.11); color: #14332a; border: 1px solid rgba(39, 92, 77, 0.22); }
+  .ev-some { background: rgba(92, 112, 41, 0.11); color: #3a471c; border: 1px solid rgba(92, 112, 41, 0.22); }
   .ev-limited { background: rgba(180, 138, 78, 0.14); color: #755320; border: 1px solid rgba(180, 138, 78, 0.28); }
   .ev-none { background: rgba(163, 62, 48, 0.1); color: #7a261b; border: 1px solid rgba(163, 62, 48, 0.22); }
   .ev-harm { background: #8c2318; color: #ffffff; border: 1px solid #6e1910; }
@@ -174,9 +174,9 @@ tailwind.config = {
     border-radius: 0 8px 8px 0;
   }
   .lensM {
-    border-left: 2.5px solid #275c4d;
+    border-left: 2.5px solid #5c7029;
     padding: 6px 0 6px 14px;
-    background: linear-gradient(90deg, rgba(39, 92, 77, 0.05) 0%, transparent 100%);
+    background: linear-gradient(90deg, rgba(92, 112, 41, 0.05) 0%, transparent 100%);
     border-radius: 0 8px 8px 0;
   }
 
@@ -198,17 +198,17 @@ tailwind.config = {
     z-index: 1;
     font-weight: 600;
     min-width: 150px;
-    color: #121715;
+    color: #2a3314;
     border-right: 1px solid rgba(20, 25, 23, 0.07);
   }
   table.mx thead th {
-    background: #121715;
+    background: #2a3314;
     color: #faf9f6;
     font-family: "Playfair Display", Georgia, serif;
     font-size: 21.3px;
     font-weight: 600;
   }
-  table.mx thead th:first-child { background: #0b0e0d; color: #cfa96e; font-family: "Plus Jakarta Sans", sans-serif; font-size: 15px; text-transform: uppercase; letter-spacing: 0.08em; }
+  table.mx thead th:first-child { background: #1f260f; color: #cfa96e; font-family: "Plus Jakarta Sans", sans-serif; font-size: 15px; text-transform: uppercase; letter-spacing: 0.08em; }
 
   /* Nav Pills */
   .navlink {
@@ -220,9 +220,9 @@ tailwind.config = {
     transition: all 0.2s ease;
     white-space: nowrap;
   }
-  .navlink:hover { color: #121715; background: rgba(20, 25, 23, 0.05); }
+  .navlink:hover { color: #2a3314; background: rgba(20, 25, 23, 0.05); }
   .navlink.active {
-    background: #121715;
+    background: #2a3314;
     color: #faf9f6;
     font-weight: 600;
     box-shadow: 0 4px 12px rgba(18, 23, 21, 0.18);
@@ -249,19 +249,19 @@ tailwind.config = {
   details > summary { cursor: pointer; list-style: none; }
   details > summary::-webkit-details-marker { display: none; }
   .ph { cursor: pointer; transition: all 0.2s ease; }
-  .gauge{position:relative;height:22px;border-radius:11px;background:linear-gradient(90deg,#a33e30,#e3c35c 50%,#2f5a43)}
-  .gband{position:absolute;top:-5px;bottom:-5px;border:2px solid #12271e;border-radius:6px;background:rgba(255,255,255,.28)}
-  .gmk{position:absolute;top:-9px;width:5px;height:40px;background:#12271e;border-radius:3px;transform:translateX(-50%);transition:left .8s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 0 2px #fbf7ec}
+  .gauge{position:relative;height:22px;border-radius:11px;background:linear-gradient(90deg,#a33e30,#e3c35c 50%,#556b2f)}
+  .gband{position:absolute;top:-5px;bottom:-5px;border:2px solid #2a3314;border-radius:6px;background:rgba(255,255,255,.28)}
+  .gmk{position:absolute;top:-9px;width:5px;height:40px;background:#2a3314;border-radius:3px;transform:translateX(-50%);transition:left .8s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 0 2px #fbf7ec}
   .gtick{position:absolute;font-size:14.6px;color:#4a4a3f;transform:translateX(-50%)}
-  .bar{height:8px;border-radius:4px;background:#e9ddc0;overflow:hidden}.bar>i{display:block;height:100%;background:#2f5a43;border-radius:4px;transition:width .7s ease}
+  .bar{height:8px;border-radius:4px;background:#e9ddc0;overflow:hidden}.bar>i{display:block;height:100%;background:#556b2f;border-radius:4px;transition:width .7s ease}
   mark.cm{background:#f4b9a8;color:#5a1a0b;padding:0 2px;border-radius:3px}
-  .flagcard{border-left:6px solid #a33e30}.okcard{border-left:6px solid #2f5a43}
+  .flagcard{border-left:6px solid #a33e30}.okcard{border-left:6px solid #556b2f}
   .fl{display:inline-block;font-size:14.6px;font-weight:600;padding:2px 8px;border-radius:999px;background:#a33e30;color:#fff;margin:2px 3px 2px 0}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
-  .skip{position:absolute;left:-999px;top:8px;z-index:100;background:#121715;color:#fff;padding:8px 14px;border-radius:9999px;font-size:14.6px}
+  .skip{position:absolute;left:-999px;top:8px;z-index:100;background:#2a3314;color:#fff;padding:8px 14px;border-radius:9999px;font-size:14.6px}
   .skip:focus{left:12px}
-  input[type=checkbox],input[type=radio]{width:1.05rem!important;height:1.05rem;padding:0!important;flex:none;accent-color:#275c4d;box-shadow:none}
-  input[type=range]{padding:0!important;accent-color:#275c4d}
+  input[type=checkbox],input[type=radio]{width:1.05rem!important;height:1.05rem;padding:0!important;flex:none;accent-color:#5c7029;box-shadow:none}
+  input[type=range]{padding:0!important;accent-color:#5c7029}
   a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #b48a4e;outline-offset:2px}
   #toTop{position:fixed;right:16px;bottom:16px;z-index:50;display:none}
   @media print{
@@ -271,12 +271,6 @@ tailwind.config = {
     .card{box-shadow:none;border:1px solid #bbb;break-inside:avoid;backdrop-filter:none}
     details>*{display:block}
   }
-  .navlink{font-size:14.6px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.5rem .85rem;white-space:nowrap}
-  @media (min-width:1280px) and (max-width:1535px){.navlink{padding:.5rem .6rem;letter-spacing:.03em}#lensBar button{padding-left:.6rem!important;padding-right:.6rem!important}}
-  #lensBar button{font-size:13.5px!important;font-weight:700}
-  #navD{gap:.125rem}
-  #moreMenu{background:#faf9f6!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:0 18px 40px rgba(18,23,21,.28)!important;border:1px solid rgba(18,23,21,.12)!important;min-width:15rem}
-  #moreMenu .navlink{display:block;padding:.65rem 1rem;border-radius:12px;font-size:14.6px}
   .cpanel.hidden{display:none}
   @media print{.mcards{flex-wrap:wrap!important;overflow:visible!important}.mcards>article{width:48%!important}.pl-noprint{display:none!important}.pl-panel.hidden{display:block!important}.pl-panel{break-before:auto}.cpanel.hidden{display:block!important}.ctab,#medBar{display:none!important}}
   /* TEXT-SIZE FLOOR: nothing below ~14.5px anywhere except the header nav. Keep when adding new UI. */
@@ -286,7 +280,6 @@ tailwind.config = {
   [class*="text-[10px]"],[class*="text-[11.2px]"],[class*="text-[10.5px]"],[class*="text-[11px]"],[class*="text-[12px]"],[class*="text-[12.3px]"],[class*="text-[13px]"],[class*="text-[13.5px]"]{font-size:.8rem!important}
   [class*="text-[15px]"]{font-size:.92rem!important}
   #planRoot .card,#planRoot li,#planRoot td,#planRoot label,#planRoot p{font-size:max(1em,.94rem)}
-  header .navlink{font-size:14.6px!important}
 
   /* ===== PRINT (A4): light, compact, never clipped, safe with "Background graphics" off ===== */
   @page{size:A4;margin:13mm 11mm 15mm;@bottom-center{content:"Natural Healing Atlas · educational guide, not medical advice · page " counter(page);font:9pt sans-serif;color:#555}}
@@ -297,10 +290,10 @@ tailwind.config = {
     .glass-header,.glass-pill-bar{backdrop-filter:none!important}
     #planRoot,main{max-width:none!important}
     /* dark panels become light panels (saves ink, stays readable) */
-    .pl-dark,.bg-obsidian-900,.bg-obsidian-950{background:#fff!important;color:#14332a!important;box-shadow:none!important;border:1.5px solid #275c4d!important}
-    .pl-dark :is(.text-white,[class*="text-alabaster"]),.bg-obsidian-900 :is(.text-white,[class*="text-alabaster"]){color:#14332a!important}
+    .pl-dark,.bg-obsidian-900,.bg-obsidian-950{background:#fff!important;color:#3a471c!important;box-shadow:none!important;border:1.5px solid #5c7029!important}
+    .pl-dark :is(.text-white,[class*="text-alabaster"]),.bg-obsidian-900 :is(.text-white,[class*="text-alabaster"]){color:#3a471c!important}
     .pl-dark :is([class*="text-champagne"],[style*="#e5cfa8"],[style*="#cfa96e"]),.bg-obsidian-900 [class*="text-champagne"]{color:#7a5a2a!important}
-    .pl-dark [style*="rgba(255,255,255"]{background:#eef3f0!important;border-color:#9bb8ac!important;color:#14332a!important}
+    .pl-dark [style*="rgba(255,255,255"]{background:#eef4e2!important;border-color:#b0c48a!important;color:#3a471c!important}
     .pl-dark svg circle:first-child{stroke:#d9e3de!important}
     .pl-dark .absolute.bg-white\/40,.pl-dark [class*="bg-white/"]{background:#cfd8d3!important}
     /* pagination */
@@ -328,79 +321,79 @@ tailwind.config = {
     .meal-card{break-inside:avoid}
     .pl-nodetails{display:none}
     .card.p-5{break-inside:auto}
-    .pl-dark span[style]{color:#14332a!important}
+    .pl-dark span[style]{color:#3a471c!important}
     .pl-dark article header,.pl-dark article header *{color:#fff!important}
     .pl-dark article header [class*="text-champagne"]{color:#e5cfa8!important}
-    table.mx thead tr,table.mx th{background:#e9efe9!important;color:#14332a!important}
+    table.mx thead tr,table.mx th{background:#ebf1df!important;color:#3a471c!important}
     .mcards{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;overflow:visible!important}
     .mcards>article{width:auto!important;min-width:0}
   }
 
   /* ===== TEXT SIZE (A / A+ / A++): zoom also scales the px-based sizes ===== */
-  html[data-fs="1"] :is(main,footer,#navM,#navD,[role=note]){zoom:1.15}
-  html[data-fs="2"] :is(main,footer,#navM,#navD,[role=note]){zoom:1.3}
-  #fsBar button,.wl-fs button{min-width:2.1rem;min-height:2.1rem;border-radius:9999px;font-weight:700;color:#26312d;line-height:1}
-  #fsBar button[aria-pressed="true"],.wl-fs button[aria-pressed="true"]{background:#121715;color:#fff}
+  html[data-fs="1"] :is(main,footer,.dr-body,#moreMenu,[role=note]){zoom:1.15}
+  html[data-fs="2"] :is(main,footer,.dr-body,#moreMenu,[role=note]){zoom:1.3}
+  #fsBar button,.wl-fs button{min-width:2.1rem;min-height:2.1rem;border-radius:9999px;font-weight:700;color:#333d1f;line-height:1}
+  #fsBar button[aria-pressed="true"],.wl-fs button[aria-pressed="true"]{background:#2a3314;color:#fff}
 
   /* ===== SENIOR WELLNESS ===== */
-  .wl-lang button{min-height:2.1rem;padding:0 .7rem;border-radius:9999px;font-weight:700;font-size:.9rem;color:#26312d;line-height:1.2;white-space:nowrap}
-  .wl-lang button[aria-pressed="true"]{background:#1f4a3e;color:#fff}
+  .wl-lang button{min-height:2.1rem;padding:0 .7rem;border-radius:9999px;font-weight:700;font-size:.9rem;color:#333d1f;line-height:1.2;white-space:nowrap}
+  .wl-lang button[aria-pressed="true"]{background:#4b5d23;color:#fff}
   #view-wellness:lang(hi){font-family:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif;line-height:1.7}
   #view-wellness:lang(hi) :is(.serif,h1,h2,h3){font-family:'Playfair Display','Noto Serif Devanagari',serif;line-height:1.4;letter-spacing:0}
   .wl-bi{display:block}
   .wl-en{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:max(.74em,.78rem);font-weight:400;line-height:1.35;opacity:.75;text-transform:none;letter-spacing:0}
-  .wl-wa{min-height:56px;padding:.6rem 1.4rem;border-radius:9999px;background:#0f6b4f;color:#fff;font-weight:700;text-align:center}
+  .wl-wa{min-height:56px;padding:.6rem 1.4rem;border-radius:9999px;background:#556b2f;color:#fff;font-weight:700;text-align:center}
   /* home spotlight slideshow */
   .hx-stage{display:grid;overflow:hidden;touch-action:pan-y}
   .hx-slide{grid-area:1/1;min-width:0;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateX(24px);transition:opacity .5s ease,transform .5s ease,visibility 0s .5s}
   .hx-slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s ease,transform .5s ease}
-  .hx-photo{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/10;background:#e4efe7}
+  .hx-photo{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/10;background:#e8f1da}
   .hx-photo img{width:100%;height:100%;object-fit:cover}
-  .hx-badge{position:absolute;left:.7rem;bottom:.7rem;padding:.25rem .75rem;border-radius:9999px;background:rgba(255,255,255,.94);color:#143026;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-  .hx-h{color:#143026;font-size:1.7rem;font-weight:700;line-height:1.2;margin:.8rem 0 .6rem}
-  .hx-chip{padding:.35rem .8rem;border-radius:9999px;font-size:.85rem;font-weight:600;color:#143026}
-  .c-leaf{background:#e3f3e6}.c-sun{background:#fdf0d2}.c-berry{background:#f8e4ee}.c-sky{background:#e2eff8}
-  .hx-cta{display:inline-flex;align-items:center;min-height:44px;padding:.5rem 1.25rem;border-radius:9999px;background:#143026;color:#fff;font-weight:600;font-size:.9rem}
-  .hx-nav{min-width:44px;min-height:44px;border-radius:9999px;border:1px solid #d1e7da;color:#143026;font-size:1.5rem;line-height:1;background:#fff}
+  .hx-badge{position:absolute;left:.7rem;bottom:.7rem;padding:.25rem .75rem;border-radius:9999px;background:rgba(255,255,255,.94);color:#3a471c;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .hx-h{color:#3a471c;font-size:1.7rem;font-weight:700;line-height:1.2;margin:.8rem 0 .6rem}
+  .hx-chip{padding:.35rem .8rem;border-radius:9999px;font-size:.85rem;font-weight:600;color:#3a471c}
+  .c-leaf{background:#e8f1da}.c-sun{background:#f1f5dc}.c-berry{background:#eef4e4}.c-sky{background:#e3efdc}
+  .hx-cta{display:inline-flex;align-items:center;min-height:44px;padding:.5rem 1.25rem;border-radius:9999px;background:#3a471c;color:#fff;font-weight:600;font-size:.9rem}
+  .hx-nav{min-width:44px;min-height:44px;border-radius:9999px;border:1px solid #d5e5bd;color:#3a471c;font-size:1.5rem;line-height:1;background:#fff}
   .hx-dot{width:28px;height:44px;display:flex;align-items:center;justify-content:center}
-  .hx-dot span{width:10px;height:10px;border-radius:9999px;background:#cfdfd5;transition:all .3s}
-  .hx-dot[aria-current="true"] span{width:22px;background:#143026}
-  .hx-t{display:block;font-weight:700;color:#143026;font-size:.95rem;line-height:1.3;min-width:0;overflow-wrap:anywhere}
+  .hx-dot span{width:10px;height:10px;border-radius:9999px;background:#d3e0be;transition:all .3s}
+  .hx-dot[aria-current="true"] span{width:22px;background:#3a471c}
+  .hx-t{display:block;font-weight:700;color:#3a471c;font-size:.95rem;line-height:1.3;min-width:0;overflow-wrap:anywhere}
   .hx-emo{font-size:1.7rem;line-height:1}
-  .hx-pill,.hx-tile{display:flex;min-width:0;border-radius:20px;border:1px solid rgba(20,48,38,.08);transition:transform .2s,box-shadow .2s}
+  .hx-pill,.hx-tile{display:flex;min-width:0;border-radius:20px;border:1px solid rgba(58,71,28,.08);transition:transform .2s,box-shadow .2s}
   .hx-pill{align-items:center;gap:.7rem;padding:.9rem 1rem}
   .hx-tile{flex-direction:column;align-items:center;text-align:center;gap:.5rem;padding:1rem .6rem}
-  .hx-pill:hover,.hx-tile:hover,.ph-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(20,48,38,.14)}
+  .hx-pill:hover,.hx-tile:hover,.ph-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(58,71,28,.14)}
   .ph-card{position:relative;display:block;height:15rem;border-radius:24px;overflow:hidden;transition:transform .2s,box-shadow .2s}
   .ph-card img{width:100%;height:100%;object-fit:cover}
   .ph-cap{position:absolute;left:.8rem;bottom:.8rem;right:.8rem;width:max-content;max-width:calc(100% - 1.6rem);padding:.6rem 1rem;border-radius:16px;background:rgba(255,255,255,.94)}
-  .ph-t{display:block;font-weight:700;color:#143026;font-size:1.05rem;line-height:1.25}
+  .ph-t{display:block;font-weight:700;color:#3a471c;font-size:1.05rem;line-height:1.25}
   .ph-s{display:block;color:#57534e;font-size:.82rem}
   .pg-banner{width:100%;height:clamp(9rem,22vw,15rem);object-fit:cover;border-radius:24px;margin-bottom:1.25rem}
   @media (max-width:480px){#hx{padding:1rem}.hx-pill{flex-direction:column;text-align:center;gap:.4rem;padding:.8rem .5rem}.hx-h{font-size:1.4rem}}
   @media (prefers-reduced-motion:reduce){.hx-slide,.hx-slide.on{transition:none;transform:none}}
   @media print{#hx,.pg-banner{display:none!important}}
-  .wl-picked{border-color:#1f4a3e!important;background:#e4efe7!important;box-shadow:inset 0 0 0 2px #1f4a3e}
+  .wl-picked{border-color:#4b5d23!important;background:#e8f1da!important;box-shadow:inset 0 0 0 2px #4b5d23}
   .wl-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.2rem;text-align:center}
-  .wl-week li{display:flex;flex-direction:column;gap:.2rem;padding:.5rem .1rem;border-radius:12px;background:#f3f1ec;font-size:.72rem;min-width:0;overflow:hidden;color:#26312d}
+  .wl-week li{display:flex;flex-direction:column;gap:.2rem;padding:.5rem .1rem;border-radius:12px;background:#f3f1ec;font-size:.72rem;min-width:0;overflow:hidden;color:#333d1f}
   .wl-week li b{font-size:1.15rem;line-height:1.2}
-  .wl-week li.active{background:#d6e8dc}
+  .wl-week li.active{background:#ddebc6}
   .wl-week li.rest{background:#ece9f2}
-  .wl-week li.today{outline:2px solid #1f4a3e}
-  .wl-count{margin-top:.6rem;padding:.9rem;border-radius:16px;background:#e4efe7;border:2px solid #275c4d;color:#14332a;text-align:center}
+  .wl-week li.today{outline:2px solid #4b5d23}
+  .wl-count{margin-top:.6rem;padding:.9rem;border-radius:16px;background:#e8f1da;border:2px solid #5c7029;color:#3a471c;text-align:center}
   .wl-count p:nth-child(1){font-size:.95rem;font-weight:600}
   .wl-count p:nth-child(2){font-size:1.4rem;font-weight:700}
   .wl-count p:nth-child(3){font-size:2.4rem;font-weight:700;min-height:1.5em}
   .wl-big{font-size:1rem;min-height:48px;display:inline-flex;align-items:center;justify-content:center}
   .wl-opt{display:flex;align-items:center;gap:.7rem;min-height:68px;padding:.8rem 1rem;border-radius:16px;border:2px solid rgba(20,25,23,.14);background:#fff;font-size:1.05rem;font-weight:600;color:#141917;cursor:pointer}
   .wl-opt input{width:1.35rem!important;height:1.35rem!important}
-  .wl-opt:has(input:checked){border-color:#275c4d;background:#f1f6f4}
+  .wl-opt:has(input:checked){border-color:#5c7029;background:#f4f8ec}
   .wl-opt:focus-within{outline:3px solid #b48a4e;outline-offset:2px}
   .wl-frame{position:relative;aspect-ratio:4/3;background:#f3f1ec;display:flex;align-items:center;justify-content:center}
   .wl-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .wl-anchor{display:block;margin-top:.5rem;padding:.5rem .75rem;border-radius:12px;background:#e4efe7;border:1px solid #b7d1bf;color:#14332a;font-size:.9rem}
+  .wl-anchor{display:block;margin-top:.5rem;padding:.5rem .75rem;border-radius:12px;background:#e8f1da;border:1px solid #c3d69f;color:#3a471c;font-size:.9rem}
   .wl-safe{display:block;margin-top:.8rem;padding:.65rem .8rem;border-radius:12px;background:#f6e3b4;border:1px solid #d9b45f;color:#4a3108;font-size:.9rem}
-  .wl-done{background:#f1f6f4!important;border-color:#275c4d!important}
+  .wl-done{background:#f4f8ec!important;border-color:#5c7029!important}
   #wlPrint{display:none}
   @page wlfridge{size:A4 landscape;margin:8mm}
   @media print{
@@ -430,8 +423,8 @@ tailwind.config = {
 
   /* ===== Languages: pill, fonts, RTL ===== */
   .nlang button{padding:.25rem .7rem;border-radius:9999px;transition:all .15s;color:#57534e;font-size:.75rem;line-height:1.3;white-space:nowrap}
-  .nlang button:hover{color:#121715}
-  .nlang button.on{background:#121715;color:#fff;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+  .nlang button:hover{color:#2a3314}
+  .nlang button.on{background:#2a3314;color:#fff;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.15)}
   html[lang="hi"] body,html[lang="hi"] h1,html[lang="hi"] h2,html[lang="hi"] h3,html[lang="hi"] h4,html[lang="hi"] .serif,html[lang="hi"] button,html[lang="hi"] input,html[lang="hi"] select,html[lang="hi"] textarea,html[lang="hi"] th{font-family:"Noto Sans Devanagari","Plus Jakarta Sans",system-ui,sans-serif}
   html[lang="ur"] body,html[lang="ur"] h1,html[lang="ur"] h2,html[lang="ur"] h3,html[lang="ur"] h4,html[lang="ur"] .serif,html[lang="ur"] button,html[lang="ur"] input,html[lang="ur"] select,html[lang="ur"] textarea,html[lang="ur"] th{font-family:"Noto Nastaliq Urdu","Noto Sans Arabic",system-ui,serif}
   html[lang="hi"] *,html[lang="ur"] *{letter-spacing:0!important}
@@ -445,15 +438,15 @@ tailwind.config = {
   html[lang="hi"] .tag,html[lang="ur"] .tag{white-space:normal}
   .p2note{background:#fbf3e2;border:1px solid #e5cfa8;color:#6b4e1f;border-radius:14px;padding:.55rem .9rem;font-size:.8rem;margin-bottom:1rem}
   .p2note[hidden]{display:none}
-  .alt-note{margin-top:.75rem;padding:.55rem .8rem;border-radius:12px;background:#eef5f0;border:1px dashed #9cc2b3;font-size:.85rem;color:#1d473b}
-  .alt-h{font-size:.7rem;font-weight:700;color:#275c4d;margin-bottom:.15rem}
+  .alt-note{margin-top:.75rem;padding:.55rem .8rem;border-radius:12px;background:#f0f6e4;border:1px dashed #b5c98c;font-size:.85rem;color:#46571f}
+  .alt-h{font-size:.7rem;font-weight:700;color:#5c7029;margin-bottom:.15rem}
   [dir="rtl"] .text-right{text-align:left}[dir="rtl"] .text-left{text-align:right}
   [dir="rtl"] table.mx th,[dir="rtl"] table.mx td{text-align:right}
   [dir="rtl"] table.mx td:first-child,[dir="rtl"] table.mx th:first-child{left:auto;right:0;border-right:0;border-left:1px solid rgba(20,25,23,.07)}
   [dir="rtl"] .lensL,[dir="rtl"] .lensM{border-left:0;padding:6px 14px 6px 0;border-radius:8px 0 0 8px}
   [dir="rtl"] .lensL{border-right:2.5px solid #b48a4e;background:linear-gradient(270deg,rgba(180,138,78,.05) 0%,transparent 100%)}
-  [dir="rtl"] .lensM{border-right:2.5px solid #275c4d;background:linear-gradient(270deg,rgba(39,92,77,.05) 0%,transparent 100%)}
-  [dir="rtl"] .flagcard{border-left:0;border-right:6px solid #a33e30}[dir="rtl"] .okcard{border-left:0;border-right:6px solid #2f5a43}
+  [dir="rtl"] .lensM{border-right:2.5px solid #5c7029;background:linear-gradient(270deg,rgba(92,112,41,.05) 0%,transparent 100%)}
+  [dir="rtl"] .flagcard{border-left:0;border-right:6px solid #a33e30}[dir="rtl"] .okcard{border-left:0;border-right:6px solid #556b2f}
   [dir="rtl"] .border-l-4{border-left-width:0;border-right-width:4px}[dir="rtl"] .border-l-8{border-left-width:0;border-right-width:8px}
   [dir="rtl"] .ml-1{margin-left:0;margin-right:.25rem}[dir="rtl"] .ml-2{margin-left:0;margin-right:.5rem}[dir="rtl"] .mr-1\.5{margin-right:0;margin-left:.375rem}
   [dir="rtl"] .pl-5{padding-left:0;padding-right:1.25rem}[dir="rtl"] .pl-4{padding-left:0;padding-right:1rem}
@@ -465,10 +458,122 @@ tailwind.config = {
   [dir="rtl"] input[type="email"]{text-align:left;direction:ltr}
 
   [dir="rtl"] .skip{left:auto;right:-999px}[dir="rtl"] .skip:focus{right:12px;left:auto}
-  html[dir="rtl"] #view-wellness,html[dir="rtl"] #wellness-planner,html[dir="rtl"] #fsBar,html[dir="rtl"] #langBar{direction:ltr;text-align:left}
+  html[dir="rtl"] #view-wellness,html[dir="rtl"] #wellness-planner,html[dir="rtl"] #fsBar,html[dir="rtl"] .fsd{direction:ltr;text-align:left}
   html[lang="ur"] #view-wellness,html[lang="ur"] #view-wellness *,html[lang="ur"] #langBar *,html[lang="ur"] #fsBar *{font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:inherit}
   html[lang="ur"] #view-wellness h1,html[lang="ur"] #view-wellness h2,html[lang="ur"] #view-wellness h3{font-family:"Playfair Display",serif}
   html[lang="hi"] #view-wellness:lang(en),html[lang="hi"] #view-wellness:lang(en) *{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+
+  /* ===== RESPONSIVE HEADER: phone <768, tablet 768–1023, desktop 1024+ ===== */
+  html{scroll-padding-top:70px}
+  .site-head{position:sticky;top:0;z-index:45;background:#faf9f6;border-bottom:1px solid #d5e5bd}
+  .hd-row{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:6px;height:56px;max-width:1440px;margin:0 auto;padding-inline:16px}
+  .hd-brand{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto;min-height:44px;color:#3a471c}
+  .hd-logo{display:flex;flex:none;width:30px;height:30px;border-radius:9999px;background:#4b5d23;align-items:center;justify-content:center}
+  .hd-name{font-weight:700;font-size:16px;line-height:1.15;color:#3a471c;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .hd-nav{display:none;align-items:center;gap:2px;flex:none}
+  .hd-nav .navlink,#moreMenu .navlink,#navM .navlink{display:inline-flex;align-items:center;font-size:14.5px;font-weight:600;color:#3a471c;white-space:nowrap}
+  .hd-nav>a,#moreBtn{min-height:44px;padding:0 10px}
+  .navlink:hover{background:#eef5e2;color:#3a471c}
+  .navlink.active{background:#e0ecc9;color:#2a3314;box-shadow:none}
+  .navlink.off{display:none!important}
+  #moreMenu{position:absolute;inset-inline-end:0;top:calc(100% + 8px);display:flex;flex-direction:column;min-width:17rem;max-height:calc(100dvh - 90px);overflow:auto;padding:8px;border-radius:18px;background:#faf9f6;border:1px solid #d5e5bd;box-shadow:0 18px 40px rgba(58,71,28,.22);z-index:50}
+  #moreMenu.hidden{display:none}
+  #moreMenu .navlink{min-height:44px;padding:0 14px;flex:none}
+  .hd-tools{display:flex;align-items:center;gap:6px;flex:none}
+  .hd-lang{display:flex;padding:2px;border-radius:9999px;background:#e8f1da;border:1px solid #d5e5bd}
+  .nlang.hd-lang button{min-width:44px;min-height:44px;padding:0 6px;font-size:13px;color:#3a471c}
+  .nlang.hd-lang button.on{background:#4b5d23;color:#fff}
+  .hd-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:44px;min-height:44px;padding:0 8px;border-radius:9999px;font-size:14px;font-weight:600;color:#3a471c;white-space:nowrap}
+  .hd-btn:hover,.hd-btn[aria-expanded="true"]{background:#e8f1da}
+  .hd-tab,.hd-desk{display:none}
+  .hd-pop{position:absolute;inset-inline-end:max(16px,calc((100% - 1440px)/2 + 16px));top:calc(100% + 6px);padding:14px;border-radius:18px;background:#faf9f6;border:1px solid #d5e5bd;box-shadow:0 18px 40px rgba(58,71,28,.22)}
+  .hd-pop>div+div{margin-top:12px}
+  .hd-cap{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5c7029;margin-bottom:6px}
+  .seg{display:flex;gap:2px;padding:3px;border-radius:9999px;background:#e8f1da;border:1px solid #d5e5bd}
+  .seg button{flex:1 0 auto;min-width:56px;min-height:44px;padding:0 12px;border-radius:9999px;font-size:14px;font-weight:700;color:#3a471c;white-space:nowrap}
+  #fsBar.seg button[aria-pressed="true"],.seg button[aria-pressed="true"]{background:#4b5d23;color:#fff}
+  @media (max-width:479px){.hd-row{padding-inline:12px}.hd-name{font-size:13px}.nlang.hd-lang button{min-width:44px;padding:0 3px}}
+  @media (max-width:359px){.hd-logo{display:none}.hd-row{padding-inline:8px;gap:4px}.hd-name{font-size:12px}}
+  @media (min-width:768px){.hd-nav{display:flex}.hd-brand{flex:0 0 auto}.hd-name{display:block;white-space:nowrap}.hd-mob{display:none}.hd-tab{display:inline-flex}}
+  @media (min-width:1024px){.hd-tab{display:none}.hd-desk{display:inline-flex}.hd-row{height:64px}}
+  .hd-row.tight{gap:4px;padding-inline:10px}
+  .tight .hd-lbl,.tight .hd-btn svg+.hd-lbl+.hd-car,.tight .hd-car{display:none}
+  .tight .hd-nav{gap:0}.tight .hd-nav>a,.tight #moreBtn{padding:0 6px;font-size:13.5px}
+  .tight .hd-name{font-size:14px}
+  .tighter .hd-name{white-space:normal;max-width:7.5em;font-size:13px}
+  .tighter .hd-logo{display:none}
+
+  /* ===== Drawer ===== */
+  .dr-shade{position:fixed;inset:0;z-index:60;background:rgba(31,38,15,.45)}
+  .drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;z-index:61;width:min(100%,360px);display:flex;flex-direction:column;background:#FAF9F6;box-shadow:0 0 40px rgba(31,38,15,.3);transform:translateX(100%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
+  [dir="rtl"] .drawer{transform:translateX(-100%)}
+  .drawer.open,[dir="rtl"] .drawer.open{transform:none;visibility:visible;transition:transform .25s ease}
+  .dr-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-block:6px;padding-inline:16px 8px;border-bottom:1px solid #d5e5bd}
+  .dr-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:10px 12px calc(24px + env(safe-area-inset-bottom))}
+  #navM{display:flex;flex-direction:column;gap:2px;margin-bottom:16px}
+  #navM .navlink{min-height:48px;padding-inline:14px;font-size:16px;border-radius:14px;white-space:normal}
+  .dr-body .hd-cap{margin-top:12px}
+  html.dr-lock,html.dr-lock body{overflow:hidden}
+  @media (min-width:768px){.drawer,.dr-shade{display:none}}
+  @media (prefers-reduced-motion:reduce){.drawer{transition:none!important}}
+
+  /* ===== Home layout ===== */
+  .hero-h{line-height:1.15;overflow-wrap:break-word}
+  html[lang="hi"] .hero-h{line-height:1.35!important} html[lang="ur"] .hero-h{line-height:1.85!important}
+  .hero-search{position:relative;display:block}
+  .hero-search svg{position:absolute;inset-inline-start:16px;top:50%;transform:translateY(-50%);color:#5c7029;pointer-events:none}
+  .hero-search input{width:100%;min-height:50px;padding-inline:44px 14px;border-radius:14px;font-size:16px;background:#fff;border-color:#c3d69f}
+  .hx-cta{background:#4b5d23;min-height:48px;border:1px solid #4b5d23}
+  .hx-cta.alt{background:#e8f1da;color:#3a471c;border-color:#c3d69f}
+  .hx-slide>.hx-badge{position:static;align-self:flex-start}
+  .hx-badge{background:#e8f1da}
+  .hx-slide>.hx-h{margin:.5rem 0 .7rem}
+  .hx-slide>ul{margin-top:.8rem}
+  .hx-chip{min-width:0;max-width:100%}
+  #homeCards .hx-tile{background:#fff;border-color:#d5e5bd}
+  #homeCards .hx-emo{display:flex;width:48px;height:48px;border-radius:9999px;align-items:center;justify-content:center;background:#e8f1da;font-size:1.3rem}
+  .ph-card{border:1px solid #d5e5bd}
+  .ev-bar{background:#eef5e2;border-color:#d5e5bd}
+  @media (max-width:767px){
+    .ph-card{height:auto;background:#fff;display:flex;flex-direction:column}
+    .ph-card img{height:11rem}
+    .ph-cap{position:static;width:auto;max-width:none;border-radius:0;padding:.8rem 1rem}
+  }
+  @media (max-width:639px){#homeCards>:last-child:nth-child(odd){grid-column:1/-1}}
+  .hx-cta{gap:.4rem}
+  @media (max-width:479px){.hx-stage+div>div{order:3;width:100%;justify-content:center}}
+  .sticky.top-3{top:68px}
+
+  /* ===== Touch targets (phone, iPad, any touch screen) ===== */
+  @media (max-width:1023px),(pointer:coarse){
+    main :is(button,select,summary,.pill-btn,.act-btn,.ctab),main input:not([type=checkbox]):not([type=radio]):not([type=range]),footer :is(button,a),#toTop{min-height:44px}
+    main button,footer :is(button,a),#toTop{min-width:44px}
+    main label:has(input[type=checkbox]),main label:has(input[type=radio]){min-height:44px}
+    footer a{display:inline-flex;align-items:center}
+    [role=note] a{display:inline-block;padding-block:12px}
+    main input,main select{font-size:max(16px,1em)}
+    .hx-dot{width:44px}
+    .hx-stage+div{flex-wrap:wrap}
+  }
+  main{overflow-wrap:break-word}
+  /* grid items may shrink, so long words and wide tables never push the page sideways */
+  main .grid>*{min-width:0}
+  #dbGrid>* *{min-width:0;overflow-wrap:anywhere}
+  main select{max-width:100%}
+  @media (max-width:639px){
+    #condList summary{flex-direction:column}
+    #condList summary>.shrink-0{display:flex;gap:.5rem;align-items:center;text-align:start}
+    main .card.p-7{padding:1.1rem}
+    main .tag{white-space:normal}
+  }
+  .hd-nav>a,#moreBtn{justify-content:center;min-width:44px}
+  main :is(.flex-wrap)>*{min-width:0;max-width:100%}
+  main [class*="min-w-[12rem]"]{min-width:min(12rem,100%)}
+  main h2,main h3{overflow-wrap:anywhere}
+  main fieldset{min-width:0}
+  .wl-opt{min-width:0;overflow-wrap:anywhere}
+  html[data-fs="2"] #view-wellness .grid.sm\:grid-cols-3{grid-template-columns:repeat(auto-fit,minmax(min(11rem,100%),1fr))}
+  @media (max-width:767px){main .flex.justify-between:has(>.pill-btn){flex-wrap:wrap}}
 </style>
 </head>
 <body data-lens="both">
@@ -481,120 +586,108 @@ tailwind.config = {
   <strong class="text-white font-semibold">Free educational guide, not medical advice.</strong> Use natural options alongside your doctor’s care, never instead of it; none of these protocols is proven to cure disease. <a href="#safety" class="text-champagne-300 underline hover:text-white ml-1 font-medium">Safety &amp; evidence guidelines →</a>
 </div>
 
-<!-- FLOATING GLASSIFIED HEADER -->
-<div class="relative z-40 px-3 sm:px-6 pt-3 pointer-events-none">
-  <header class="glass-header max-w-7xl mx-auto rounded-[28px] px-3 sm:px-6 py-2.5 pointer-events-auto transition-all">
-    <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 sm:gap-x-3">
-      <!-- Brand -->
-      <a href="#home" class="flex items-center gap-2 sm:gap-2.5 group min-w-0 flex-1">
-        <div class="hidden min-[430px]:flex w-8 h-8 shrink-0 rounded-full bg-obsidian-900 items-center justify-center shadow-sm group-hover:bg-sage-700 transition-colors">
-          <svg width="16" height="16" viewBox="0 0 32 32" fill="none">
-            <path d="M16 3c7 4 10 10 6 18-2 4-6 7-6 8 0-1-4-4-6-8C6 13 9 7 16 3Z" fill="#cfa96e"/>
-            <path d="M16 8v20" stroke="#121715" stroke-width="1.8" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <span class="serif text-base leading-tight sm:text-lg 2xl:text-2xl font-bold text-obsidian-900 tracking-tight sm:whitespace-nowrap">Natural Healing Atlas</span>
-      </a>
-
-      <!-- Desktop Glass Pill Nav -->
-      <nav class="hidden xl:flex order-last w-full justify-center items-center gap-1 p-1 rounded-full glass-pill-bar" id="navD"></nav>
-
-      <!-- Right Controls: Lens Switcher Pill + Mobile Trigger -->
-      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-        <div class="hidden md:flex items-center p-1 rounded-full glass-pill-bar text-xs" id="lensBar" aria-label="Reasoning lens">
-          <button data-l="trad" class="px-3 py-1 rounded-full transition-all">Traditional</button>
-          <button data-l="both" class="px-3 py-1 rounded-full transition-all">Both</button>
-          <button data-l="modern" class="px-3 py-1 rounded-full transition-all">Modern</button>
-        </div>
-        <div class="hidden sm:flex items-center p-1 rounded-full glass-pill-bar text-xs nlang" id="nlangBar" role="group" aria-label="Language"><button type="button" data-nlang="en" lang="en">English</button><button type="button" data-nlang="hi" lang="hi">हिंदी</button><button type="button" data-nlang="ur" lang="ur">اردو</button></div>
-        <div class="hidden flex items-center p-0.5 rounded-full glass-pill-bar wl-lang" id="langBar" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="hi" lang="hi">हिंदी<span class='hidden sm:inline'>&nbsp;(Hindi)</span></button></div>
-        <div class="flex items-center p-0.5 rounded-full glass-pill-bar" id="fsBar" role="group" aria-label="Text size">
-          <button type="button" data-fs="0" aria-label="Normal text size" style="font-size:13px">A</button>
-          <button type="button" data-fs="1" aria-label="Large text size" style="font-size:15px">A+</button>
-          <button type="button" data-fs="2" aria-label="Extra large text size" style="font-size:17px">A++</button>
-        </div>
-        <button id="burger" class="xl:hidden p-2 rounded-full hover:bg-black/5 text-obsidian-900 transition" aria-label="Menu">
-          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h14M4 12h14M4 17h14"/></svg>
-        </button>
-      </div>
+<!-- SINGLE-ROW STICKY HEADER -->
+<header class="site-head no-print" id="siteHead">
+  <div class="hd-row" id="hdRow">
+    <a href="#home" class="hd-brand">
+      <span class="hd-logo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 32 32" fill="none"><path d="M16 3c7 4 10 10 6 18-2 4-6 7-6 8 0-1-4-4-6-8C6 13 9 7 16 3Z" fill="#e8f1da"/><path d="M16 8v20" stroke="#4b5d23" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      <span class="hd-name serif">Natural Healing Atlas</span>
+    </a>
+    <nav class="hd-nav" id="navD" aria-label="Main"></nav>
+    <div class="hd-tools">
+      <div class="nlang hd-lang" id="nlangBar" role="group" aria-label="Language"><button type="button" data-nlang="en" lang="en" aria-label="English">EN</button><button type="button" data-nlang="hi" lang="hi">हिंदी</button><button type="button" data-nlang="ur" lang="ur">اردو</button></div>
+      <button type="button" class="hd-btn hd-desk" data-pop="lens" aria-haspopup="true" aria-expanded="false" aria-controls="ctlPop"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span class="hd-lbl">Filters</span><span class="hd-car" aria-hidden="true">▾</span></button>
+      <button type="button" class="hd-btn hd-desk" data-pop="fs" aria-haspopup="true" aria-expanded="false" aria-controls="ctlPop"><b aria-hidden="true">A+</b><span class="hd-lbl">Text</span><span class="hd-car" aria-hidden="true">▾</span></button>
+      <button type="button" class="hd-btn hd-tab" data-pop="all" aria-haspopup="true" aria-expanded="false" aria-controls="ctlPop" aria-label="Controls"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+      <button type="button" class="hd-btn hd-mob" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h14M4 11h14M4 16h14"/></svg></button>
     </div>
-  </header>
+  </div>
+  <div class="hd-pop" id="ctlPop" hidden>
+    <div data-sec="lens"><p class="hd-cap">Filters</p><div class="seg" id="lensBar" role="group" aria-label="Reasoning lens"><button type="button" data-l="trad">Traditional</button><button type="button" data-l="both">Both</button><button type="button" data-l="modern">Modern</button></div></div>
+    <div data-sec="fs"><p class="hd-cap">Text size</p><div class="seg" id="fsBar" role="group" aria-label="Text size"><button type="button" data-fs="0" aria-label="Normal text size">A</button><button type="button" data-fs="1" aria-label="Large text size">A+</button><button type="button" data-fs="2" aria-label="Extra large text size">A++</button></div></div>
+  </div>
+</header>
 
-  <!-- Mobile Dropdown Glass Panel -->
-  <div id="navM" class="hidden xl:hidden max-w-7xl mx-auto mt-2 glass-header rounded-3xl p-4 flex-col gap-1.5 pointer-events-auto shadow-xl"></div>
-</div>
+<div class="dr-shade no-print" id="drShade" hidden></div>
+<aside class="drawer no-print" id="drawer" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <div class="dr-top"><span class="serif hd-name">Natural Healing Atlas</span><button type="button" class="hd-btn" id="drClose" aria-label="Close menu">✕</button></div>
+  <div class="dr-body">
+    <nav id="navM" aria-label="Main"></nav>
+    <p class="hd-cap">Filters</p><div class="seg" id="lensBarM" role="group" aria-label="Reasoning lens"><button type="button" data-l="trad">Traditional</button><button type="button" data-l="both">Both</button><button type="button" data-l="modern">Modern</button></div>
+    <p class="hd-cap">Text size</p><div class="seg fsd" role="group" aria-label="Text size"><button type="button" data-fs="0" aria-label="Normal text size">A</button><button type="button" data-fs="1" aria-label="Large text size">A+</button><button type="button" data-fs="2" aria-label="Extra large text size">A++</button></div>
+  </div>
+</aside>
 
-<!-- Mobile Lens Bar -->
-<div class="px-4 pt-3 flex flex-col items-center gap-2"><div class="sm:hidden inline-flex items-center p-1 rounded-full glass-pill-bar text-xs nlang" id="nlangBarM" role="group" aria-label="Language"><button type="button" data-nlang="en" lang="en">English</button><button type="button" data-nlang="hi" lang="hi">हिंदी</button><button type="button" data-nlang="ur" lang="ur">اردو</button></div>
-  <div class="md:hidden inline-flex items-center p-1 rounded-full glass-pill-bar text-xs" id="lensBarM">
-    <button data-l="trad" class="px-3.5 py-1 rounded-full transition-all">Traditional</button>
-    <button data-l="both" class="px-3.5 py-1 rounded-full transition-all">Both</button>
-    <button data-l="modern" class="px-3.5 py-1 rounded-full transition-all">Modern</button>
-  </div></div>
-
-<main id="main" tabindex="-1" class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+<main id="main" tabindex="-1" class="max-w-7xl mx-auto px-4 sm:px-6 py-8 lg:py-10">
 
 <!-- HOME -->
 <section id="view-home" class="view">
-  <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-6">
-    <div class="min-w-0 lg:col-start-1 lg:row-start-1 lg:self-end">
-      <p class="inline-block px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-100 text-[#143026] text-xs font-semibold tracking-wider uppercase mb-5">A free guide · no ads · no payment</p>
-      <h1 class="text-4xl sm:text-5xl xl:text-6xl font-bold leading-[1.12] text-[#143026]">Healthy food. Gentle habits. Honest evidence.</h1>
+  <div class="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-10 items-center">
+    <div class="min-w-0 md:col-span-6">
+      <p class="inline-block px-3.5 py-1 rounded-full bg-[#e8f1da] border border-[#d5e5bd] text-[#3a471c] text-xs font-semibold tracking-wider uppercase mb-5">A free guide · no ads · no payment</p>
+      <h1 class="hero-h text-3xl sm:text-4xl lg:text-6xl font-bold text-[#3a471c]"><span class="block">Healthy food.</span> <span class="block">Gentle habits.</span> <span class="block">Honest evidence.</span></h1>
       <p class="mt-4 text-stone-700 text-lg">Herbs, foods and daily routines, checked against modern science.</p>
+      <form class="hero-search mt-5 w-full" id="heroSearch" role="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="heroQ" type="search" enterkeyhint="search" autocomplete="off" aria-label="Search conditions, herbs or routines" placeholder="Search: Haldi, Adrak, Joint care…">
+      </form>
+      <div class="flex flex-wrap gap-3 mt-4">
+        <a class="hx-cta grow sm:grow-0 justify-center gap-1.5" href="#conditions"><span>Explore Conditions</span> <span class="arr" aria-hidden="true">→</span></a>
+        <a class="hx-cta alt grow sm:grow-0 justify-center" href="#plan">Build My Plan</a>
+      </div>
     </div>
 
-    <div class="bg-white rounded-3xl shadow-lg border border-emerald-100 p-6 min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-center" id="hx" role="region" aria-roledescription="carousel" aria-label="Highlights of the atlas">
+    <div class="bg-white rounded-3xl shadow-lg border border-[#d5e5bd] p-4 md:p-5 lg:p-6 min-w-0 md:col-span-6" id="hx" role="region" aria-roledescription="carousel" aria-label="Highlights of the atlas">
       <div class="hx-stage" id="hxStage">
-        <div class="hx-slide on" id="hx0" role="group" aria-roledescription="slide" aria-label="Conditions &amp; Herbs">
-          <div class="hx-photo"><img src="images/home/superfoods.webp" alt="Greens, turmeric, seeds, berries and avocado in bowls" width="1100" height="690"><span class="hx-badge">Evidence + tradition</span></div>
-          <h2 class="hx-h">Conditions &amp; Herbs</h2>
-          <ul class="flex flex-wrap gap-2"><li class="hx-chip c-sun"><span aria-hidden="true">🌿</span> <span>Turmeric</span></li><li class="hx-chip c-leaf"><span aria-hidden="true">🌱</span> <span>Ashwagandha</span></li><li class="hx-chip c-berry"><span aria-hidden="true">🌺</span> <span>Hibiscus</span></li></ul>
-          <div class="mt-auto pt-4"><a class="hx-cta" href="#conditions">Explore All Conditions →</a></div>
-        </div>
-<div class="hx-slide" id="hx1" role="group" aria-roledescription="slide" aria-label="My Healing Plan">
-          <div class="hx-photo"><img src="images/home/berry-chia.webp" alt="A glass of berry chia pudding topped with almonds" width="1100" height="690"><span class="hx-badge">Custom daily protocol</span></div>
-          <h2 class="hx-h">My Healing Plan</h2>
-          <ul class="flex flex-wrap gap-2"><li class="hx-chip c-sun"><span aria-hidden="true">🌅</span> <span>Morning routine</span></li><li class="hx-chip c-sky"><span aria-hidden="true">🛡️</span> <span>Safety check</span></li><li class="hx-chip c-leaf"><span aria-hidden="true">📈</span> <span>Daily tracker</span></li></ul>
-          <div class="mt-auto pt-4"><a class="hx-cta" href="#plan">Build or Open My Plan →</a></div>
-        </div>
-<div class="hx-slide" id="hx2" role="group" aria-roledescription="slide" aria-label="Senior Bone Care">
-          <div class="hx-photo"><img src="images/home/bone-foods.webp" alt="Milk, cheese, salmon, spinach and grains, foods for bones" width="1100" height="690"><span class="hx-badge">For parents &amp; older adults</span></div>
+        <div class="hx-slide on" id="hx0" role="group" aria-roledescription="slide" aria-label="Senior Bone Care">
+          <span class="hx-badge">For parents &amp; older adults</span>
           <h2 class="hx-h">Senior Bone Care</h2>
+          <div class="hx-photo"><img src="images/home/bone-foods.webp" alt="Milk, cheese, salmon, spinach and grains, foods for bones" width="1100" height="690"></div>
+          
           <ul class="flex flex-wrap gap-2"><li class="hx-chip c-sun"><span aria-hidden="true">🌞</span> <span>7:00 Sun &amp; methi</span></li><li class="hx-chip c-sky"><span aria-hidden="true">🦴</span> <span>10:30 Exercise</span></li><li class="hx-chip c-leaf"><span aria-hidden="true">🍲</span> <span>1:30 Bone-friendly meals</span></li></ul>
-          <div class="mt-auto pt-4"><a class="hx-cta" href="#wellness">Open Senior Wellness Plan →</a></div>
+          <div class="mt-auto pt-4"><a class="hx-cta" href="#wellness">Open Senior Wellness Plan <span class="arr" aria-hidden="true">→</span></a></div>
+        </div>
+        <div class="hx-slide" id="hx1" role="group" aria-roledescription="slide" aria-label="Conditions &amp; Herbs">
+          <span class="hx-badge">Evidence + tradition</span>
+          <h2 class="hx-h">Conditions &amp; Herbs</h2>
+          <div class="hx-photo"><img src="images/home/superfoods.webp" alt="Greens, turmeric, seeds, berries and avocado in bowls" width="1100" height="690"></div>
+          
+          <ul class="flex flex-wrap gap-2"><li class="hx-chip c-sun"><span aria-hidden="true">🌿</span> <span>Turmeric</span></li><li class="hx-chip c-leaf"><span aria-hidden="true">🌱</span> <span>Ashwagandha</span></li><li class="hx-chip c-berry"><span aria-hidden="true">🌺</span> <span>Hibiscus</span></li></ul>
+          <div class="mt-auto pt-4"><a class="hx-cta" href="#conditions">Explore All Conditions <span class="arr" aria-hidden="true">→</span></a></div>
+        </div>
+        <div class="hx-slide" id="hx2" role="group" aria-roledescription="slide" aria-label="My Healing Plan">
+          <span class="hx-badge">Custom daily protocol</span>
+          <h2 class="hx-h">My Healing Plan</h2>
+          <div class="hx-photo"><img src="images/home/berry-chia.webp" alt="A glass of berry chia pudding topped with almonds" width="1100" height="690"></div>
+          
+          <ul class="flex flex-wrap gap-2"><li class="hx-chip c-sun"><span aria-hidden="true">🌅</span> <span>Morning routine</span></li><li class="hx-chip c-sky"><span aria-hidden="true">🛡️</span> <span>Safety check</span></li><li class="hx-chip c-leaf"><span aria-hidden="true">📈</span> <span>Daily tracker</span></li></ul>
+          <div class="mt-auto pt-4"><a class="hx-cta" href="#plan">Build or Open My Plan <span class="arr" aria-hidden="true">→</span></a></div>
         </div>
       </div>
-      <div class="flex items-center justify-between gap-1 mt-3" dir="ltr">
-        <button type="button" class="hx-nav" id="hxPrev" aria-label="Previous slide">‹</button>
-        <div class="flex items-center"><button type="button" class="hx-dot" data-hx="0" aria-label="Show Conditions" aria-controls="hx0"><span></span></button><button type="button" class="hx-dot" data-hx="1" aria-label="Show My Plan" aria-controls="hx1"><span></span></button><button type="button" class="hx-dot" data-hx="2" aria-label="Show Senior Wellness" aria-controls="hx2"><span></span></button><button type="button" class="hx-nav !text-sm ml-1" id="hxPlay" aria-label="Pause slideshow">❚❚</button></div>
-        <button type="button" class="hx-nav" id="hxNext" aria-label="Next slide">›</button>
+      <div class="flex items-center justify-between gap-1 mt-3">
+        <button type="button" class="hx-nav" id="hxPrev" aria-label="Previous slide"><span class="arr" aria-hidden="true">‹</span></button>
+        <div class="flex items-center"><button type="button" class="hx-dot" data-hx="0" aria-label="Show Senior Wellness" aria-controls="hx0"><span></span></button><button type="button" class="hx-dot" data-hx="1" aria-label="Show Conditions" aria-controls="hx1"><span></span></button><button type="button" class="hx-dot" data-hx="2" aria-label="Show My Plan" aria-controls="hx2"><span></span></button><button type="button" class="hx-nav !text-sm ml-1" id="hxPlay" aria-label="Pause slideshow">❚❚</button></div>
+        <button type="button" class="hx-nav" id="hxNext" aria-label="Next slide"><span class="arr" aria-hidden="true">›</span></button>
       </div>
-    </div>
-
-    <div class="grid grid-cols-2 gap-3 min-w-0 lg:col-start-1 lg:row-start-2 lg:self-start">
-        <a class="hx-pill c-leaf" href="#conditions"><span class="hx-emo" aria-hidden="true">🩺</span><span class="hx-t">Find a condition</span></a>
-        <a class="hx-pill c-sun" href="#plan"><span class="hx-emo" aria-hidden="true">📋</span><span class="hx-t">Build my plan</span></a>
-        <a class="hx-pill c-sky" href="#wellness"><span class="hx-emo" aria-hidden="true">🦴</span><span class="hx-t">Senior Wellness</span></a>
-        <a class="hx-pill c-berry" href="#terrain"><span class="hx-emo" aria-hidden="true">⚖️</span><span class="hx-t">Compare Practitioners</span></a>
     </div>
   </div>
 
-  <div class="grid md:grid-cols-2 gap-5 mt-10">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6 mt-8 lg:mt-10">
     <a class="ph-card" href="#database"><img src="images/home/food-groups.webp" alt="" loading="lazy"><span class="ph-cap"><span class="ph-t">Food &amp; Botanical Database</span><span class="ph-s">Foods and herbs, A to Z</span></span></a>
     <a class="ph-card" href="#protocols"><img src="images/home/strawberry-chia.webp" alt="" loading="lazy"><span class="ph-cap"><span class="ph-t">Explore Complex Protocols</span><span class="ph-s">Step-by-step phases</span></span></a>
   </div>
 
-  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 mt-5" id="homeCards"></div>
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 lg:gap-4 mt-5" id="homeCards"></div>
 
-  <details class="card p-5 sm:p-7 mt-6">
-    <summary class="cursor-pointer flex flex-wrap items-center gap-2"><span class="font-bold text-lg text-[#143026] mr-2">How we grade evidence</span><span class="ev ev-some">Some support</span><span class="ev ev-limited">Limited</span><span class="ev ev-none">Unsupported</span><span class="ev ev-harm">Safety concern</span></summary>
+  <details class="card ev-bar p-5 sm:p-7 mt-6">
+    <summary class="cursor-pointer flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"><span class="font-bold text-lg text-[#3a471c]">How we grade evidence</span><span class="flex flex-wrap items-center gap-2"><span class="ev ev-some">Some support</span><span class="ev ev-limited">Limited</span><span class="ev ev-none">Unsupported</span><span class="ev ev-harm">Safety concern</span></span></summary>
     <div class="mt-5">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-2 border-b border-black/5 pb-5">
       <div>
         <span class="text-xs font-semibold uppercase tracking-widest text-champagne-600">Methodology</span>
         <h2 class="text-3xl sm:text-4xl font-bold text-obsidian-900 mt-1">How to read this atlas</h2>
       </div>
-      <p class="text-xs text-stone-500">Use the floating glass lens pill in the header to filter explanations globally.</p>
+      <p class="text-xs text-stone-500">Use Filters in the header (or the menu on phones) to choose which explanations you see.</p>
     </div>
 
     <div class="grid md:grid-cols-2 gap-8 mt-6">
@@ -1065,7 +1158,7 @@ async function wikiThumb(name){
 let _wq=[],_wrun=0;
 function _wpump(){while(_wrun<5&&_wq.length){const el=_wq.shift();_wrun++;wikiThumb(el.dataset.w).then(r=>{if(r&&el.isConnected){el.innerHTML=`<img src="${r.u}" alt="${el.dataset.w}" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover" onerror="this.remove()">`;el.dataset.src=wikiPage(r.t)}}).finally(()=>{_wrun--;_wpump()})}}
 function hydrateWiki(root){(root||document).querySelectorAll('[data-w]:not([data-done])').forEach(el=>{el.dataset.done='1';_wq.push(el)});_wpump()}
-const wikiBox=(name,cls)=>`<span data-w="${String(name).replace(/"/g,'&quot;')}" class="imgwrap ${cls||'w-20 h-20'} shrink-0 rounded-xl overflow-hidden bg-[#e8efe9] flex items-center justify-center text-2xl text-sage-700" aria-hidden="false">🌿</span>`;
+const wikiBox=(name,cls)=>`<span data-w="${String(name).replace(/"/g,'&quot;')}" class="imgwrap ${cls||'w-20 h-20'} shrink-0 rounded-xl overflow-hidden bg-[#ebf1df] flex items-center justify-center text-2xl text-sage-700" aria-hidden="false">🌿</span>`;
 new MutationObserver(()=>{clearTimeout(window._wt);window._wt=setTimeout(()=>hydrateWiki(),80)}).observe(document.documentElement,{childList:true,subtree:true});
 const imgBy=k=>IMGS.find(m=>m.k===k);
 const imgFor=t=>IMGS.find(m=>m.re.source!=='^$'&&m.re.test(t));
@@ -1521,21 +1614,67 @@ const MORE=['protocols','physiology','safety','sources','learn','about'];
 const DLAB={terrain:'Compare'};
 const TITLES={home:'Natural Healing Atlas — A free guide to natural health options',terms:'Terms, Privacy & Disclaimer'};
 VIEWS.forEach(([k,l])=>TITLES[k]=TITLES[k]||l+' · Natural Healing Atlas');TITLES.terms+=' · Natural Healing Atlas';
-$('#navD').innerHTML=VIEWS.filter(v=>!MORE.includes(v[0])).map(([k,l])=>`<a class="navlink" data-v="${k}" href="#${k}">${DLAB[k]||l}</a>`).join('')+`<div class="relative" id="moreWrap"><button type="button" id="moreBtn" class="navlink" aria-haspopup="true" aria-expanded="false" aria-controls="moreMenu">More <span aria-hidden="true">▾</span></button><div id="moreMenu" class="hidden absolute right-0 top-full mt-3 min-w-[210px] glass-header rounded-2xl p-2 flex-col gap-0.5 z-50 shadow-xl">${VIEWS.filter(v=>MORE.includes(v[0])).map(([k,l])=>`<a class="navlink block" data-v="${k}" href="#${k}">${l}</a>`).join('')}</div></div>`;
-function closeMore(){const m=$('#moreMenu');m.classList.add('hidden');m.classList.remove('flex');$('#moreBtn').setAttribute('aria-expanded','false')}
-$('#moreBtn').onclick=e=>{e.stopPropagation();const m=$('#moreMenu'),o=m.classList.contains('hidden');m.classList.toggle('hidden',!o);m.classList.toggle('flex',o);$('#moreBtn').setAttribute('aria-expanded',o)};
-document.addEventListener('click',e=>{if(!e.target.closest('#moreWrap'))closeMore()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMore()});
-$('#navM').innerHTML=VIEWS.map(([k,l])=>`<a class="navlink" data-v="${k}" href="#${k}">${l}</a>`).join('');
-$('#burger').onclick=()=>{const m=$('#navM');m.classList.toggle('hidden');m.classList.toggle('flex')};
+const FULL={protocols:'Explore Complex Protocols',physiology:'Physiology vs. Tradition',safety:'Safety & Risk Registry',sources:'Primary Sources & Evidence',learn:'Glossary & FAQ',about:'About this guide'};
+const MAIN=VIEWS.filter(v=>!MORE.includes(v[0]));
+const link=(k,l,c='')=>`<a class="navlink ${c}" data-v="${k}" href="#${k}">${l}</a>`;
+$('#navD').innerHTML=MAIN.map(([k,l])=>link(k,DLAB[k]||l)).join('')+`<div class="relative" id="moreWrap"><button type="button" id="moreBtn" class="navlink" aria-haspopup="true" aria-expanded="false" aria-controls="moreMenu"><span>More</span> <span aria-hidden="true">▾</span></button><div id="moreMenu" class="hidden">${MAIN.map(([k,l])=>link(k,DLAB[k]||l,'ov')).join('')}${MORE.map(k=>link(k,FULL[k])).join('')}</div></div>`;
+function closeMore(){$('#moreMenu').classList.add('hidden');$('#moreBtn').setAttribute('aria-expanded','false')}
+$('#moreBtn').onclick=e=>{e.stopPropagation();closePop();const m=$('#moreMenu'),o=m.classList.contains('hidden');m.classList.toggle('hidden',!o);$('#moreBtn').setAttribute('aria-expanded',o)};
+$('#navM').innerHTML=VIEWS.map(([k,l])=>link(k,FULL[k]||DLAB[k]||l)).join('');
+
+/* one popover serves Filters, A+ Text (desktop) and Controls (tablet) */
+let popBtn=null;
+function closePop(){$('#ctlPop').hidden=true;if(popBtn)popBtn.setAttribute('aria-expanded','false');popBtn=null}
+$$('[data-pop]').forEach(b=>b.onclick=e=>{e.stopPropagation();closeMore();const same=popBtn===b;closePop();if(same)return;popBtn=b;b.setAttribute('aria-expanded','true');$$('#ctlPop [data-sec]').forEach(x=>x.hidden=b.dataset.pop!=='all'&&x.dataset.sec!==b.dataset.pop);$('#ctlPop').hidden=false});
+
+/* phone slide-over drawer */
+const BEHIND=()=>$$('#siteHead,#main,body>footer,[role=note]');
+function drawer(open){
+  const d=$('#drawer');if(open===d.classList.contains('open'))return;
+  d.classList.toggle('open',open);d.inert=!open;$('#drShade').hidden=!open;document.documentElement.classList.toggle('dr-lock',open);
+  BEHIND().forEach(e=>e.inert=open);$('#burger').setAttribute('aria-expanded',open);
+  if(open){closePop();$('#drClose').focus()}else $('#burger').focus({preventScroll:true});
+}
+$('#burger').onclick=()=>drawer(true);$('#drClose').onclick=$('#drShade').onclick=()=>drawer(false);
+$('#navM').addEventListener('click',e=>{if(e.target.closest('a'))drawer(false)});
+document.addEventListener('click',e=>{if(!e.target.closest('#moreWrap'))closeMore();if(!e.target.closest('#ctlPop'))closePop()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMore();closePop();drawer(false)}});
+
+/* keep the header on one line in every language: tighten first, then move links into More */
+function fitNav(){
+  const row=$('#hdRow'),nav=$('#navD');row.classList.remove('tight','tighter');
+  nav.querySelectorAll(':scope>a').forEach(a=>a.classList.remove('off'));
+  if(innerWidth>=768){
+    const link=k=>nav.querySelector(`:scope>a[data-v="${k}"]`),over=()=>row.scrollWidth>row.clientWidth+1;
+    if(innerWidth<1024)['wellness','terrain'].forEach(k=>link(k).classList.add('off'));
+    if(over())row.classList.add('tight');
+    if(over())row.classList.add('tighter');
+    for(const k of ['terrain','wellness','database','plan','conditions']){if(!over())break;link(k).classList.add('off')}
+  }
+  nav.querySelectorAll('#moreMenu a.ov').forEach(a=>a.classList.toggle('off',!nav.querySelector(`:scope>a[data-v="${a.dataset.v}"]`).classList.contains('off')));
+}
+addEventListener('resize',()=>{closeMore();closePop();if(innerWidth>=768)drawer(false);fitNav()});
+document.fonts&&document.fonts.ready.then(fitNav);
+
+/* hero search: routines → Senior Wellness, conditions → Conditions, everything else → Database */
+const ALIAS={haldi:'turmeric',methi:'fenugreek',adrak:'ginger',lehsun:'garlic',kalonji:'nigella'};
+$('#heroSearch').onsubmit=e=>{
+  e.preventDefault();let q=$('#heroQ').value.trim().toLowerCase();if(!q)return;q=ALIAS[q]||q;
+  const toDB=()=>{$('#q').value=q;['#fKind','#fP','#fO','#fM','#fPr','#fE'].forEach(x=>$(x).value='');drawDB();location.hash='database'};
+  if(/senior|elder|bone|routine|exercise|balance|yoga/.test(q)){location.hash='wellness';return}
+  const hit=w=>CONDS.some(c=>(c.n+' '+c.sum).toLowerCase().includes(w));
+  const word=hit(q)?q:q.split(/\s+/).find(w=>w.length>3&&w!=='care'&&w!=='pain'&&hit(w));
+  const herb=DB.some(x=>(x.n+' '+I18N.haystack(x)).toLowerCase().includes(q));
+  if(word&&!herb){$('#cq').value=word;drawConds();location.hash='conditions'}else toDB();
+};
 function route(){
   let h=location.hash.slice(1),sub=''; if(h.startsWith('wellness-')){sub=h;h='wellness'} if(h.startsWith('wellness?')){sub='wlResult';h='wellness'} if(!VIEWS.some(v=>v[0]===h)&&h!=='terms') h='home';
   document.title=TITLES[h];
   $$('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+h));
   $$('.navlink').forEach(a=>a.classList.toggle('active',a.dataset.v===h));
+  closePop();
   $('#moreBtn').classList.toggle('active',MORE.includes(h));closeMore();
-  $('#navM').classList.add('hidden');$('#navM').classList.remove('flex');
-  $('#langBar').classList.toggle('hidden',h!=='wellness');
+  drawer(false);
   if(h==='plan'&&typeof plRender==='function'&&PL.mode==='home')plRender();
   const t=sub&&document.getElementById(sub);if(t)requestAnimationFrame(()=>t.scrollIntoView());else window.scrollTo({top:0,behavior:'smooth'});
   const m=$('#main');if(m&&document.activeElement&&document.activeElement.tagName==='A')m.focus({preventScroll:true});
@@ -1547,7 +1686,7 @@ function setLens(l){
   document.body.dataset.lens=l;
   $$('#lensBar button,#lensBarM button').forEach(b=>{
     const on=b.dataset.l===l;
-    b.className=`px-2.5 xl:px-3 py-1 rounded-full transition-all whitespace-nowrap ${on?'bg-obsidian-900 text-white font-semibold shadow-sm':'text-stone-600 hover:text-obsidian-900'}`;
+    b.setAttribute('aria-pressed',on);
   });
 }
 $$('#lensBar button,#lensBarM button').forEach(b=>b.onclick=()=>setLens(b.dataset.l));
@@ -2131,7 +2270,7 @@ function drawConds(){
   <details class="card p-5 ${c.full?'lg:col-span-2':''} ${n?'flagcard':''}" id="c-${c.id}" ${tabState['open-'+c.id]?'open':''}>
     <summary class="flex justify-between gap-3 items-start">
       <div><div class="text-2xl">${c.icon}</div><h2 class="text-2xl font-semibold text-obsidian-900 leading-tight mt-1">${c.n}</h2><p class="text-sm text-stone-600 mt-1">${c.sum}</p>
-        <div class="mt-1.5">${c.full?'<span class="tag" style="background:#dce8e3">Full diet guide</span>':''}${n?`<span class="fl">⚠ ${n} caution${n>1?'s':''} for your selection</span>`:''}</div></div>
+        <div class="mt-1.5">${c.full?'<span class="tag" style="background:#e6efd6">Full diet guide</span>':''}${n?`<span class="fl">⚠ ${n} caution${n>1?'s':''} for your selection</span>`:''}</div></div>
       <div class="shrink-0 text-right"><div class="text-[10px] uppercase tracking-wider text-stone-500 mb-1">Natural claims</div>${evBadge(c.ev)}</div>
     </summary>
     <div class="mt-4">
@@ -2812,8 +2951,8 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const PL={me:null,plans:[],cur:null,tab:'today',day:null,log:{},mode:'home',W:null,msg:''};
 const PTABS=[['today','Today’s Command Center','1'],['roadmap','Roadmap','2'],['meals','Meal Plan & Food Matrix','3'],['herbs','Botanical Apothecary','4']];
 const GCOL={cardio:'#a33e30',autoimm:'#5a4fa3',gi:'#c0642b',renal:'#1d6f8a',endo:'#b48a4e',derm:'#b5456f',neuro:'#4b5fb5',resp:'#2f8f9d'};
-const sec=(ic,t,sub,col)=>`<div class="flex items-center gap-3 mb-3 pb-3 border-b-2" style="border-color:${col||'#275c4d'}33"><span class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0" style="background:${col||'#275c4d'}1f">${ic}</span><div><h3 class="font-serif text-2xl sm:text-[1.7rem] font-bold text-obsidian-900 leading-tight">${t}</h3>${sub?`<p class="text-sm text-stone-600 mt-0.5">${sub}</p>`:''}</div></div>`;
-const pban=k=>{const t=PTABS.find(x=>x[0]===k);return `<div class="rounded-3xl p-5 sm:p-6 mb-5 text-white flex items-center gap-4" style="background:linear-gradient(120deg,#0b0e0d 0%,#14332a 60%,${t[4]} 130%)"><span class="w-16 h-16 rounded-2xl bg-white/12 flex items-center justify-center text-4xl shrink-0">${t[2]}</span><div><h2 class="font-serif text-3xl sm:text-4xl font-bold leading-tight">${t[1]}</h2><p class="text-alabaster-200/90 text-sm sm:text-base mt-1">${t[3]}</p></div></div>`};
+const sec=(ic,t,sub,col)=>`<div class="flex items-center gap-3 mb-3 pb-3 border-b-2" style="border-color:${col||'#5c7029'}33"><span class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0" style="background:${col||'#5c7029'}1f">${ic}</span><div><h3 class="font-serif text-2xl sm:text-[1.7rem] font-bold text-obsidian-900 leading-tight">${t}</h3>${sub?`<p class="text-sm text-stone-600 mt-0.5">${sub}</p>`:''}</div></div>`;
+const pban=k=>{const t=PTABS.find(x=>x[0]===k);return `<div class="rounded-3xl p-5 sm:p-6 mb-5 text-white flex items-center gap-4" style="background:linear-gradient(120deg,#1f260f 0%,#3a471c 60%,${t[4]} 130%)"><span class="w-16 h-16 rounded-2xl bg-white/12 flex items-center justify-center text-4xl shrink-0">${t[2]}</span><div><h2 class="font-serif text-3xl sm:text-4xl font-bold leading-tight">${t[1]}</h2><p class="text-alabaster-200/90 text-sm sm:text-base mt-1">${t[3]}</p></div></div>`};
 const WEIGHTS=[['under','Underweight'],['normal','Healthy range'],['over','Overweight'],['obese','Obesity']];
 const ACTS=[['sed','Mostly sedentary'],['light','Lightly active (walks, 1–2 sessions a week)'],['mod','Moderately active (3+ sessions a week)']];
 const root=()=>$('#planRoot');
@@ -2822,7 +2961,7 @@ const dayN=(p,d)=>Math.floor((new Date(d+'T12:00:00')-new Date(p.input.start+'T1
 const emptyDay=()=>({b:false,l:false,d:false,h:0,ex:false,sl:false,energy:0,sym:0,symSet:false,v:{},tr:[],note:''});
 const dayScore=(e,gl)=>e?((e.b?1:0)+(e.l?1:0)+(e.d?1:0)+(e.h>=gl?1:0)+(e.ex?1:0)+(e.sl?1:0))/6:0;
 const lbl='text-[12.3px] font-semibold uppercase tracking-wider text-stone-500 block mb-1';
-const bar=(pct,cls)=>`<div class="h-2.5 rounded-full bg-stone-200 overflow-hidden" role="progressbar" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100"><div class="h-full rounded-full ${cls||'bg-[#275c4d]'}" style="width:${Math.max(0,Math.min(100,pct))}%"></div></div>`;
+const bar=(pct,cls)=>`<div class="h-2.5 rounded-full bg-stone-200 overflow-hidden" role="progressbar" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100"><div class="h-full rounded-full ${cls||'bg-[#5c7029]'}" style="width:${Math.max(0,Math.min(100,pct))}%"></div></div>`;
 const chk=(id,on,txt,extra)=>`<label class="flex items-start gap-2.5 p-2.5 rounded-xl border border-stone-200 bg-white/70 cursor-pointer text-sm"><input type="checkbox" class="mt-1 w-4 h-4" data-id="${id}" ${on?'checked':''} ${extra||''}><span>${txt}</span></label>`;
 const alertBox=a=>`<div class="p-3 rounded-xl border-l-8 ${a[0]==='bad'?'border-[#a33e30] bg-[#a33e30]/5':'border-[#b48a4e] bg-[#b48a4e]/10'} text-sm"><b>${esc(a[1])}.</b> ${esc(a[2])}</div>`;
 const list=(a,cls)=>`<ul class="list-disc pl-5 space-y-1 text-sm ${cls||''}">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
@@ -2839,7 +2978,7 @@ function authHTML(){return `<div class="card p-5"><h2 class="text-xl font-bold t
  <div class="grid sm:grid-cols-2 gap-3 mt-3"><div><label class="${lbl}" for="rgName">Name</label><input id="rgName" autocomplete="name" placeholder="Your name"></div><div><label class="${lbl}" for="rgEmail">Email (used only as your local profile name)</label><input id="rgEmail" type="email" autocomplete="email" placeholder="you@example.com"></div></div>
  <div class="flex flex-wrap gap-2 mt-3"><button class="pill-btn on" data-act="register">Create profile</button><button class="pill-btn" data-act="signin">Sign in with this email</button><label class="pill-btn cursor-pointer">Restore backup<input type="file" accept="application/json" class="hidden" id="restoreFile" data-act="restoreFile"></label></div><p id="authErr" class="text-sm text-[#a33e30] mt-2" role="alert"></p></div>`}
 function homeHTML(){const me=PL.me;
- const head=`<span class="text-xs font-semibold uppercase tracking-widest text-champagne-600">Personalised planner</span><h1 class="text-4xl sm:text-5xl font-bold text-obsidian-900 mt-1">My Healing Plan</h1><p class="mt-2 text-stone-700 max-w-3xl text-sm sm:text-base">Answer a short clinical-style intake and get a 1-, 3- or 6-month plan that combines nutrition, safety-screened botanicals, movement, sleep and monitoring. Plans are educational, graded by evidence, credit the practitioners where relevant, and are filtered against your medicines. Track each day and watch your progress.</p><p id="plMsg" class="text-sm font-semibold text-[#275c4d] mt-3" aria-live="polite"></p>`;
+ const head=`<span class="text-xs font-semibold uppercase tracking-widest text-champagne-600">Personalised planner</span><h1 class="text-4xl sm:text-5xl font-bold text-obsidian-900 mt-1">My Healing Plan</h1><p class="mt-2 text-stone-700 max-w-3xl text-sm sm:text-base">Answer a short clinical-style intake and get a 1-, 3- or 6-month plan that combines nutrition, safety-screened botanicals, movement, sleep and monitoring. Plans are educational, graded by evidence, credit the practitioners where relevant, and are filtered against your medicines. Track each day and watch your progress.</p><p id="plMsg" class="text-sm font-semibold text-[#5c7029] mt-3" aria-live="polite"></p>`;
  if(!me)return head+`<div class="grid lg:grid-cols-2 gap-4 mt-4"><div class="card p-5"><h2 class="text-xl font-bold text-obsidian-900">Start now</h2><p class="text-sm text-stone-700 mt-1">You can build a plan without a profile; you create one at the end to save it and track progress.</p><div class="mt-3"><button class="pill-btn on" data-act="newplan">Build my plan →</button></div></div>${authHTML()}</div>`;
  const rows=PL.plans.map(p=>{const g=planG(p),n=Math.min(dayN(p,ymd(new Date()))+1,g.hzInfo.days),days=g.hzInfo.days,lg=(LS.get('nha:logs',{})[p.id])||{};const done=Object.keys(lg).length;
   return `<div class="card p-4"><div class="flex flex-wrap items-start justify-between gap-2"><div><div class="font-semibold text-obsidian-900">${esc(p.title)}</div><div class="text-xs text-stone-600">Started ${esc(p.input.start)} · ${esc(g.hzInfo.n)} · ${esc(g.summary)}</div></div><div class="flex gap-2"><button class="pill-btn on" data-act="open" data-id="${p.id}">Open</button><button class="pill-btn" data-act="delplan" data-id="${p.id}" aria-label="Delete plan ${esc(p.title)}">Delete</button></div></div><div class="mt-3 text-xs text-stone-600">Day ${Math.max(0,Math.min(n,days))} of ${days} · ${done} day${done===1?'':'s'} logged</div>${bar(Math.max(0,n)/days*100)}</div>`}).join('');
@@ -2851,7 +2990,7 @@ function newW(pre){const c=pre?condById(pre):null;return {step:1,gid:c?c.g:null,
 function startWizard(pre){PL.W=newW(pre);PL.mode='wizard';plRender();window.scrollTo({top:0,behavior:'smooth'})}
 function mapCustom(t){for(const [re,g,id] of MAPPER)if(re.test(t))return {g,id};return null}
 function wizHTML(){const W=PL.W;const steps=['Condition','Health profile','Medicines & safety','Horizon'];
- const prog=`<ol class="flex flex-wrap gap-2 mt-4" aria-label="Progress">${steps.map((s,i)=>`<li class="px-3 py-1 rounded-full text-xs font-semibold ${i+1===W.step?'bg-obsidian-900 text-white':i+1<W.step?'bg-[#275c4d]/15 text-[#14332a]':'bg-stone-200 text-stone-600'}">${i+1}. ${s}</li>`).join('')}</ol>`;
+ const prog=`<ol class="flex flex-wrap gap-2 mt-4" aria-label="Progress">${steps.map((s,i)=>`<li class="px-3 py-1 rounded-full text-xs font-semibold ${i+1===W.step?'bg-obsidian-900 text-white':i+1<W.step?'bg-[#5c7029]/15 text-[#3a471c]':'bg-stone-200 text-stone-600'}">${i+1}. ${s}</li>`).join('')}</ol>`;
  let body='';
  if(W.step===1){const c=W.cid&&W.cid!=='custom'?condById(W.cid):null;
   body=`<h2 class="text-2xl font-bold text-obsidian-900">Step 1: What would you like to focus on?</h2><div class="mt-3 grid sm:grid-cols-2 gap-2">${GROUPS.map(g=>`<button class="pill-btn text-left ${W.gid===g.id?'on':''}" data-act="wgroup" data-id="${g.id}"><span aria-hidden="true">${g.icon}</span> ${esc(g.n)}</button>`).join('')}</div>`;
@@ -2866,7 +3005,7 @@ function wizHTML(){const W=PL.W;const steps=['Condition','Health profile','Medic
   <fieldset class="mt-4"><legend class="${lbl}">Current activity</legend><div class="grid gap-2">${ACTS.map(([k,l])=>`<label class="flex items-center gap-2 p-2.5 rounded-xl border border-stone-200 bg-white/70 text-sm cursor-pointer"><input type="radio" name="wact" value="${k}" data-act="wact" ${W.activity===k?'checked':''}> ${l}</label>`).join('')}</div></fieldset>`}
  if(W.step===3){body=`<h2 class="text-2xl font-bold text-obsidian-900">Step 3: Medicines & safety screening</h2><p class="text-sm text-stone-700 mt-1">Tick everything that applies. The plan blocks or adapts foods, herbs, fasting and exercise accordingly.</p><div class="grid sm:grid-cols-2 gap-2 mt-3">${Object.entries(MEDLAB).map(([k,l])=>chk('md_'+k,W.meds.includes(k),esc(l),'data-act="wmed" data-k="'+k+'"')).join('')}</div>
   <div class="mt-4 p-3 rounded-xl bg-[#b48a4e]/10 border border-[#b48a4e]/30 text-sm"><label class="flex items-start gap-2.5 cursor-pointer"><input type="checkbox" class="mt-1 w-4 h-4" id="wack" data-act="wack" ${W.ack?'checked':''}><span>I understand this plan is educational and not medical advice. I will review it with my clinician before starting, and I will not stop or change prescribed medicines because of it.</span></label></div>`}
- if(W.step===4){body=`<h2 class="text-2xl font-bold text-obsidian-900">Step 4: Choose your horizon</h2><div class="grid gap-3 mt-3">${[1,3,6].map(h=>`<label class="p-4 rounded-2xl border ${W.horizon===h?'border-[#275c4d] bg-[#275c4d]/8':'border-stone-200 bg-white/70'} cursor-pointer block"><input type="radio" name="whz" value="${h}" data-act="whz" ${W.horizon===h?'checked':''}> <b>${HORIZONS[h].n}: ${HORIZONS[h].sub}</b><div class="text-xs text-stone-600 mt-1">${h===1?'A short reset: baseline, build the routine, then review.':h===3?'Stabilise, then condition and remodel habits; repeat key labs at about week 12.':'Stabilise, condition, then consolidate for long-term maintenance; labs at week 12 and 26.'}</div></label>`).join('')}</div><div class="mt-4 max-w-xs"><label class="${lbl}" for="wstart">Start date</label><input type="date" id="wstart" value="${W.start}" data-act="wstart"></div>`}
+ if(W.step===4){body=`<h2 class="text-2xl font-bold text-obsidian-900">Step 4: Choose your horizon</h2><div class="grid gap-3 mt-3">${[1,3,6].map(h=>`<label class="p-4 rounded-2xl border ${W.horizon===h?'border-[#5c7029] bg-[#5c7029]/8':'border-stone-200 bg-white/70'} cursor-pointer block"><input type="radio" name="whz" value="${h}" data-act="whz" ${W.horizon===h?'checked':''}> <b>${HORIZONS[h].n}: ${HORIZONS[h].sub}</b><div class="text-xs text-stone-600 mt-1">${h===1?'A short reset: baseline, build the routine, then review.':h===3?'Stabilise, then condition and remodel habits; repeat key labs at about week 12.':'Stabilise, condition, then consolidate for long-term maintenance; labs at week 12 and 26.'}</div></label>`).join('')}</div><div class="mt-4 max-w-xs"><label class="${lbl}" for="wstart">Start date</label><input type="date" id="wstart" value="${W.start}" data-act="wstart"></div>`}
  const next=W.step<4?'Next →':'Generate my plan';
  return `<span class="text-xs font-semibold uppercase tracking-widest text-champagne-600">Adaptive intake</span><h1 class="text-3xl font-bold text-obsidian-900 mt-1">Build my plan</h1>${prog}<div class="card p-5 mt-4">${body}<p class="text-sm text-[#a33e30] mt-3" role="alert" id="wErr">${esc(W.err)}</p><div class="flex flex-wrap gap-2 mt-4">${W.step>1?'<button class="pill-btn" data-act="wback">← Back</button>':''}<button class="pill-btn on" data-act="wnext">${next}</button><button class="pill-btn" data-act="wcancel">Cancel</button></div></div>`}
 function wizValidate(){const W=PL.W;
@@ -2882,16 +3021,16 @@ async function savePlanFromWizard(){const input=wizInput();const G=generate(inpu
  await Store.savePlan(p);PL.plans=await Store.listPlans(PL.me.id);await openPlan(p.id);PL.tab='roadmap'}
 /* ---------- plan view ---------- */
 async function openPlan(id){PL.cur=PL.plans.find(p=>p.id===id);PL.log=await Store.getLog(id);PL.mode='plan';PL.tab='today';const t=ymd(new Date()),n=dayN(PL.cur,t),D=HORIZONS[PL.cur.input.horizon].days;PL.day=n<0?PL.cur.input.start:n>=D?addDays(PL.cur.input.start,D-1):t;plRender();window.scrollTo({top:0,behavior:'smooth'})}
-function planHTML(){const p=PL.cur,G=planG(p),st=stats(G,p);const gdef=GROUPS.find(g=>g.id===G.primary.g)||GROUPS[0];const gcol=GCOL[gdef.id]||'#275c4d';
+function planHTML(){const p=PL.cur,G=planG(p),st=stats(G,p);const gdef=GROUPS.find(g=>g.id===G.primary.g)||GROUPS[0];const gcol=GCOL[gdef.id]||'#5c7029';
  const D=G.hzInfo.days,hz=G.hz,today=ymd(new Date()),nT=dayN(p,today),nn=Math.max(0,Math.min(D-1,nT)),mlen=D/hz;
  const month=Math.min(hz,Math.floor(nn/mlen)+1),week=Math.floor(nn/7)+1,ph=G.phases[phaseIdx(G,nn)];
  const tl=nT<0?'Starts in '+(-nT)+' day'+(nT===-1?'':'s'):nT>=D?'Plan period complete':`Month ${month} of ${hz} · Week ${week} · Phase ${phaseIdx(G,nn)+1}: ${ph.n.replace(/^(Weeks? \d+(–\d+)?|Months? \d+(–\d+)?): /,'')}`;
  const pill=(t,c)=>`<span class="px-3 py-1 rounded-full text-[13px] font-semibold border" style="${c||'background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff'}">${t}</span>`;
  const fuo=(G.primary.id==='custom'?FU_GEN:(condById(G.primary.id)||{fu:FU_GEN}).fu).o.find(x=>x[0]===p.input.fu);
- const pills=[pill(esc(G.primary.n),'background:#b48a4e;border-color:#cfa96e;color:#0b0e0d'),fuo?pill(esc(fuo[1].split(/ \(|,/)[0])):'',...G.conds.slice(1).map(c=>pill(esc(c.n))),pill(G.diet==='veg'?'🥬 Vegetarian':'🍽️ Non-vegetarian'),pill(esc(G.hzInfo.n+' Horizon'),'background:rgba(39,92,77,.55);border-color:#6fa391;color:#fff'),...(p.input.meds||[]).map(m=>pill('🛡️ '+esc(MEDLAB[m]),'background:rgba(163,62,48,.25);border-color:rgba(255,160,150,.45);color:#ffd9d3'))].join('');
+ const pills=[pill(esc(G.primary.n),'background:#b48a4e;border-color:#cfa96e;color:#1f260f'),fuo?pill(esc(fuo[1].split(/ \(|,/)[0])):'',...G.conds.slice(1).map(c=>pill(esc(c.n))),pill(G.diet==='veg'?'🥬 Vegetarian':'🍽️ Non-vegetarian'),pill(esc(G.hzInfo.n+' Horizon'),'background:rgba(92,112,41,.55);border-color:#9db366;color:#fff'),...(p.input.meds||[]).map(m=>pill('🛡️ '+esc(MEDLAB[m]),'background:rgba(163,62,48,.25);border-color:rgba(255,160,150,.45);color:#ffd9d3'))].join('');
  const e0=PL.log[PL.day]||emptyDay();const pct0=Math.round(dayScore(e0,G.tracker.glasses)*100);
  const ticks=Array.from({length:hz-1},(_,i)=>`<span class="absolute top-0 bottom-0 w-px bg-white/40" style="left:${(i+1)/hz*100}%"></span>`).join('');
- const hero=`<div class="pl-dark rounded-[2rem] p-6 sm:p-9 text-white relative overflow-hidden shadow-2xl" style="background:radial-gradient(circle at 90% -10%,${gcol}66 0%,transparent 45%),linear-gradient(135deg,#0b0e0d 0%,#121715 55%,#14332a 130%)">
+ const hero=`<div class="pl-dark rounded-[2rem] p-6 sm:p-9 text-white relative overflow-hidden shadow-2xl" style="background:radial-gradient(circle at 90% -10%,${gcol}66 0%,transparent 45%),linear-gradient(135deg,#1f260f 0%,#2a3314 55%,#3a471c 130%)">
   <div class="flex flex-wrap items-center justify-between gap-2"><button class="text-sm underline text-alabaster-200/80 pl-noprint no-print" data-act="phome">← All plans</button><div class="text-[11px] font-bold uppercase tracking-[.25em] text-champagne-300">My Healing Plan · Command Center</div></div>
   <div class="grid lg:grid-cols-[1fr_auto] gap-6 items-center mt-4"><div>
    <div class="flex items-center gap-3 text-champagne-300 text-sm font-semibold uppercase tracking-[.18em]"><span class="text-3xl normal-case">${gdef.icon}</span> Active protocol</div>
@@ -2902,7 +3041,7 @@ function planHTML(){const p=PL.cur,G=planG(p),st=stats(G,p);const gdef=GROUPS.fi
    <div class="relative mt-2 h-4 rounded-full bg-white/15 overflow-hidden" role="progressbar" aria-valuenow="${Math.round(st.elapsed/D*100)}" aria-valuemin="0" aria-valuemax="100"><div class="h-full rounded-full" style="width:${st.elapsed/D*100}%;background:linear-gradient(90deg,#b48a4e,#e5cfa8)"></div>${ticks}</div>
    <div class="mt-3 text-sm text-alabaster-200/85">Adherence <b class="text-white">${Math.round(st.adh)}%</b> · Streak <b class="text-white">${st.streak} d</b> · ${G.hydGlasses} glasses of water a day</div></div>
   <div class="flex flex-wrap gap-2 mt-6 pl-noprint no-print"><button class="pill-btn" data-act="editplan">✏️ Switch / Edit Condition</button><button class="pill-btn" data-act="print">🖨️ Print PDF Chart</button><button class="pill-btn" data-act="exportmd">⬇ Markdown</button></div></div>
-  <p id="plMsg" class="text-sm font-semibold text-[#275c4d] mt-2" aria-live="polite"></p>
+  <p id="plMsg" class="text-sm font-semibold text-[#5c7029] mt-2" aria-live="polite"></p>
   <details class="mt-4 rounded-3xl border-2 border-[#a33e30]/40 bg-white shadow-lg"><summary class="cursor-pointer list-none p-4 sm:p-5 flex items-center gap-3"><span class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl text-white shrink-0" style="background:#a33e30">🛡️</span><span><span class="block text-[11px] font-bold uppercase tracking-[.22em] text-[#a33e30]">Safety guardrails · ${G.alerts.length?G.alerts.length+' active':'none flagged'}</span><span class="block font-serif text-[26px] font-bold text-obsidian-900 leading-tight">Your safety screen</span></span><span class="ml-auto text-sm font-semibold text-[#a33e30] no-print">Tap to view ▾</span></summary><div class="grid gap-2 px-4 pb-4 sm:px-5 sm:pb-5">${G.alerts.map(alertBox).join('')}</div></details>`;
  const tabs=`<div class="sticky top-3 z-30 mt-6 py-2 pl-noprint no-print"><div class="flex flex-wrap gap-2 p-2 rounded-[1.75rem] border border-white/60 shadow-xl" style="background:rgba(250,249,246,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)" role="tablist">${PTABS.map(([k,l,n])=>`<button class="ctab pill-btn !text-[15px] !px-4 !py-2.5 flex items-center gap-2 ${PL.tab===k?'on':''}" role="tab" aria-selected="${PL.tab===k}" data-act="ptab" data-id="${k}"><span class="w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center ${PL.tab===k?'bg-champagne-400 text-obsidian-950':'bg-obsidian-900 text-white'}">${n}</span>${l}</button>`).join('')}</div></div>`;
  const panels=PTABS.map(([k])=>`<div class="pl-panel ${PL.tab===k?'':'hidden'} mt-4" data-panel="${k}"><h2 class="pl-ptitle hidden print:block font-serif text-3xl font-bold mt-6">${PTABS.find(t=>t[0]===k)[1]}</h2>${panel(k,G,p)}</div>`).join('');
@@ -2925,14 +3064,14 @@ function pToday(G,p){const D=G.hzInfo.days,n=dayN(p,PL.day),e=PL.log[PL.day]||em
  const stg=G.move.stages[Math.min(G.move.stages.length-1,Math.floor(Math.max(0,n)/(D/G.move.stages.length)))],ex=G.move.base[stg];const ph=n<0?null:G.phases[phaseIdx(G,Math.min(n,D-1))];
  const sc=dayScore(e,gl),done=Math.round(sc*6);
  const blk=(ic,t,time,col,inner)=>`<div class="rounded-2xl overflow-hidden border-2 shadow-sm" style="border-color:${col}55"><div class="flex items-center justify-between px-4 py-2.5 text-white" style="background:${col}"><span class="font-serif font-bold text-xl">${ic} ${t}</span><span class="text-[11px] uppercase tracking-[.15em] opacity-90">${time}</span></div><div class="p-3 grid gap-2 bg-white/85">${inner}</div></div>`;
- const left=`<div class="rounded-[1.75rem] p-5 sm:p-6 border-2 border-t-[10px] shadow-xl" style="background:linear-gradient(180deg,#e6f1ec 0%,#f4f9f7 100%);border-color:#275c4d55;border-top-color:#275c4d">
-   ${sh('1','Daily execution','Daily Therapeutic Checklist','#275c4d')}<p class="text-sm -mt-2 mb-3 pl-noprint no-print"><button class="underline font-semibold text-[#275c4d]" data-act="mealday" data-i="${((n%7)+7)%7}">See how to cook today’s meals →</button></p>
+ const left=`<div class="rounded-[1.75rem] p-5 sm:p-6 border-2 border-t-[10px] shadow-xl" style="background:linear-gradient(180deg,#eaf2dc 0%,#f6f9ef 100%);border-color:#275c4d55;border-top-color:#5c7029">
+   ${sh('1','Daily execution','Daily Therapeutic Checklist','#5c7029')}<p class="text-sm -mt-2 mb-3 pl-noprint no-print"><button class="underline font-semibold text-[#5c7029]" data-act="mealday" data-i="${((n%7)+7)%7}">See how to cook today’s meals →</button></p>
    <div class="rounded-2xl p-3.5 bg-obsidian-900 text-white flex items-center gap-4"><div class="font-serif text-4xl font-bold text-champagne-300"><span id="dayScoreV">${Math.round(sc*100)}%</span></div><div class="flex-1"><div class="text-xs uppercase tracking-wider text-alabaster-200/80">Live completion · <span id="doneN">${done}</span> of 6 habits</div><div id="scoreBar" class="mt-1.5">${bar(sc*100,'bg-champagne-400')}</div></div></div>
    <div class="grid gap-3 mt-4">
    ${blk('🌅','Morning Ritual & Hydration','Wake to 10 am','#b48a4e',
      chk('t_b',e.b,'<b class="text-base">Morning meal</b><br>'+esc(m[0].t),'data-act="tk" data-k="b"')+
      `<div class="p-2.5 rounded-xl border border-stone-200 bg-white text-sm"><b class="text-base">💧 Hydration</b> · ${e.h} of ${gl} glasses<div class="flex flex-wrap gap-1.5 mt-2">${Array.from({length:gl},(_,i)=>`<button class="w-9 h-9 rounded-full border-2 text-sm font-semibold ${i<e.h?'bg-[#1d6f8a] text-white border-[#1d6f8a]':'bg-white border-stone-300 text-stone-600'}" data-act="glass" data-i="${i+1}" aria-label="${i+1} glasses" aria-pressed="${i<e.h}">${i+1}</button>`).join('')}</div></div>`)}
-   ${blk('☀️','Midday Nourishment','Noon to 3 pm','#275c4d',chk('t_l',e.l,'<b class="text-base">Midday meal</b><br>'+esc(m[1].t),'data-act="tk" data-k="l"')+`<div class="text-xs text-stone-600 px-1">Snack idea: ${esc(m[3].t)}</div>`)}
+   ${blk('☀️','Midday Nourishment','Noon to 3 pm','#5c7029',chk('t_l',e.l,'<b class="text-base">Midday meal</b><br>'+esc(m[1].t),'data-act="tk" data-k="l"')+`<div class="text-xs text-stone-600 px-1">Snack idea: ${esc(m[3].t)}</div>`)}
    ${blk('🚶','Movement & Lymphatic Flow','Any time','#1d6f8a',chk('t_ex',e.ex,'<b class="text-base">Exercise session</b><br>'+esc(ex[0]),'data-act="tk" data-k="ex"')+'')}
    ${blk('🌙','Evening Wind-Down','6 pm to bed','#5a4fa3',chk('t_d',e.d,'<b class="text-base">Evening meal</b><br>'+esc(m[2].t),'data-act="tk" data-k="d"')+chk('t_sl',e.sl,'<b class="text-base">Circadian habit</b><br>'+esc(G.tracker.habit),'data-act="tk" data-k="sl"')+'')}
    </div></div>`;
@@ -2940,14 +3079,14 @@ function pToday(G,p){const D=G.hzInfo.days,n=dayN(p,PL.day),e=PL.log[PL.day]||em
    if(f[0]==='n')return `<div><label class="${lbl}" for="vt_${f[1]}">${f[2]}</label><div class="flex items-center gap-2"><input type="number" inputmode="decimal" step="any" min="0" id="vt_${f[1]}" data-act="vit" data-k="${f[1]}" value="${v==null?'':esc(v)}" placeholder="—"><span class="text-xs text-stone-500 shrink-0">${f[3]}</span></div></div>`;
    return `<div class="sm:col-span-2"><div class="${lbl}">${f[2]}</div><div class="flex flex-wrap gap-1.5">${Array.from({length:f[4]-f[3]+1},(_,i)=>{const x=f[3]+i;return `<button class="w-9 h-9 rounded-full border-2 text-sm font-semibold ${v===x?'bg-obsidian-900 text-white border-obsidian-900':'bg-white border-stone-300 text-stone-700'}" data-act="vitp" data-k="${f[1]}" data-i="${x}" aria-pressed="${v===x}">${x}</button>`}).join('')}</div></div>`}).join('');
  const right=`<div class="grid gap-4">
-  <div class="pl-vit rounded-[1.75rem] bg-white shadow-2xl ring-1 ring-black/5 overflow-hidden"><div class="px-5 sm:px-6 py-4 text-white flex items-center gap-3" style="background:linear-gradient(120deg,#0b0e0d,${GCOL[gdef.id]||'#275c4d'})"><span class="text-3xl">${gdef.icon}</span><div><div class="text-[11px] font-bold uppercase tracking-[.22em] text-champagne-300">Condition-adaptive vitals · ${esc(gdef.n)}</div><div class="font-serif text-[26px] font-bold leading-tight">Biomarker Tracker</div></div></div><div class="p-5 sm:p-6 grid sm:grid-cols-2 gap-4">${vit}</div><p class="px-6 pb-4 text-xs text-stone-500">Log what you measured today. Values save automatically on this device and are included in your JSON export.</p></div>
+  <div class="pl-vit rounded-[1.75rem] bg-white shadow-2xl ring-1 ring-black/5 overflow-hidden"><div class="px-5 sm:px-6 py-4 text-white flex items-center gap-3" style="background:linear-gradient(120deg,#1f260f,${GCOL[gdef.id]||'#5c7029'})"><span class="text-3xl">${gdef.icon}</span><div><div class="text-[11px] font-bold uppercase tracking-[.22em] text-champagne-300">Condition-adaptive vitals · ${esc(gdef.n)}</div><div class="font-serif text-[26px] font-bold leading-tight">Biomarker Tracker</div></div></div><div class="p-5 sm:p-6 grid sm:grid-cols-2 gap-4">${vit}</div><p class="px-6 pb-4 text-xs text-stone-500">Log what you measured today. Values save automatically on this device and are included in your JSON export.</p></div>
   <div class="rounded-[1.75rem] bg-white shadow-2xl ring-1 ring-black/5 p-5 sm:p-6">${sh('2','Daily check-in','Energy & Symptom Check-In','#b48a4e')}
    <fieldset><legend class="${lbl}">Energy today</legend><div class="grid grid-cols-5 gap-2">${[['1','Drained'],['2','Low'],['3','Okay'],['4','Good'],['5','Great']].map(([i,t])=>`<button class="rounded-2xl border-2 py-2 text-center ${e.energy===+i?'bg-obsidian-900 text-white border-obsidian-900':'bg-white border-stone-300'}" data-act="energy" data-i="${i}" aria-pressed="${e.energy===+i}"><span class="block font-serif text-xl font-bold">${i}</span><span class="block text-[11px]">${t}</span></button>`).join('')}</div></fieldset>
-   <fieldset class="mt-4"><legend class="${lbl}">Main symptom severity (0 none, 10 worst)</legend><div class="flex flex-wrap gap-1.5">${Array.from({length:11},(_,i)=>`<button class="w-9 h-9 rounded-full border-2 text-sm font-semibold ${e.sym===i&&(e.symSet||e.sym>0)?'text-white border-transparent':'bg-white border-stone-300 text-stone-700'}" style="${e.sym===i&&(e.symSet||e.sym>0)?'background:'+(i<=3?'#275c4d':i<=6?'#b48a4e':'#a33e30'):''}" data-act="sympill" data-i="${i}" aria-pressed="${e.sym===i&&(e.symSet||e.sym>0)}">${i}</button>`).join('')}</div></fieldset>
+   <fieldset class="mt-4"><legend class="${lbl}">Main symptom severity (0 none, 10 worst)</legend><div class="flex flex-wrap gap-1.5">${Array.from({length:11},(_,i)=>`<button class="w-9 h-9 rounded-full border-2 text-sm font-semibold ${e.sym===i&&(e.symSet||e.sym>0)?'text-white border-transparent':'bg-white border-stone-300 text-stone-700'}" style="${e.sym===i&&(e.symSet||e.sym>0)?'background:'+(i<=3?'#5c7029':i<=6?'#b48a4e':'#a33e30'):''}" data-act="sympill" data-i="${i}" aria-pressed="${e.sym===i&&(e.symSet||e.sym>0)}">${i}</button>`).join('')}</div></fieldset>
    <fieldset class="mt-4"><legend class="${lbl}">Today’s triggers</legend><div class="flex flex-wrap gap-2">${TRIG.map(t=>{const on=(e.tr||[]).includes(t);return `<button class="px-3 py-1.5 rounded-full border-2 text-[13px] font-semibold ${on?'bg-[#a33e30] text-white border-[#a33e30]':'bg-white border-stone-300 text-stone-700'}" data-act="trig" data-k="${esc(t)}" aria-pressed="${on}">${esc(t)}</button>`}).join('')}</div></fieldset>
    <div class="mt-4"><label class="${lbl}" for="noteT">Notes (foods, sleep, mood, readings)</label><textarea id="noteT" rows="3" data-act="noteT" class="w-full rounded-xl border border-stone-300 p-2 text-sm bg-white/80" maxlength="600">${esc(e.note)}</textarea></div></div></div>`;
  const nav=`<div class="rounded-3xl p-4 bg-white shadow-xl ring-1 ring-black/5 flex flex-wrap items-center justify-between gap-3"><div class="flex items-center gap-2 pl-noprint no-print"><button class="pill-btn" data-act="dprev" aria-label="Previous day">←</button><input type="date" id="dayPick" value="${PL.day}" data-act="dpick" class="!w-auto"><button class="pill-btn" data-act="dnext" aria-label="Next day">→</button><button class="pill-btn" data-act="dtoday">Today</button></div><div class="font-serif text-xl font-bold text-obsidian-900">${n<0||n>=D?'Outside this plan’s dates':'Day '+(n+1)+' of '+D}${ph?' · '+esc(ph.w):''}</div></div>`;
- const focus=ph?`<div class="pl-dark rounded-[1.75rem] p-5 sm:p-6 mt-4 text-white shadow-xl" style="background:linear-gradient(135deg,#0b0e0d,#1d4a5c)">${sh('3','Phase focus',esc(ph.n),'#1d6f8a',true)}<div class="grid md:grid-cols-2 gap-4"><div class="rounded-2xl p-4 bg-white/8 border border-white/15"><div class="font-bold text-champagne-300 mb-1">🎯 Goals</div><ul class="list-disc pl-5 space-y-1 text-sm">${ph.goals.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="rounded-2xl p-4 bg-white/95 text-obsidian-900 text-sm">${lens(esc(ph.trad),esc(ph.mod))}</div></div></div>`:'';
+ const focus=ph?`<div class="pl-dark rounded-[1.75rem] p-5 sm:p-6 mt-4 text-white shadow-xl" style="background:linear-gradient(135deg,#1f260f,#1d4a5c)">${sh('3','Phase focus',esc(ph.n),'#1d6f8a',true)}<div class="grid md:grid-cols-2 gap-4"><div class="rounded-2xl p-4 bg-white/8 border border-white/15"><div class="font-bold text-champagne-300 mb-1">🎯 Goals</div><ul class="list-disc pl-5 space-y-1 text-sm">${ph.goals.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="rounded-2xl p-4 bg-white/95 text-obsidian-900 text-sm">${lens(esc(ph.trad),esc(ph.mod))}</div></div></div>`:'';
  return nav+`<div class="grid xl:grid-cols-2 gap-5 mt-4 items-start">${left}${right}</div>`}
 function monthCards(G){const hz=G.hz,D=G.hzInfo.days,U=hz===1?4:hz,ul=D/U;const L=G.labs.slice(0,2).join('; ');const p=PL.cur;const nowN=Math.max(0,dayN(p,ymd(new Date())));const cur=Math.min(U-1,Math.floor(nowN/ul));
  const GO=hz===1?[['Share this plan and safety alerts with your clinician','Take baseline weight, blood pressure and symptom score','Clear the “avoid” foods and stock week-one meals'],['Complete at least 5 of 6 tracker items most days','Reach the stage A movement targets','Add breathwork or the evening wind-down'],['Keep the routine through a normal busy week','Review your energy and symptom trend','Note which foods trigger symptoms'],['Compare follow-up readings with baseline','Book a clinician review','Decide what to keep, change or extend']]
@@ -2959,13 +3098,13 @@ function monthCards(G){const hz=G.hz,D=G.hzInfo.days,U=hz===1?4:hz,ul=D/U;const 
   :['Month 1: share your tracker summary and baseline readings with your clinician.','Mid-point: bring readings; ask whether any medicine needs reviewing as markers improve.','Week 12: repeat key labs ('+L+') and review.','Month 4: interim readings (weight, blood pressure, symptom trend).','Month 5: review adherence and any supplements with your pharmacist.','Week 26: repeat key labs ('+L+') and a full review.'];
  const stage=i=>G.move.stages[Math.min(G.move.stages.length-1,Math.floor(i*G.move.stages.length/U))];
  return `<div class="mcards flex gap-5 overflow-x-auto snap-x snap-mandatory pb-5 -mx-1 px-1">${Array.from({length:U},(_,i)=>{const a=Math.round(i*ul)+1,b=Math.round((i+1)*ul),ph=G.phases[phaseIdx(G,Math.round(i*ul))],isC=i===cur&&nowN<D,gl=GO[Math.min(i,GO.length-1)],st=stage(i),exs=G.move.base[st].slice(0,2);
-  return `<article class="snap-start shrink-0 w-[320px] sm:w-[370px] rounded-[1.75rem] overflow-hidden shadow-xl bg-white text-stone-800 ${isC?'ring-4 ring-champagne-400':'ring-1 ring-black/10'}"><header class="p-5 text-white" style="background:linear-gradient(135deg,#0b0e0d 0%,#14332a 70%,${['#b48a4e','#275c4d','#1d6f8a','#5a4fa3','#c0642b','#a33e30'][i%6]} 160%)"><div class="text-[11px] font-bold uppercase tracking-[.22em] text-champagne-300">${hz===1?'Week':'Month'} ${i+1} of ${U}${isC?' · you are here':''}</div><div class="font-serif text-3xl font-bold leading-tight mt-1">${esc(ph.n.replace(/^(Weeks? \d+(–\d+)?|Months? \d+(–\d+)?): /,''))}</div><div class="text-xs text-alabaster-200/80 mt-1">Days ${a}–${Math.min(D,b)} · movement stage ${st}</div></header>
-  <div class="p-4 grid gap-3 text-sm"><div class="rounded-2xl p-3 bg-[#275c4d]/8"><div class="text-[11px] font-bold uppercase tracking-[.18em] text-[#275c4d] mb-1">🎯 Goals</div><ul class="list-disc pl-5 space-y-1">${gl.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+  return `<article class="snap-start shrink-0 w-[320px] sm:w-[370px] rounded-[1.75rem] overflow-hidden shadow-xl bg-white text-stone-800 ${isC?'ring-4 ring-champagne-400':'ring-1 ring-black/10'}"><header class="p-5 text-white" style="background:linear-gradient(135deg,#1f260f 0%,#3a471c 70%,${['#b48a4e','#5c7029','#1d6f8a','#5a4fa3','#c0642b','#a33e30'][i%6]} 160%)"><div class="text-[11px] font-bold uppercase tracking-[.22em] text-champagne-300">${hz===1?'Week':'Month'} ${i+1} of ${U}${isC?' · you are here':''}</div><div class="font-serif text-3xl font-bold leading-tight mt-1">${esc(ph.n.replace(/^(Weeks? \d+(–\d+)?|Months? \d+(–\d+)?): /,''))}</div><div class="text-xs text-alabaster-200/80 mt-1">Days ${a}–${Math.min(D,b)} · movement stage ${st}</div></header>
+  <div class="p-4 grid gap-3 text-sm"><div class="rounded-2xl p-3 bg-[#5c7029]/8"><div class="text-[11px] font-bold uppercase tracking-[.18em] text-[#5c7029] mb-1">🎯 Goals</div><ul class="list-disc pl-5 space-y-1">${gl.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
   <div class="rounded-2xl p-3 bg-[#3f8a4f]/10"><div class="text-[11px] font-bold uppercase tracking-[.18em] text-[#2f6b3b] mb-1">🥗 Dietary shift</div>${esc(DI[Math.min(i,DI.length-1)])}</div>
   <div class="rounded-2xl p-3 bg-[#c0642b]/10"><div class="text-[11px] font-bold uppercase tracking-[.18em] text-[#9a4d1e] mb-1">🚶 Movement</div>Stage ${st}: ${esc(EXP[Math.min(i,EXP.length-1)])} Details are in the Movement Programme below.</div>
   <div class="rounded-2xl p-3 bg-obsidian-900 text-white"><div class="text-[11px] font-bold uppercase tracking-[.18em] text-champagne-300 mb-1">🩺 Doctor / lab check-in</div>${esc(CK[Math.min(i,CK.length-1)])}</div></div></article>`}).join('')}</div>`}
 function pRoadTab(G,p){const w=(n,eye,t,tone,body)=>`<section class="mt-6 rounded-[1.75rem] p-5 sm:p-6 bg-white shadow-xl ring-1 ring-black/5">${sh(n,eye,t,tone)}${body}</section>`;
- return `<section class="pl-dark rounded-[1.75rem] p-5 sm:p-6 text-white shadow-xl" style="background:linear-gradient(135deg,#0b0e0d,#14332a)">${sh('1',G.hz===1?'Week by week':'Month by month',G.hz===1?'Your 4-Week Foundation Reset':'Your '+G.hz+'-Month Roadmap','#b48a4e',true)}<p class="pl-noprint text-sm text-alabaster-200/85 -mt-1 mb-4">Swipe sideways. Each card gives the goals, dietary shift, movement stage and doctor or lab check-in for that period.</p>${monthCards(G)}</section>`
+ return `<section class="pl-dark rounded-[1.75rem] p-5 sm:p-6 text-white shadow-xl" style="background:linear-gradient(135deg,#1f260f,#3a471c)">${sh('1',G.hz===1?'Week by week':'Month by month',G.hz===1?'Your 4-Week Foundation Reset':'Your '+G.hz+'-Month Roadmap','#b48a4e',true)}<p class="pl-noprint text-sm text-alabaster-200/85 -mt-1 mb-4">Swipe sideways. Each card gives the goals, dietary shift, movement stage and doctor or lab check-in for that period.</p>${monthCards(G)}</section>`
   +w('2','Tracking','Progress & Trends','#1d6f8a',pProgress(G,p))
  +w('3','Exercise','Movement Programme','#c0642b',pMove(G))
  +w('4','Rhythm','Circadian, Sleep & Hydrotherapy','#5a4fa3',pCirc(G))
@@ -2981,18 +3120,18 @@ function stats(G,p){const D=G.hzInfo.days,gl=G.tracker.glasses,lg=PL.log;const k
  return {D,elapsed,keys,cat,denom,adh:total/denom*100,streak}}
 function pProgress(G,p){const s=stats(G,p),gl=G.tracker.glasses;const today=ymd(new Date());
  const labels={b:'Morning meal',l:'Midday meal',d:'Evening meal',h:'Hydration target',ex:'Exercise',sl:'Circadian habit'};
- const cells=Array.from({length:28},(_,i)=>{const k=addDays(today,i-27);const e=PL.log[k];const sc=dayScore(e,gl);const inP=dayN(p,k)>=0&&dayN(p,k)<s.D;const c=!inP?'#f1f0ec':!e?'#e7e5df':sc>=0.83?'#275c4d':sc>=0.5?'#6fa391':sc>0?'#d6b988':'#e7e5df';return `<div title="${k}: ${e?Math.round(sc*100)+'%':'no entry'}" class="aspect-square rounded-md" style="background:${c}"></div>`}).join('');
+ const cells=Array.from({length:28},(_,i)=>{const k=addDays(today,i-27);const e=PL.log[k];const sc=dayScore(e,gl);const inP=dayN(p,k)>=0&&dayN(p,k)<s.D;const c=!inP?'#f1f0ec':!e?'#e7e5df':sc>=0.83?'#5c7029':sc>=0.5?'#9db366':sc>0?'#d6b988':'#e7e5df';return `<div title="${k}: ${e?Math.round(sc*100)+'%':'no entry'}" class="aspect-square rounded-md" style="background:${c}"></div>`}).join('');
  const en=Object.keys(PL.log).filter(k=>PL.log[k].energy).sort().slice(-28);const sy=Object.keys(PL.log).filter(k=>PL.log[k].energy||PL.log[k].sym).sort().slice(-28);
  const spark=(ks,f,max,col)=>{if(ks.length<2)return '<p class="text-xs text-stone-600">Log at least two days to see a trend.</p>';const W=300,H=60;const pts=ks.map((k,i)=>`${(i/(ks.length-1)*W).toFixed(1)},${(H-(PL.log[k][f]/max)*(H-6)-3).toFixed(1)}`).join(' ');return `<svg viewBox="0 0 ${W} ${H}" class="w-full h-16" role="img" aria-label="${f} trend over ${ks.length} days"><polyline fill="none" stroke="${col}" stroke-width="2.5" points="${pts}"/></svg>`};
  const markers=G.phases.map(ph=>`<li class="text-xs">${esc(ph.n)}</li>`).join('');
- return `<div class="card p-5"><div class="grid sm:grid-cols-2 gap-5"><div><div class="text-xs uppercase tracking-wider text-stone-500 font-semibold">Energy (1–5)</div>${spark(en,'energy',5,'#275c4d')}</div><div><div class="text-xs uppercase tracking-wider text-stone-500 font-semibold">Symptom (0–10, lower is better)</div>${spark(sy,'sym',10,'#a33e30')}</div></div></div>
- <div class="card p-5 mt-4">${sec('🏅','Completion by habit','Share of days each habit was met','#275c4d')}<div class="grid sm:grid-cols-2 gap-4">${Object.entries(labels).map(([k,l])=>`<div><div class="flex justify-between text-sm"><span>${l}</span><b>${Math.round(s.cat[k]/s.denom*100)}%</b></div>${bar(s.cat[k]/s.denom*100)}</div>`).join('')}</div></div>
+ return `<div class="card p-5"><div class="grid sm:grid-cols-2 gap-5"><div><div class="text-xs uppercase tracking-wider text-stone-500 font-semibold">Energy (1–5)</div>${spark(en,'energy',5,'#5c7029')}</div><div><div class="text-xs uppercase tracking-wider text-stone-500 font-semibold">Symptom (0–10, lower is better)</div>${spark(sy,'sym',10,'#a33e30')}</div></div></div>
+ <div class="card p-5 mt-4">${sec('🏅','Completion by habit','Share of days each habit was met','#5c7029')}<div class="grid sm:grid-cols-2 gap-4">${Object.entries(labels).map(([k,l])=>`<div><div class="flex justify-between text-sm"><span>${l}</span><b>${Math.round(s.cat[k]/s.denom*100)}%</b></div>${bar(s.cat[k]/s.denom*100)}</div>`).join('')}</div></div>
  <div class="card p-5 mt-4">${sec('🗓️','Last 28 days','One square per day','#1d6f8a')}<div class="grid grid-cols-7 gap-1.5 max-w-sm">${cells}</div><div class="text-xs text-stone-600 mt-2">Dark green: 5+ of 6 habits · light green: 3–4 · gold: some · grey: no entry.</div></div>`}
-function pRoadmap(G){return `<div class="grid gap-4">${G.phases.map((ph,i)=>`<div class="card p-5 border-l-[10px]" style="border-left-color:#b48a4e"><div class="flex items-start gap-3"><span class="w-11 h-11 rounded-full bg-obsidian-900 text-white font-serif text-xl font-bold flex items-center justify-center shrink-0">${i+1}</span><div><span class="inline-block px-3 py-0.5 rounded-full bg-[#b48a4e]/15 text-[#755320] text-xs font-bold uppercase tracking-wider">${esc(ph.w)}</span><h3 class="font-serif text-2xl sm:text-[1.7rem] font-bold text-obsidian-900 leading-tight mt-1">${esc(ph.n)}</h3></div></div><div class="grid md:grid-cols-2 gap-4 mt-4"><div class="rounded-2xl p-3 bg-[#275c4d]/6"><div class="font-bold text-obsidian-900 mb-1">🎯 Goals</div>${list(ph.goals)}</div><div class="rounded-2xl p-3 bg-[#b48a4e]/8"><div class="font-bold text-obsidian-900 mb-1">🛠️ Actions</div>${list(ph.acts)}</div></div><div class="mt-2 p-2.5 rounded-xl bg-[#275c4d]/8 text-sm"><b>Checkpoint:</b> ${esc(ph.chk)}</div><div class="mt-3">${lens(esc(ph.trad),esc(ph.mod))}</div></div>`).join('')}</div>`}
+function pRoadmap(G){return `<div class="grid gap-4">${G.phases.map((ph,i)=>`<div class="card p-5 border-l-[10px]" style="border-left-color:#b48a4e"><div class="flex items-start gap-3"><span class="w-11 h-11 rounded-full bg-obsidian-900 text-white font-serif text-xl font-bold flex items-center justify-center shrink-0">${i+1}</span><div><span class="inline-block px-3 py-0.5 rounded-full bg-[#b48a4e]/15 text-[#755320] text-xs font-bold uppercase tracking-wider">${esc(ph.w)}</span><h3 class="font-serif text-2xl sm:text-[1.7rem] font-bold text-obsidian-900 leading-tight mt-1">${esc(ph.n)}</h3></div></div><div class="grid md:grid-cols-2 gap-4 mt-4"><div class="rounded-2xl p-3 bg-[#5c7029]/6"><div class="font-bold text-obsidian-900 mb-1">🎯 Goals</div>${list(ph.goals)}</div><div class="rounded-2xl p-3 bg-[#b48a4e]/8"><div class="font-bold text-obsidian-900 mb-1">🛠️ Actions</div>${list(ph.acts)}</div></div><div class="mt-2 p-2.5 rounded-xl bg-[#5c7029]/8 text-sm"><b>Checkpoint:</b> ${esc(ph.chk)}</div><div class="mt-3">${lens(esc(ph.trad),esc(ph.mod))}</div></div>`).join('')}</div>`}
 function mealCard(m,lab,ic){return `<article class="card p-4 meal-card"><div class="text-[11px] font-bold uppercase tracking-[.2em] text-[#2f6b3b]">${ic} ${lab}</div><h4 class="font-serif text-xl font-bold text-obsidian-900 leading-snug mt-0.5">${esc(m.t)}${m.adapted?' <span class="text-[10px] text-[#755320]">(adapted)</span>':''}</h4>
- <div class="flex flex-wrap gap-1.5 mt-2 text-xs font-semibold"><span class="px-2.5 py-1 rounded-full bg-[#b48a4e]/15 text-[#6b4a14]">${m.k} kcal</span><span class="px-2.5 py-1 rounded-full bg-[#275c4d]/10 text-[#14332a]">${m.p} g protein</span><span class="px-2.5 py-1 rounded-full bg-[#c0642b]/10 text-[#7a3a12]">${m.f} g fat</span></div>
+ <div class="flex flex-wrap gap-1.5 mt-2 text-xs font-semibold"><span class="px-2.5 py-1 rounded-full bg-[#b48a4e]/15 text-[#6b4a14]">${m.k} kcal</span><span class="px-2.5 py-1 rounded-full bg-[#5c7029]/10 text-[#3a471c]">${m.p} g protein</span><span class="px-2.5 py-1 rounded-full bg-[#c0642b]/10 text-[#7a3a12]">${m.f} g fat</span></div>
  <p class="text-sm mt-2"><b>You need:</b> ${esc(m.i)}</p>
- <div class="grid gap-2 mt-2 text-sm"><div class="rounded-xl p-2.5 bg-[#275c4d]/10"><b>Way 1 · ${esc(m.a[0])}.</b> ${esc(m.a[1])}</div><div class="rounded-xl p-2.5 bg-[#b48a4e]/10"><b>Way 2 · ${esc(m.b[0])}.</b> ${esc(m.b[1])}</div></div>
+ <div class="grid gap-2 mt-2 text-sm"><div class="rounded-xl p-2.5 bg-[#5c7029]/10"><b>Way 1 · ${esc(m.a[0])}.</b> ${esc(m.a[1])}</div><div class="rounded-xl p-2.5 bg-[#b48a4e]/10"><b>Way 2 · ${esc(m.b[0])}.</b> ${esc(m.b[1])}</div></div>
  <p class="text-sm mt-2 text-[#2f6b3b]"><b>Benefits:</b> ${esc(m.w)}</p></article>`}
 function pNutrition(G,p){const sel=PL.mday!=null?PL.mday:(p?((dayN(p,PL.day)%7)+7)%7:0);const SL=[['Breakfast','🌅'],['Lunch','☀️'],['Dinner','🌙'],['Snack','🍎']];
  const tot=d=>d.reduce((a,m)=>[a[0]+m.k,a[1]+m.p,a[2]+m.f],[0,0,0]);const avg=G.week.map(tot).reduce((a,t)=>[a[0]+t[0]/7,a[1]+t[1]/7,a[2]+t[2]/7],[0,0,0]).map(Math.round);
@@ -3000,13 +3139,13 @@ function pNutrition(G,p){const sel=PL.mday!=null?PL.mday:(p?((dayN(p,PL.day)%7)+
  const days=G.week.map((d,i)=>{const t=tot(d);return `<div class="mday ${i===sel?'':'hidden'}" data-mday="${i}"><div class="flex flex-wrap items-baseline justify-between gap-2 mb-3"><h3 class="font-serif text-2xl font-bold text-obsidian-900">Day ${i+1}</h3><div class="text-sm font-semibold text-stone-700">Day total ≈ ${t[0].toLocaleString('en')} kcal · ${t[1]} g protein · ${t[2]} g fat</div></div><div class="grid md:grid-cols-2 gap-4">${d.map((m,k)=>mealCard(m,SL[k][0],SL[k][1])).join('')}</div></div>`}).join('');
  return `<div class="card p-5">${sec('🍽️',esc(G.chart.title),(G.diet==='veg'?'Vegetarian version · ':'')+'Your eating pattern','#3f8a4f')}<p class="text-sm text-stone-700 mt-2">Pick a day. Every dish gives two ways to prepare it, with approximate calories, protein and fat per serving. No vegetable repeats on back-to-back days, and the week repeats. Average ≈ ${avg[0].toLocaleString('en')} kcal, ${avg[1]} g protein and ${avg[2]} g fat a day; add whole grains, fruit or nuts if hungry, or trim portions with your dietitian.${G.adaptedAny?' Dishes marked “adapted” were changed for your medicines or conditions, so their figures differ slightly.':''}</p></div>
  <div class="card p-5 mt-4"><div class="flex flex-wrap gap-2 mb-4 pl-noprint no-print" role="group" aria-label="Choose a day">${pills}</div>${days}<p class="text-sm mt-4 pt-3 border-t border-stone-200"><b>Hydration:</b> ${G.hydGlasses} glasses a day. ${esc(G.hydNote)}</p></div>
- <div class="grid md:grid-cols-3 gap-4 mt-4">${[['✅ Prioritize',G.chart.pri,'#275c4d'],['⚖️ Moderate',G.chart.mod,'#b48a4e'],['⛔ Avoid',G.avoid,'#a33e30']].map(([t,L,c])=>`<div class="card overflow-hidden"><h3 class="font-serif text-2xl font-bold text-white px-4 py-3" style="background:${c}">${t}</h3><div class="p-4">${list(L)}</div></div>`).join('')}</div>
+ <div class="grid md:grid-cols-3 gap-4 mt-4">${[['✅ Prioritize',G.chart.pri,'#5c7029'],['⚖️ Moderate',G.chart.mod,'#b48a4e'],['⛔ Avoid',G.avoid,'#a33e30']].map(([t,L,c])=>`<div class="card overflow-hidden"><h3 class="font-serif text-2xl font-bold text-white px-4 py-3" style="background:${c}">${t}</h3><div class="p-4">${list(L)}</div></div>`).join('')}</div>
  ${G.extras.length?`<div class="card p-4 mt-4">${list(G.extras)}</div>`:''}
  <div class="card p-5 mt-4 border-l-8 border-[#3f8a4f]"><b class="font-serif text-xl block mb-1">🌿 Benefits of this meal plan</b><p class="text-sm">${esc(WKB[G.chartKey]||'')}</p></div>
  <details class="card p-4 mt-4 text-sm"><summary class="cursor-pointer font-semibold">Background: the clinical diets behind your plan and where the traditional teachers overlap</summary><div class="grid md:grid-cols-2 gap-3 mt-3">${G.pats.map(x=>`<div class="p-3 rounded-xl border border-stone-200 bg-white/70"><div class="flex flex-wrap items-center gap-2 font-semibold">${esc(x.t)} ${evBadge(x.g)}</div><div class="mt-1 text-stone-700">${esc(x.x)}</div></div>`).join('')}</div><p class="mt-3">${esc(G.chart.overlap)}</p></details>`}
 function pHerbs(G){const h=G.herbs;
  return `<div class="card p-5 text-sm"><b class="font-serif text-lg block mb-1">🔍 How herbs are filtered</b> Each herb is checked against your medicines and conditions. Items below are allowed at the stated level; blocked herbs are listed with the reason. Introduce one at a time and tell your clinician or pharmacist. Evidence for most herbs is limited.</div>
- <div class="grid md:grid-cols-2 gap-4 mt-4">${h.allowed.length?h.allowed.map(x=>`<div class="card p-4 overflow-hidden"><div class="pl-herbimg -mx-4 -mt-4 mb-3">${wikiBox(x.name,"w-full h-40 !rounded-none")}</div><div class="flex flex-wrap items-center gap-2"><h3 class="font-serif text-2xl font-bold text-obsidian-900">🌿 ${esc(x.name)}</h3>${evBadge(x.g)}</div><div class="mt-1 text-xs font-semibold ${x.level==='ok'?'text-[#14332a]':'text-[#755320]'}">${esc(h.LV[x.level])}</div><div class="mt-2">${lens(x.trad,esc(x.mod))}</div>${x.caut?`<div class="mt-2 text-xs text-[#7a261b]"><b>Caution:</b> ${esc(x.caut)}</div>`:''}</div>`).join(''):'<div class="card p-4 text-sm md:col-span-2">No herb is cleared for your combination of conditions and medicines. This is intentional.</div>'}</div>
+ <div class="grid md:grid-cols-2 gap-4 mt-4">${h.allowed.length?h.allowed.map(x=>`<div class="card p-4 overflow-hidden"><div class="pl-herbimg -mx-4 -mt-4 mb-3">${wikiBox(x.name,"w-full h-40 !rounded-none")}</div><div class="flex flex-wrap items-center gap-2"><h3 class="font-serif text-2xl font-bold text-obsidian-900">🌿 ${esc(x.name)}</h3>${evBadge(x.g)}</div><div class="mt-1 text-xs font-semibold ${x.level==='ok'?'text-[#3a471c]':'text-[#755320]'}">${esc(h.LV[x.level])}</div><div class="mt-2">${lens(x.trad,esc(x.mod))}</div>${x.caut?`<div class="mt-2 text-xs text-[#7a261b]"><b>Caution:</b> ${esc(x.caut)}</div>`:''}</div>`).join(''):'<div class="card p-4 text-sm md:col-span-2">No herb is cleared for your combination of conditions and medicines. This is intentional.</div>'}</div>
  ${h.blocked.length?`<div class="card p-5 mt-4 border-l-8 border-[#a33e30]">${sec('🚫','Blocked for you, and why','Do not use these with your medicines or conditions','#a33e30')}<ul class="list-disc pl-5 space-y-1 text-sm">${h.blocked.map(x=>`<li><b>${esc(x.name)}</b>: ${x.why.map(w=>esc(BLOCKWHY[w]||w)).join('; ')}.</li>`).join('')}</ul></div>`:''}
  <div class="card p-5 mt-4 border-l-8 border-[#8c2318]">${sec('☠️','Never use (for anyone)','Documented harm','#8c2318')}<ul class="list-disc pl-5 space-y-1 text-sm">${G.never.map(n=>`<li><b>${esc(n[0])}:</b> ${esc(n[1])}</li>`).join('')}</ul></div>`}
 function pMove(G){return `<div class="grid gap-4">${G.move.stages.map((s,i)=>`<div class="card p-5 border-l-[10px]" style="border-left-color:#c0642b"><h3 class="font-serif text-2xl font-bold text-obsidian-900">🏃 Stage ${s}</h3><div class="text-xs uppercase tracking-wider text-[#c0642b] font-bold mb-1">${G.move.stages.length>1?(i===0?' · first weeks':i===1&&G.move.stages.length===2?' · later weeks':i===1?' · months 2–3':' · months 4–6'):''}</div>${list(G.move.base[s],'mt-2')}</div>`).join('')}
@@ -3263,7 +3402,7 @@ try{if(localStorage.getItem('nha:wl:voice')==='female')wlGender='female'}catch(e
 function wlVoiceBar(){
   const bar=document.getElementById('wlVoiceBar');if(!bar)return;
   bar.classList.toggle('hidden',!wlH());
-  bar.querySelectorAll('[data-gender]').forEach(b=>{const on=b.dataset.gender===wlGender;b.setAttribute('aria-pressed',on);b.style.background=on?'#121715':'';b.style.color=on?'#fff':''});
+  bar.querySelectorAll('[data-gender]').forEach(b=>{const on=b.dataset.gender===wlGender;b.setAttribute('aria-pressed',on);b.style.background=on?'#2a3314':'';b.style.color=on?'#fff':''});
 }
 function wlSetGender(g){
   wlStop();wlGender=g==='female'?'female':'male';
@@ -3598,15 +3737,17 @@ window.addEventListener('afterprint',()=>document.body.classList.remove('printin
 window.addEventListener('hashchange',()=>{wlStop();if(location.hash.startsWith('#wellness?')&&wlFromURL())wlAll()});
 window.addEventListener('pagehide',wlStop);
 $$('#langBar button').forEach(b=>b.onclick=()=>wlSetLang(b.dataset.lang));
-function setFS(n){document.documentElement.dataset.fs=n;$$('#fsBar button,.wl-fs button[data-fs]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fs===String(n)));wlSet('nha:fs',n)}
-$$('#fsBar button').forEach(b=>b.onclick=()=>setFS(+b.dataset.fs));
+function setFS(n){document.documentElement.dataset.fs=n;$$('#fsBar button,.fsd button,.wl-fs button[data-fs]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fs===String(n)));wlSet('nha:fs',n)}
+$$('#fsBar button,.fsd button').forEach(b=>b.onclick=()=>setFS(+b.dataset.fs));
 setFS([0,1,2].includes(wlGet('nha:fs',0))?wlGet('nha:fs',0):0);
 
 wlFromURL();wlAll();
 if(new URLSearchParams(location.search).has('mobility')&&!location.hash)history.replaceState(null,'',location.pathname+location.search+'#wellness');
 drawApo();initSim();drawSources();
 function onLang(l){
-  drawCond();drawDB();
+  drawCond();drawDB();l=l||I18N.lang;
+  $('#heroQ').placeholder=({hi:'खोजें: हल्दी, अदरक, जोड़ों की देखभाल…',ur:'تلاش کریں: ہلدی، ادرک، جوڑوں کی دیکھ بھال…'})[l]||'Search: Haldi, Adrak, Joint care…';
+  requestAnimationFrame(fitNav);
   if(l==='hi'||l==='en'){try{wlSetLang(l)}catch(e){}}
 }
 $('#view-sources').lastElementChild.querySelector('ul')?.insertAdjacentHTML('beforeend','<li>Senior Wellness exercise pictures: AI-generated illustrations (Google Gemini), provided by the site author. They show the general idea; follow the written steps and safety notes.</li>');setLens('both');route();
@@ -3625,7 +3766,7 @@ $('#view-sources').lastElementChild.querySelector('ul')?.insertAdjacentHTML('bef
   box.addEventListener('focusout',()=>{focus=false});
   /* a tap on a touch screen pauses until the visitor presses play */
   box.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&!e.target.closest('#hxPlay'))setPaused(true);x0=e.pointerType==='mouse'?null:e.clientX});
-  box.addEventListener('pointerup',e=>{if(x0!==null&&Math.abs(e.clientX-x0)>50)show(n+(e.clientX<x0?1:-1));x0=null});
+  box.addEventListener('pointerup',e=>{if(x0!==null&&Math.abs(e.clientX-x0)>50)show(n+((e.clientX<x0)!==(document.documentElement.dir==='rtl')?1:-1));x0=null});
   box.addEventListener('click',e=>{
     if(e.target.closest('#hxPrev'))show(n-1);else if(e.target.closest('#hxNext'))show(n+1);else if(e.target.closest('#hxPlay'))setPaused(!paused);
     const d=e.target.closest('[data-hx]');if(d)show(+d.dataset.hx);
