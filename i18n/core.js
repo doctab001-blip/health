@@ -7,6 +7,7 @@
 'use strict';
 var KEY='nha.lang',LANGS=['en','hi','ur'];
 var META={en:{dir:'ltr',loc:'en-GB',sep:', '},hi:{dir:'ltr',loc:'hi-IN',sep:', '},ur:{dir:'rtl',loc:'ur-PK',sep:'، '}};
+var NOTR=window.I18N_SKIP||'#nlangBar-none';
 var lang='en',ctx=null,rev={},pats=[],glossRes=null,booted=false,busy=false;
 var origText=new WeakMap(),origHTML=new WeakMap();
 var SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,NOSCRIPT:1};
@@ -75,6 +76,7 @@ function buildTables(){
    [/^(\d+) foods and herbs filterable by practitioner, organ system, mineral profile, and evidence grade\.$/,function(m){return T('card.database.d',m[1])}],
    [/^Phase 0(\d)$/,function(m){var P=window.P2X&&window.P2X.phase;return P?(lang==='hi'?P[0]:P[1])+' 0'+m[1]:null}],
    [/^(\d+) database entries →$/,function(m){return lang==='hi'?m[1]+' डेटाबेस एंट्री →':m[1]+' ڈیٹابیس اندراجات →'}],
+   [/^(.+, .+)$/,function(m){if(!ctx||!ctx.PR)return null;var names={};Object.keys(ctx.PR).forEach(function(k){names[ctx.PR[k].name]=1});var ps=m[1].split(', ');for(var i=0;i<ps.length;i++){if(!names[ps[i]]||rev[norm(ps[i])]===undefined)return null}return ps.map(function(p){return rev[norm(p)]}).join(META[lang].sep)}],
    [/^My list \((\d+)\)$/,function(m){return T('nav.saved')+' ('+m[1]+')'}],
    [/^(\d+) of (\d+) entries$/,function(m){return T('db.count',m[1],m[2])}],
    [/^(\d+) sources? cited$/,function(m){return T('db.srcs',+m[1])}],
@@ -116,7 +118,7 @@ function gloss(s){
 /* ---------- DOM pass ---------- */
 function inGloss(p){return p.closest&&p.closest(P2VIEWS.map(function(v){return '#view-'+v}).join(','))}
 function applyText(n){
-  var p=n.parentElement;if(!p||SKIP[p.tagName])return;
+  var p=n.parentElement;if(!p||SKIP[p.tagName]||(p.closest&&p.closest(NOTR)))return;
   var o=origText.get(n);if(o===undefined){o=n.nodeValue;origText.set(n,o)}
   var t=null,nn=norm(o);
   if(nn){
@@ -129,7 +131,7 @@ function applyText(n){
 }
 function applyTree(root){
   if(root.nodeType===3){applyText(root);return}
-  if(root.nodeType!==1||SKIP[root.tagName])return;
+  if(root.nodeType!==1||SKIP[root.tagName]||(root.closest&&root.closest(NOTR)))return;
   var w=document.createTreeWalker(root,4),n,list=[];
   while((n=w.nextNode()))list.push(n);
   list.forEach(applyText);
@@ -150,7 +152,7 @@ function applyAttrs(){
   });
 }
 function p2Notice(){
-  [['sources','src.note']].forEach(function(p){
+  (window.I18N_NOTES||[['sources','src.note']]).forEach(function(p){
     var sec=document.getElementById('view-'+p[0]);if(!sec)return;
     var el=sec.querySelector('.p2note');
     if(!el){el=document.createElement('p');el.className='p2note';sec.insertBefore(el,sec.firstChild)}
@@ -161,8 +163,8 @@ function p2Notice(){
   });
 }
 function pills(){
-  [].forEach.call(document.querySelectorAll('[data-lang]'),function(b){
-    var on=b.dataset.lang===lang;b.setAttribute('aria-pressed',String(on));
+  [].forEach.call(document.querySelectorAll('[data-nlang]'),function(b){
+    var on=b.dataset.nlang===lang;b.setAttribute('aria-pressed',String(on));
     b.className=b.className.replace(/\bon\b/g,'').trim()+(on?' on':'');
   });
 }
@@ -181,7 +183,7 @@ function setLang(l){
 }
 function boot(c){
   ctx=c;lang=readLang();buildTables();
-  [].forEach.call(document.querySelectorAll('[data-lang]'),function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
+  [].forEach.call(document.querySelectorAll('[data-nlang]'),function(b){b.addEventListener('click',function(){setLang(b.dataset.nlang)})});
   applyAll();booted=true;
   new MutationObserver(function(ms){
     if(busy)return;busy=true;

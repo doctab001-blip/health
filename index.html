@@ -4,16 +4,22 @@
 <meta charset="UTF-8">
 <script>try{var _l=localStorage.getItem("nha.lang");if(_l==="hi"||_l==="ur"){document.documentElement.lang=_l;document.documentElement.dir=_l==="ur"?"rtl":"ltr"}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Natural Healing Atlas — Historical Protocols, Modern Physiology</title>
-<meta name="description" content="A critical, evidence-graded guide to natural-healing traditions: herbs and foods, cautions and interactions, set beside modern physiology. Educational only.">
-<meta name="theme-color" content="#121715">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="canonical" href="https://example.com/">
+<title>Natural Healing Atlas — A free guide to natural health options, read with modern evidence</title>
+<meta name="description" content="Free educational guide to natural health options by condition, with what Dr. Sebi, Gerson, Ehret, Morse, O'Neill and Jensen taught, what modern evidence says, and when to see a doctor.">
+<meta property="og:title" content="Natural Healing Atlas">
+<meta property="og:description" content="Natural options by condition, credited to the practitioners who taught them and graded against modern evidence. Free, no ads, optional on-device profile.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1f4a3e">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Healing Atlas">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23121715'/%3E%3Cpath d='M16 5c6 3.5 9 9 5.500 16-2 3.500-5.500 6-5.500 7 0-1-3.500-3.500-5.500-7C7 14 10 8.500 16 5Z' fill='%23cfa96e'/%3E%3C/svg%3E">
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Serif+Devanagari:wght@600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
 tailwind.config = {
@@ -276,10 +282,72 @@ tailwind.config = {
     #handout .ho-disc{border-top:1px solid #000;margin-top:16pt;padding-top:6pt;font-size:9pt}
   }
 
+  /* ===== TEXT SIZE (A / A+ / A++): zoom also scales the px-based sizes ===== */
+  html[data-fs="1"] :is(main,footer,#navM,#navD,[role=note]){zoom:1.15}
+  html[data-fs="2"] :is(main,footer,#navM,#navD,[role=note]){zoom:1.3}
+  #fsBar button,.wl-fs button{min-width:2.1rem;min-height:2.1rem;border-radius:9999px;font-weight:700;color:#26312d;line-height:1}
+  #fsBar button[aria-pressed="true"],.wl-fs button[aria-pressed="true"]{background:#121715;color:#fff}
+
+  /* ===== SENIOR WELLNESS ===== */
+  .wl-lang button{min-height:2.1rem;padding:0 .7rem;border-radius:9999px;font-weight:700;font-size:.9rem;color:#26312d;line-height:1.2;white-space:nowrap}
+  .wl-lang button[aria-pressed="true"]{background:#1f4a3e;color:#fff}
+  #view-wellness:lang(hi){font-family:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif;line-height:1.7}
+  #view-wellness:lang(hi) :is(.serif,h1,h2,h3){font-family:'Playfair Display','Noto Serif Devanagari',serif;line-height:1.4;letter-spacing:0}
+  .wl-bi{display:block}
+  .wl-en{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:max(.74em,.78rem);font-weight:400;line-height:1.35;opacity:.75;text-transform:none;letter-spacing:0}
+  .wl-wa{min-height:56px;padding:.6rem 1.4rem;border-radius:9999px;background:#0f6b4f;color:#fff;font-weight:700;text-align:center}
+  .wl-picked{border-color:#1f4a3e!important;background:#e4efe7!important;box-shadow:inset 0 0 0 2px #1f4a3e}
+  .wl-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.2rem;text-align:center}
+  .wl-week li{display:flex;flex-direction:column;gap:.2rem;padding:.5rem .1rem;border-radius:12px;background:#f3f1ec;font-size:.72rem;min-width:0;overflow:hidden;color:#26312d}
+  .wl-week li b{font-size:1.15rem;line-height:1.2}
+  .wl-week li.active{background:#d6e8dc}
+  .wl-week li.rest{background:#ece9f2}
+  .wl-week li.today{outline:2px solid #1f4a3e}
+  .wl-count{margin-top:.6rem;padding:.9rem;border-radius:16px;background:#e4efe7;border:2px solid #275c4d;color:#14332a;text-align:center}
+  .wl-count p:nth-child(1){font-size:.95rem;font-weight:600}
+  .wl-count p:nth-child(2){font-size:1.4rem;font-weight:700}
+  .wl-count p:nth-child(3){font-size:2.4rem;font-weight:700;min-height:1.5em}
+  .wl-big{font-size:1rem;min-height:48px;display:inline-flex;align-items:center;justify-content:center}
+  .wl-opt{display:flex;align-items:center;gap:.7rem;min-height:68px;padding:.8rem 1rem;border-radius:16px;border:2px solid rgba(20,25,23,.14);background:#fff;font-size:1.05rem;font-weight:600;color:#141917;cursor:pointer}
+  .wl-opt input{width:1.35rem!important;height:1.35rem!important}
+  .wl-opt:has(input:checked){border-color:#275c4d;background:#f1f6f4}
+  .wl-opt:focus-within{outline:3px solid #b48a4e;outline-offset:2px}
+  .wl-frame{position:relative;aspect-ratio:4/3;background:#f3f1ec;display:flex;align-items:center;justify-content:center}
+  .wl-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .wl-anchor{display:block;margin-top:.5rem;padding:.5rem .75rem;border-radius:12px;background:#e4efe7;border:1px solid #b7d1bf;color:#14332a;font-size:.9rem}
+  .wl-safe{display:block;margin-top:.8rem;padding:.65rem .8rem;border-radius:12px;background:#f6e3b4;border:1px solid #d9b45f;color:#4a3108;font-size:.9rem}
+  .wl-done{background:#f1f6f4!important;border-color:#275c4d!important}
+  #wlPrint{display:none}
+  @page wlfridge{size:A4 landscape;margin:8mm}
+  @media print{
+    html[data-fs] :is(main,footer,[role=note]){zoom:1}
+    .wl-noprint,#wlForm,#wellness-planner{display:none!important}
+    body.printing-fridge>*:not(#wlPrint){display:none!important}
+    body.printing-fridge #wlPrint{display:block;page:wlfridge;color:#111}
+    #wlPrint h1{font-size:22pt;margin:0 0 2pt}
+    #wlPrint p{font-size:11pt;margin:3pt 0}
+    #wlPrint table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:4pt}
+    #wlPrint th,#wlPrint td{border:1px solid #555;padding:3pt 4pt;font-size:11pt;line-height:1.25;vertical-align:top}
+    #wlPrint th:first-child{width:52%;text-align:left}
+    #wlPrint tr{break-inside:avoid}
+    #wlPrint small{display:block;font-size:7.5pt;font-weight:400;color:#444;line-height:1.15}
+    #wlPrint.wl-print-hi{font-family:'Noto Sans Devanagari',sans-serif}
+    #wlPrint :is(th,td){padding-top:1pt;padding-bottom:1pt;line-height:1.25}
+    #wlPrint h1{font-size:16pt;margin:0}
+    #wlPrint p{margin:2pt 0}
+    #wlPrint .wl-sos{border:1.5pt solid #000;border-radius:4pt;padding:3pt 7pt;margin-top:4pt;break-inside:avoid;font-size:9.5pt}
+    #wlPrint .wl-sos p{margin:1pt 0;font-size:8.5pt}
+    #wlPrint .wl-sosgrid{display:grid;grid-template-columns:1fr 1fr;column-gap:14pt}
+    #wlPrint .wl-sosgrid span{border-bottom:.6pt solid #888;padding-top:6pt;line-height:1.2}
+    #wlPrint ul{columns:2;column-gap:14pt;margin:2pt 0;padding:0;list-style:none;font-size:9.5pt;line-height:1.3}
+    #wlPrint h2{font-size:11pt;margin:5pt 0 1pt}
+    #wlPrint td{text-align:center;vertical-align:middle;font-size:20pt;color:#777}
+  }
+
   /* ===== Languages: pill, fonts, RTL ===== */
-  .langbar button{padding:.25rem .7rem;border-radius:9999px;transition:all .15s;color:#57534e;font-size:.75rem;line-height:1.3;white-space:nowrap}
-  .langbar button:hover{color:#121715}
-  .langbar button.on{background:#121715;color:#fff;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+  .nlang button{padding:.25rem .7rem;border-radius:9999px;transition:all .15s;color:#57534e;font-size:.75rem;line-height:1.3;white-space:nowrap}
+  .nlang button:hover{color:#121715}
+  .nlang button.on{background:#121715;color:#fff;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.15)}
   html[lang="hi"] body,html[lang="hi"] h1,html[lang="hi"] h2,html[lang="hi"] h3,html[lang="hi"] h4,html[lang="hi"] .serif,html[lang="hi"] button,html[lang="hi"] input,html[lang="hi"] select,html[lang="hi"] textarea,html[lang="hi"] th{font-family:"Noto Sans Devanagari","Plus Jakarta Sans",system-ui,sans-serif}
   html[lang="ur"] body,html[lang="ur"] h1,html[lang="ur"] h2,html[lang="ur"] h3,html[lang="ur"] h4,html[lang="ur"] .serif,html[lang="ur"] button,html[lang="ur"] input,html[lang="ur"] select,html[lang="ur"] textarea,html[lang="ur"] th{font-family:"Noto Nastaliq Urdu","Noto Sans Arabic",system-ui,serif}
   html[lang="hi"] *,html[lang="ur"] *{letter-spacing:0!important}
@@ -288,7 +356,7 @@ tailwind.config = {
   html[lang="hi"] h1,html[lang="hi"] h2,html[lang="hi"] h3,html[lang="hi"] h4{line-height:1.4!important}
   html[lang="ur"] p,html[lang="ur"] li,html[lang="ur"] td,html[lang="ur"] th,html[lang="ur"] label,html[lang="ur"] summary,html[lang="ur"] .text-sm,html[lang="ur"] .text-xs,html[lang="ur"] div{line-height:2.15}
   html[lang="ur"] h1,html[lang="ur"] h2,html[lang="ur"] h3,html[lang="ur"] h4{line-height:1.95!important}
-  html[lang="ur"] .pill-btn,html[lang="ur"] .act-btn,html[lang="ur"] .navlink,html[lang="ur"] .tag,html[lang="ur"] .ev,html[lang="ur"] .langbar button{line-height:1.9!important}
+  html[lang="ur"] .pill-btn,html[lang="ur"] .act-btn,html[lang="ur"] .navlink,html[lang="ur"] .tag,html[lang="ur"] .ev,html[lang="ur"] .nlang button{line-height:1.9!important}
   html[lang="ur"] .text-xs,html[lang="ur"] .text-sm{font-size:.95em}
   html[lang="hi"] .tag,html[lang="ur"] .tag{white-space:normal}
   .p2note{background:#fbf3e2;border:1px solid #e5cfa8;color:#6b4e1f;border-radius:14px;padding:.55rem .9rem;font-size:.8rem;margin-bottom:1rem}
@@ -311,13 +379,19 @@ tailwind.config = {
   [dir="rtl"] #sim .gauge,[dir="rtl"] #sim .gauge+div{direction:ltr}
   [dir="rtl"] input[type="email"],[dir="rtl"] #chkIn::placeholder{direction:rtl}
   [dir="rtl"] input[type="email"]{text-align:left;direction:ltr}
+
+  [dir="rtl"] .skip{left:auto;right:-999px}[dir="rtl"] .skip:focus{right:12px;left:auto}
+  html[dir="rtl"] #view-wellness,html[dir="rtl"] #wellness-planner,html[dir="rtl"] #fsBar,html[dir="rtl"] #langBar{direction:ltr;text-align:left}
+  html[lang="ur"] #view-wellness,html[lang="ur"] #view-wellness *,html[lang="ur"] #langBar *,html[lang="ur"] #fsBar *{font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:inherit}
+  html[lang="ur"] #view-wellness h1,html[lang="ur"] #view-wellness h2,html[lang="ur"] #view-wellness h3{font-family:"Playfair Display",serif}
+  html[lang="hi"] #view-wellness:lang(en),html[lang="hi"] #view-wellness:lang(en) *{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
 </style>
 </head>
 <body data-lens="both">
 <a href="#main" class="skip-link" id="skipLink">Skip to main content</a>
 
 <!-- TOP EDUCATIONAL BANNER -->
-<div class="bg-obsidian-950 text-alabaster-200 text-xs px-4 py-2 text-center leading-snug border-b border-white/10" role="note" data-i18nh="banner">
+<div class="bg-obsidian-950 text-alabaster-200 text-xs px-4 py-2 text-center leading-snug border-b border-white/10 no-print" role="note" data-i18nh="live.banner">
   <span class="inline-block w-1.5 h-1.5 rounded-full bg-champagne-400 mr-1.5 align-middle"></span>
   <strong class="text-white font-semibold">Educational &amp; historical archive only.</strong> Not medical advice or a treatment plan; none of these protocols is proven to cure disease. <a href="#safety" class="text-champagne-300 underline hover:text-white ml-1 font-medium">Safety &amp; evidence guidelines →</a>
 </div>
@@ -350,7 +424,14 @@ tailwind.config = {
           <button data-l="both" class="px-3 py-1 rounded-full transition-all">Both</button>
           <button data-l="modern" class="px-3 py-1 rounded-full transition-all">Modern</button>
         </div>
-        <button id="burger" class="2xl:hidden p-2 rounded-full hover:bg-black/5 text-obsidian-900 transition" aria-label="Menu" aria-expanded="false" aria-controls="navM">
+        <div class="hidden sm:flex items-center p-1 rounded-full glass-pill-bar text-xs nlang" id="nlangBar" role="group" aria-label="Language"><button type="button" data-nlang="en" lang="en">English</button><button type="button" data-nlang="hi" lang="hi">हिंदी</button><button type="button" data-nlang="ur" lang="ur">اردو</button></div>
+        <div class="hidden flex items-center p-0.5 rounded-full glass-pill-bar wl-lang" id="langBar" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="hi" lang="hi">हिंदी<span class='hidden sm:inline'>&nbsp;(Hindi)</span></button></div>
+        <div class="flex items-center p-0.5 rounded-full glass-pill-bar" id="fsBar" role="group" aria-label="Text size">
+          <button type="button" data-fs="0" aria-label="Normal text size" style="font-size:13px">A</button>
+          <button type="button" data-fs="1" aria-label="Large text size" style="font-size:15px">A+</button>
+          <button type="button" data-fs="2" aria-label="Extra large text size" style="font-size:17px">A++</button>
+        </div>
+        <button id="burger" class="xl:hidden p-2 rounded-full hover:bg-black/5 text-obsidian-900 transition" aria-label="Menu">
           <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h14M4 12h14M4 17h14"/></svg>
         </button>
       </div>
@@ -362,16 +443,12 @@ tailwind.config = {
 </div>
 
 <!-- Mobile Lens Bar -->
-<div class="sm:hidden px-4 pt-3 flex flex-col items-center gap-2">
-  <div class="inline-flex items-center p-1 rounded-full glass-pill-bar text-xs langbar" id="langBarM" role="group" aria-label="Language">
-    <button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="hi" lang="hi">हिंदी</button><button type="button" data-lang="ur" lang="ur">اردو</button>
-  </div>
-  <div class="inline-flex items-center p-1 rounded-full glass-pill-bar text-xs" id="lensBarM">
+<div class="px-4 pt-3 flex flex-col items-center gap-2"><div class="sm:hidden inline-flex items-center p-1 rounded-full glass-pill-bar text-xs nlang" id="nlangBarM" role="group" aria-label="Language"><button type="button" data-nlang="en" lang="en">English</button><button type="button" data-nlang="hi" lang="hi">हिंदी</button><button type="button" data-nlang="ur" lang="ur">اردو</button></div>
+  <div class="md:hidden inline-flex items-center p-1 rounded-full glass-pill-bar text-xs" id="lensBarM">
     <button data-l="trad" class="px-3.5 py-1 rounded-full transition-all">Traditional</button>
     <button data-l="both" class="px-3.5 py-1 rounded-full transition-all">Both</button>
     <button data-l="modern" class="px-3.5 py-1 rounded-full transition-all">Modern</button>
-  </div>
-</div>
+  </div></div>
 
 <main id="main" tabindex="-1" class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
 
@@ -433,6 +510,58 @@ tailwind.config = {
   </div>
 </section>
 
+<!-- SENIOR WELLNESS -->
+<section id="view-wellness" class="view">
+  <span class="text-xs font-semibold uppercase tracking-widest text-champagne-600" data-t="kicker">Senior Bone &amp; Mobility Wellness</span>
+  <h1 class="text-4xl sm:text-5xl font-bold text-obsidian-900 mt-1" data-t="title">Stronger bones, steadier steps</h1>
+  <p class="mt-2 text-stone-700 max-w-3xl text-base" data-t="intro">A gentle daily rhythm for older adults: food familiar from the Indian subcontinent, safe supported exercise and calm breathing. Answer five questions to shape it around you.</p>
+  <div class="card p-3 mt-4 flex flex-wrap items-center gap-3 wl-noprint">
+    <span class="flex items-center gap-1 p-1 rounded-full glass-pill-bar wl-fs" role="group" aria-label="Text size on this page">
+      <button type="button" data-fs="0" aria-label="Normal text size">A</button><button type="button" data-fs="1" aria-label="Large text size">A+</button><button type="button" data-fs="2" aria-label="Extra large text size">A++</button>
+    </span>
+    <span class="flex items-center gap-1 p-1 rounded-full glass-pill-bar wl-lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="hi" lang="hi">हिंदी (Hindi)</button></span>
+    <button type="button" class="pill-btn wl-big" id="wlShareBtn" data-t="share">🔗 Share Plan Link</button>
+    <button type="button" class="pill-btn wl-big" id="wlPrintTop" data-t="print">🖨 Print Fridge Chart</button>
+    <button type="button" class="pill-btn wl-big" id="wlIcsBtn" data-t="remind">⏰ Set Daily Phone Reminders</button>
+    <div id="wlShare" class="w-full" aria-live="polite"></div>
+  </div>
+  <div id="wlInstall" class="wl-noprint"></div>
+  <div class="flex flex-wrap gap-3 mt-4 wl-noprint">
+    <a class="pill-btn wl-big" href="#wellness-planner" data-t="start">Start the planner</a>
+    <a class="pill-btn wl-big" href="#wellness-exercises" data-t="see">See the exercises</a>
+    <a class="pill-btn wl-big" href="#wellness-team" data-t="roles">Specialist roles</a>
+  </div>
+  <div class="card p-4 mt-5 border-l-8 border-[#a33e30] text-sm text-stone-800" data-t="before"><b>Before you start:</b> this is general education, not a prescription. Please ask your doctor or physiotherapist first if you have had a fracture or a fall in the past year, have heart or kidney disease, take insulin or blood thinners, or feel dizzy on standing. <b>Call emergency services</b> for chest pain, breathlessness, fainting, sudden severe back pain, new leg weakness or numbness, or if you cannot stand after a fall.</div>
+
+  <div id="wellness-planner" class="card p-5 sm:p-8 mt-8 scroll-mt-4">
+    <h2 class="text-3xl font-bold text-obsidian-900" data-t="q">Your five questions</h2>
+    <p class="text-sm text-stone-700 mt-1" data-t="qsub">A family member can fill this in with you. Answers stay in this browser only.</p>
+    <form id="wlForm" class="mt-5 space-y-6" novalidate></form>
+    <p id="wlErr" class="text-base font-semibold text-[#8c2318] mt-3" role="alert"></p>
+  </div>
+  <div id="wlFeel" class="mt-8 scroll-mt-4 wl-noprint"></div>
+  <div id="wlResult" class="mt-4 scroll-mt-4"></div>
+  <div id="wlWeek" class="mt-6 wl-noprint"></div>
+  <div id="wlPrep" class="mt-4 wl-noprint"></div>
+
+  <div id="wellness-exercises" class="mt-12 scroll-mt-4">
+    <h2 class="text-3xl sm:text-4xl font-bold text-obsidian-900" data-t="ex">Safe home bone &amp; mobility exercises</h2>
+    <p class="text-sm text-stone-700 mt-1 max-w-3xl" data-t="exsub">Move slowly, never hold your breath, and stop for pain, dizziness or breathlessness. Repetitions are gentle starting points, not targets you must reach.</p>
+    <div class="flex flex-wrap gap-2 mt-4" id="wlFilterLevel" role="group" aria-label="Filter by mobility level"></div>
+    <div class="flex flex-wrap gap-2 mt-2" id="wlFilterArea" role="group" aria-label="Filter by body area"></div>
+    <p id="wlExCount" class="text-sm font-semibold text-obsidian-900 mt-3" aria-live="polite"></p>
+    <div id="wlExGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-3"></div>
+    <div id="wlCheckin" class="flex flex-wrap gap-3 mt-5 wl-noprint"></div>
+  </div>
+
+  <div id="wellness-team" class="mt-12 scroll-mt-4">
+    <h2 class="text-3xl sm:text-4xl font-bold text-obsidian-900" data-t="team">Care &amp; wellness specialists</h2>
+    <p class="text-sm text-stone-700 mt-1 max-w-3xl" data-t="teamsub">The four specialist roles this programme is designed around. Named advisors have not yet been listed, and this section has not been reviewed by an independent clinical panel.</p>
+    <div id="wlTeam" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4"></div>
+  </div>
+  <div class="card p-5 mt-10 border-l-8 border-[#a33e30] text-sm text-stone-800" role="contentinfo" data-t="disclaimer"><b>Medical safety disclaimer:</b> this section is general education for older adults and their families. It is not a diagnosis, prescription or substitute for care, and naturopathic ideas here are not proven treatments for osteoporosis, arthritis, blood pressure, diabetes or heart disease. Do not stop or change medicines because of it. Check food and exercise changes with your own doctor, especially with kidney or heart disease, diabetes medicines, blood thinners, a recent fall or a fracture.</div>
+</section>
+
 <!-- TERRAIN HUB -->
 <section id="view-terrain" class="view">
   <span class="text-xs font-semibold uppercase tracking-widest text-champagne-600">Comparative Matrix</span>
@@ -473,13 +602,13 @@ tailwind.config = {
   <p class="mt-2 text-stone-600 max-w-3xl text-sm sm:text-base">58 foods and medicinal herbs across these traditions, indexed by practitioner, organ system, mineral profile, preparation method, and evidence grade.</p>
 
   <div class="card p-5 mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-    <div class="lg:col-span-2"><label class="text-[11px] font-semibold uppercase tracking-wider text-stone-500 block mb-1">Search</label><input id="q" placeholder="Name, Latin binomial, compound, or action (e.g. iodine, bile, nettle)…"></div>
-    <div><label class="text-[11px] font-semibold uppercase tracking-wider text-stone-500 block mb-1">Category</label><select id="fKind"><option value="">All entries</option><option value="Food">Food</option><option value="Herb">Herb</option></select></div>
-    <div><label class="text-[11px] font-semibold uppercase tracking-wider text-stone-500 block mb-1">Practitioner</label><select id="fP"></select></div>
-    <div><label class="text-[11px] font-semibold uppercase tracking-wider text-stone-500 block mb-1">Organ system</label><select id="fO"></select></div>
-    <div><label class="text-[11px] font-semibold uppercase tracking-wider text-stone-500 block mb-1">Mineral</label><select id="fM"></select></div>
-    <div><label class="text-[11px] font-semibold uppercase tracking-wider text-stone-500 block mb-1">Preparation</label><select id="fPr"></select></div>
-    <div><label class="text-[11px] font-semibold uppercase tracking-wider text-stone-500 block mb-1">Evidence grade</label><select id="fE"><option value="">All grades</option><option value="some">Some support</option><option value="limited">Limited</option><option value="none">Unsupported</option><option value="harm">Safety concern</option></select></div>
+    <div class="lg:col-span-2"><label class="text-[12.3px] font-semibold uppercase tracking-wider text-stone-500 block mb-1">Search</label><input id="q" placeholder="Name, Latin binomial, compound, or action (e.g. iodine, bile, nettle)…"></div>
+    <div><label class="text-[12.3px] font-semibold uppercase tracking-wider text-stone-500 block mb-1">Category</label><select id="fKind"><option value="">All entries</option><option value="Food">Food</option><option value="Herb">Herb</option></select></div>
+    <div><label class="text-[12.3px] font-semibold uppercase tracking-wider text-stone-500 block mb-1">Practitioner</label><select id="fP"></select></div>
+    <div><label class="text-[12.3px] font-semibold uppercase tracking-wider text-stone-500 block mb-1">Organ system</label><select id="fO"></select></div>
+    <div><label class="text-[12.3px] font-semibold uppercase tracking-wider text-stone-500 block mb-1">Mineral</label><select id="fM"></select></div>
+    <div><label class="text-[12.3px] font-semibold uppercase tracking-wider text-stone-500 block mb-1">Preparation</label><select id="fPr"></select></div>
+    <div><label class="text-[12.3px] font-semibold uppercase tracking-wider text-stone-500 block mb-1">Evidence grade</label><select id="fE"><option value="">All grades</option><option value="some">Some support</option><option value="limited">Limited</option><option value="none">Unsupported</option><option value="harm">Safety concern</option></select></div>
   </div>
 
   <div class="card p-5 mt-5 border-l-8 border-[#a33e30]">
@@ -649,12 +778,27 @@ tailwind.config = {
   </div>
 </section>
 
-<!-- LEGAL -->
-<section id="view-legal" class="view">
-  <span class="text-xs font-semibold uppercase tracking-widest text-champagne-600">Legal &amp; policies</span>
-  <h2 class="text-4xl sm:text-5xl font-bold text-obsidian-900 mt-1">Terms, privacy &amp; claims policy</h2>
-  <nav class="flex flex-wrap gap-2 mt-4" aria-label="On this page"><a class="pill-btn" href="#legal" data-jump="lg-terms">Terms of use</a><a class="pill-btn" href="#legal" data-jump="lg-priv">Privacy policy</a><a class="pill-btn" href="#legal" data-jump="lg-claims">Claims review policy</a><a class="pill-btn" href="#legal" data-jump="lg-corr">Corrections</a></nav>
-  <div id="legalBody" class="mt-6 space-y-6"></div>
+<!-- TERMS & PRIVACY -->
+<section id="view-terms" class="view">
+  <span class="text-xs font-semibold uppercase tracking-widest text-champagne-600">Legal</span>
+  <h1 class="text-4xl sm:text-5xl font-bold text-obsidian-900 mt-1">Terms, Privacy &amp; Disclaimer</h1>
+  <div class="card p-6 mt-6 space-y-4 text-sm leading-relaxed text-stone-800 max-w-4xl">
+    <h2 class="text-2xl font-semibold text-obsidian-900">Medical disclaimer</h2>
+    <p>The Natural Healing Atlas is an educational resource. It is not medical advice, diagnosis or treatment, and it does not create a doctor–patient relationship. Nothing here is proven to cure any disease. Do not delay or stop medical care, and do not change or stop prescribed medicines, because of anything on this site. If you think you have an emergency, call your local emergency number.</p>
+    <h2 class="text-2xl font-semibold text-obsidian-900">Statements by practitioners</h2>
+    <p>Where a claim is credited to a named practitioner, it records what that person taught or published. Its inclusion is not an endorsement and is not a claim that it is true. Evidence grades show how far current science supports each claim.</p>
+    <h2 class="text-2xl font-semibold text-obsidian-900">Use of the site</h2>
+    <p>The site is provided free and “as is”, without warranties of any kind. To the fullest extent the law allows, its authors and publisher are not liable for loss or harm arising from use of, or reliance on, the content. Content may be out of date; check the review date and the cited sources. You may share links and print pages for personal, non-commercial use.</p>
+    <h2 class="text-2xl font-semibold text-obsidian-900">Privacy</h2>
+    <ul class="list-disc pl-5 space-y-1.5">
+      <li>There is no advertising, no analytics and no server-side account on this site, and it sets no cookies. If you use the optional My Plan profile, your name, email, plans and daily logs are stored only in your own browser’s local storage on this device. They are never sent to us or anyone else. Clearing browser data deletes them, so download a backup if you want to keep them. Your searches and filter choices also stay in your browser.</li>
+      <li>Senior Wellness answers, today’s ticked boxes and your text-size, language, daily energy check-in, weekly tracker and shopping ticks are also kept only in this browser’s local storage. Clearing your browser data removes them. The read-aloud buttons use your device’s own speech voices (some browsers send the text to their voice provider), and the WhatsApp buttons open WhatsApp with a message that you choose whether to send.</li>
+      <li>The page loads fonts from Google Fonts and a styling library from the Tailwind CDN, so those providers can see your IP address and browser details under their own policies.</li>
+      <li>The site is hosted on Vercel, which keeps standard server logs (such as IP address and requested page) for security and operation.</li>
+    </ul>
+    <h2 class="text-2xl font-semibold text-obsidian-900">Changes</h2>
+    <p>These terms may be updated. The last review date appears on the About page and in the footer.</p>
+  </div>
 </section>
 <!-- (Operator note: the Terms and Privacy text is a plain-language template that matches how this site behaves today. Have a qualified lawyer review it for your jurisdiction before charging users.) -->
 
@@ -680,6 +824,7 @@ tailwind.config = {
 <script src="i18n/entries.ur.js"></script>
 <script src="i18n/phase2.js"></script>
 <script src="i18n/phase2x.js"></script>
+<script src="i18n/live.js"></script>
 <script src="i18n/core.js"></script>
 <script>
 /* ============ DATA ============ */
@@ -1005,6 +1150,7 @@ const DB=[
  c:'Potassium load in kidney disease or with potassium-sparing drugs.'}
 ];
 
+DB.forEach(x=>x.s=x.n.toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
 const CATS=[
 {id:'auto',icon:'🛡️',name:'Autoimmune & Chronic Inflammatory',
  summary:'Rheumatoid arthritis, lupus, inflammatory bowel disease, psoriasis, thyroiditis and similar conditions in which the immune system damages the body.',
@@ -1271,12 +1417,10 @@ const COND={
  absorb:{g:'m',l:'Any oral medicine (absorption)',re:/absorption of medic|binds medic|separate from medic|slow absorption/i}
 };
 let condSel=new Set();
-function drawCondChips(el,set,cb){
-  const mk=g=>Object.entries(COND).filter(([k,c])=>c.g===g).map(([k,c])=>`<button type="button" class="pill-btn ${set.has(k)?'on':''}" aria-pressed="${set.has(k)}" data-k="${k}">${I18N.CL(k)}</button>`).join('');
-  el.innerHTML=`<span class="grp-label">Conditions</span>${mk('c')}<span class="grp-label">Medicines</span>${mk('m')}`;
-  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;set.has(k)?set.delete(k):set.add(k);drawCondChips(el,set,cb);cb()});
+function drawCond(){
+  $('#condChips').innerHTML=Object.entries(COND).map(([k,c])=>`<button class="pill-btn ${condSel.has(k)?'on':''}" data-k="${k}">${I18N.CL(k)}</button>`).join('');
+  $$('#condChips button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;condSel.has(k)?condSel.delete(k):condSel.add(k);drawCond();drawDB()});
 }
-function drawCond(){drawCondChips($('#condChips'),condSel,drawDB)}
 function hlC(text){if(I18N.lang!=='en')return text;let out=text;condSel.forEach(k=>{out=out.replace(new RegExp(COND[k].re.source,'gi'),m=>`<mark class="cm">${m}</mark>`)});return out}
 function drawDB(){
   const q=$('#q').value.trim().toLowerCase(),k=$('#fKind').value,p=$('#fP').value,o=$('#fO').value,m=$('#fM').value,pr=$('#fPr').value,e=$('#fE').value;
@@ -1294,12 +1438,13 @@ function drawDB(){
   $('#dbGrid').innerHTML=res.length?res.map(x=>{const f=flags(x);return `
   <details class="card p-4 ${sel.length?(f.length?'flagcard':'okcard'):''}" ${allExpanded?'open':''}>
     <summary class="flex justify-between gap-2 items-start">
-      <div><h3 class="text-2xl font-semibold text-obsidian-900 leading-tight">${x.n}</h3><p class="text-xs italic text-stone-600">${x.lat}</p>
-        ${sel.length?(f.length?`<div class="mt-1">${f.map(c=>`<span class="fl">⚠ ${I18N.CL(c)}</span>`).join('')}</div>`:`<div class="mt-1 text-[11px] text-sage-700">No listed caution for your selection</div>`):''}</div>
-      <div class="text-right shrink-0">${evBadge(x.ev)}<div class="text-[11px] text-stone-600 mt-1">${x.k}</div></div>
+      <div class="flex items-start gap-3">${wikiBox(x.n)}<div><h3 class="text-2xl font-semibold text-obsidian-900 leading-tight">${x.n}</h3><p class="text-xs italic text-stone-600">${x.lat}</p>${WIKI[x.n]?`<p class="text-[13.5px] text-stone-700 mt-0.5"><b>Also called:</b> ${WIKI[x.n].a}</p>`:""}
+        ${sel.length?(f.length?`<div class="mt-1">${f.map(c=>`<span class="fl">⚠ ${I18N.CL(c)}</span>`).join('')}</div>`:`<div class="mt-1 text-[12.3px] text-sage-700">No listed caution for your selection</div>`):''}</div></div>
+      <div class="text-right shrink-0">${evBadge(x.ev)}<div class="text-[12.3px] text-stone-600 mt-1">${x.k}</div></div>
     </summary>
     <div class="mt-2">${x.p.map(a=>`<span class="tag">${PR[a].name}</span>`).join('')}${x.o.map(a=>`<span class="tag" style="background:#d7e3d8">${a}</span>`).join('')}${x.m.map(a=>`<span class="tag" style="background:#f6e3b4">${a}</span>`).join('')}${x.pr.map(a=>`<span class="tag" style="background:#fff;border:1px solid #d9c9a3">${a}</span>`).join('')}</div>
-    <div class="mt-3">${lens(x.t,x.mo)}${I18N.altHTML(x)}</div>
+    <p class="mt-3 text-xs text-stone-600">Traditional claim credited to <b>${x.p.map(a=>PR[a].name).join(', ')}</b>. The modern note reflects current clinical literature.</p>
+    <div class="mt-2">${lens(x.t,x.mo)}${I18N.altHTML(x)}</div>
     <div class="mt-3 text-sm p-2 rounded-lg bg-[#a33e30]/10 border border-[#a33e30]/20 text-[#7a261b]"><b>Cautions:</b> ${hlC(x.c)}</div>
     <div class="mt-3 flex flex-wrap gap-2 items-center">
       <button class="act-btn" data-act="open" data-s="${x.s}">Open page</button>
@@ -1536,13 +1681,148 @@ function drawEntry(s){
   document.title=`${x.n} (${x.lat}) — Natural Healing Atlas`;
   return true;
 }
-function handoutFor(list,notes){
-  notes=notes||{};const T=I18N.T,tx=(x,f)=>I18N.entryText(x,f);
-  return list.map(x=>`<article class="ho"><h1>${esc(I18N.entryName(x))}</h1><p><i>${x.lat}</i> · ${I18N.lang==='en'?x.k:T('db.'+x.k.toLowerCase())} · ${T('entry.grade')} <b>${T('ev.'+x.ev)}</b></p>
-  <h2>${T('ho.claims')}</h2><p>${tx(x,'t')}</p><h2>${T('ho.modern')}</h2><p>${tx(x,'mo')}</p>${I18N.altHTML(x)}<h2>${T('ho.cautions')}</h2><p>${tx(x,'c')}</p>
-  ${notes[x.s]&&notes[x.s].note?`<h2>${T('ho.notes')}</h2><p>${esc(notes[x.s].note).replace(/\n/g,'<br>')}</p>`:''}
-  <h2>${T('ho.sources')}</h2>${REFS[x.n]?`<ol>${REFS[x.n].map(r=>`<li>${r[0]}${r[1]?' — '+r[1]:''}</li>`).join('')}</ol>`:`<p>${T('db.nosrc')}.</p>`}
-  <p class="ho-disc">${T('ho.disc',fmtDate())} Natural Healing Atlas${CFG.SITE_URL?' · '+CFG.SITE_URL:''}</p></article>`).join('');
+const wlLink=()=>location.origin+location.pathname+'#wellness?'+new URLSearchParams([...WL_Q.map(([k])=>[k,wlAns[k]]),['lang',wlLang]]);
+
+function wlRoutine(a){return WL_EX.filter(x=>x.lv.includes(a.mobility)&&!(a.spine==='yes'&&(x.spine||x.forwardBend)))}
+
+/* ---------- English / Hindi ---------- */
+const WL_EX_HI={
+ sit:{n:'कुर्सी उठक-बैठक',pills:['कूल्हा','जाँघ की हड्डी'],reps:'धीरे-धीरे 5 बार खड़े हों, आराम करें, फिर 5 बार। धीरे-धीरे 10 तक बढ़ाएँ।',steps:['मज़बूत कुर्सी के आगे वाले हिस्से पर बैठें, पैर कूल्हों जितनी दूरी पर रखें।','पीठ सीधी रखें और कूल्हों से थोड़ा आगे झुकें।','पैरों पर ज़ोर देकर धीरे-धीरे खड़े हों।','जब कुर्सी पैरों के पीछे महसूस हो, तब सँभलकर धीरे से बैठें।'],breath:'खड़े होते समय साँस छोड़ें, बैठते समय साँस लें।',safe:'बिना पहियों वाली मज़बूत कुर्सी लें और उसे दीवार से सटाकर रखें। अगर आप वॉकर इस्तेमाल करते हैं या ज़्यादातर बैठे रहते हैं, तो हत्थे वाली कुर्सी लें और किसी को पास खड़ा रखें। सहारे से भी खड़े न हो पाएँ तो यह व्यायाम न करें।'},
+ heel:{n:'एड़ी उठाना',pills:['पिंडली की हड्डी','टखने'],reps:'8–10 बार धीरे-धीरे।',steps:['पक्के काउंटर की ओर मुँह करके खड़े हों और दोनों हाथ उस पर रखें।','सीधे खड़े हों, पैर कूल्हों जितनी दूरी पर रखें।','जितना आराम से हो सके, एड़ियाँ ऊपर उठाएँ।','एड़ियों को धीरे-धीरे ज़मीन पर वापस लाएँ।'],breath:'ऊपर उठते समय साँस छोड़ें, नीचे आते समय साँस लें।',safe:'पक्के काउंटर को पकड़ें, तौलिया टाँगने वाली रॉड या पहियों वाली कुर्सी को कभी नहीं। बिना फिसलने वाले जूते-चप्पल पहनें।'},
+ wall:{n:'दीवार पुश-अप',pills:['कलाई','बाँह','कंधे'],reps:'8–10 बार हल्के से।',steps:['खाली दीवार से लगभग एक हाथ की दूरी पर खड़े हों।','हथेलियाँ कंधे की ऊँचाई पर दीवार पर टिकाएँ।','शरीर सीधा रखते हुए कोहनियाँ मोड़ें और दीवार की ओर आएँ।','दीवार को धकेलकर वापस पहली स्थिति में आएँ।'],breath:'कोहनी मोड़ते समय साँस लें, धकेलते समय साँस छोड़ें।',safe:'फ़र्श सूखा हो और फिसलन वाला न हो। कलाई टूट चुकी हो या कंधे में दर्द हो तो पहले डॉक्टर से पूछें।'},
+ row:{n:'बैठकर तौलिया खिंचाव',pills:['पीठ का ऊपरी हिस्सा','मुद्रा'],reps:'8–10 बार, हर बार 3 सेकंड रुकें।',steps:['पैर ज़मीन पर टिकाकर सीधे बैठें।','लिपटा हुआ तौलिया छाती की ऊँचाई पर पकड़ें और हल्का-सा तानें।','कोहनियाँ पीछे खींचें और कंधों की हड्डियों को पास लाएँ।','धीरे-धीरे ढीला छोड़ें।'],breath:'खींचते समय साँस छोड़ें। रुकते समय साँस लेते रहें।',safe:'पीठ को न गोल करें, न पीछे मोड़ें। पीठ या कंधे में तेज़ दर्द हो तो रुक जाएँ।'},
+ tree:{n:'दीवार सहित वृक्षासन',pills:['कूल्हे की स्थिरता','संतुलन'],reps:'हर तरफ़ 10–20 सेकंड तक, दो बार।',steps:['दीवार के बगल में खड़े हों और एक हाथ दीवार पर रखें।','शरीर का भार दीवार के पास वाले पैर पर लाएँ।','दूसरे पैर को टखने के अंदर, नीचे की ओर टिकाएँ। चाहें तो पंजे ज़मीन पर रहने दें।','खाली हाथ छाती के पास लाएँ, फिर दूसरी तरफ़ करें।'],breath:'नाक से धीमी, आराम भरी साँस लें।',safe:'एक हाथ हमेशा दीवार पर रहे। पैर टखने के पास नीचे रखें, घुटने पर कभी नहीं।'},
+ bridge:{n:'हल्का ब्रिज (सेतु बंधासन)',pills:['कमर','कूल्हे की मांसपेशियाँ'],reps:'6–8 बार हल्का उठाएँ, हर बार 3 सेकंड रुकें।',steps:['सख़्त बिस्तर या चटाई पर पीठ के बल लेटें, घुटने मोड़ें, पैर टिकाएँ।','हाथ शरीर के बगल में रखें।','कूल्हों की मांसपेशियाँ हल्के से कसें और कूल्हों को कुछ इंच उठाएँ।','धीरे-धीरे नीचे आएँ।'],breath:'ऊपर उठते समय साँस छोड़ें, नीचे आते समय साँस लें।',safe:'ज़मीन से उठने में कठिनाई हो तो सख़्त बिस्तर पर, किसी की मदद से करें। गर्दन में दर्द हो तो न करें। रीढ़ का फ्रैक्चर हो चुका हो तो फ़िज़ियोथेरेपिस्ट की अनुमति के बिना न करें।'}
+};
+const WL_HI={
+ '1. How do you move around?':'1. आप कैसे चलते-फिरते हैं?','2. What is your main health focus?':'2. आपकी सेहत की मुख्य चिंता क्या है?','3. Any spinal fracture or severe back pain, now or before?':'3. क्या अभी या पहले कभी रीढ़ का फ्रैक्चर या तेज़ कमर दर्द हुआ है?','4. Which diet do you follow?':'4. आप कैसा भोजन लेते हैं?','5. Chewing and digestion?':'5. चबाना और पाचन कैसा है?',
+ 'Mostly seated / uses walker':'ज़्यादातर बैठे रहते हैं / वॉकर लेते हैं','Walks indoors, needs counter or wall support':'घर में चलते हैं, काउंटर या दीवार का सहारा चाहिए','Walks independently':'बिना सहारे चलते हैं',
+ 'Weak bones / Osteopenia / Osteoporosis':'कमज़ोर हड्डियाँ / ऑस्टियोपीनिया / ऑस्टियोपोरोसिस','Joint stiffness / Arthritis':'जोड़ों में अकड़न / गठिया','High BP / Diabetes / Heart health':'हाई बीपी / मधुमेह / दिल की सेहत',
+ 'Yes':'हाँ','No':'नहीं','Lacto-Veg':'शाकाहारी (दूध सहित)','Eggetarian':'अंडाहारी','Non-Veg':'मांसाहारी','Standard home foods':'सामान्य घर का खाना','Soft & easy-to-digest foods':'नरम और आसानी से पचने वाला खाना','Back history':'कमर की तकलीफ़',
+ 'All levels':'सभी स्तर','Mostly seated / walker':'बैठे रहने वाले / वॉकर','Counter / wall support':'काउंटर / दीवार का सहारा','Independent':'बिना सहारे','All areas':'सभी अंग','Hips & legs':'कूल्हे और पैर','Spine & posture':'रीढ़ और मुद्रा','Wrists & arms':'कलाई और बाँह','Ankles & balance':'टखने और संतुलन',
+ 'Make my daily rhythm':'मेरी दिनचर्या बनाएँ','Please answer all five questions.':'कृपया पाँचों सवालों के जवाब दें।','Your daily rhythm':'आपकी रोज़ की दिनचर्या','Spine-Safe Filter Active':'रीढ़-सुरक्षा फ़िल्टर चालू',
+ 'Nature & Lifestyle Anchor':'प्रकृति और जीवनशैली सुझाव','Safety warning':'सावधानी','Reps':'कितनी बार','Breathing':'साँस','Mark Done':'पूरा हुआ','No exercises match these filters.':'इन फ़िल्टरों में कोई व्यायाम नहीं है।',
+ 'Forward-bending poses (Paschimottanasana, Uttanasana, toe touches), sit-ups, deep twists and the Pelvic Bridge are left out. Please get your doctor or physiotherapist’s clearance before starting. New or sudden back pain needs prompt medical review.':'आगे झुकने वाले आसन (पश्चिमोत्तानासन, उत्तानासन, पंजे छूना), सिट-अप, गहरे मरोड़ और पेल्विक ब्रिज हटा दिए गए हैं। शुरू करने से पहले अपने डॉक्टर या फ़िज़ियोथेरेपिस्ट से अनुमति लें। नया या अचानक कमर दर्द हो तो जल्दी डॉक्टर को दिखाएँ।',
+ 'Coughing or choking when you swallow is not just a chewing problem: please see a doctor for a swallowing assessment.':'निगलते समय खाँसी या फंदा लगना सिर्फ़ चबाने की दिक्कत नहीं है: कृपया निगलने की जाँच के लिए डॉक्टर को दिखाएँ।',
+ 'Times are a guide. Calcium or vitamin D tablets, and any change to medicines, are decisions for your doctor.':'समय केवल अंदाज़े के लिए हैं। कैल्शियम या विटामिन D की गोलियाँ और दवाओं में कोई भी बदलाव आपके डॉक्टर ही तय करें।',
+ 'Answer the five questions first, then share.':'पहले पाँच सवालों के जवाब दें, फिर भेजें।','Answer the five questions first, then print.':'पहले पाँच सवालों के जवाब दें, फिर प्रिंट करें।','Link copied.':'लिंक कॉपी हो गया।','Copy this link:':'यह लिंक कॉपी करें:','It contains the five answers, including health details, so send it only to family.':'इसमें सेहत की जानकारी सहित पाँचों जवाब हैं, इसलिए केवल परिवार को भेजें।','Send on WhatsApp':'WhatsApp पर भेजें','Your daily wellness plan':'आपकी रोज़ की सेहत योजना',
+ 'Listen':'हिंदी में सुनें','Stop':'रोकें','Slow count':'धीमी गिनती',"Send Today's Progress on WhatsApp":'आज की प्रगति WhatsApp पर भेजें'
+};
+const WL_TEAM_HI=[
+ ['आंतरिक चिकित्सा और अस्थि स्वास्थ्य प्रमुख',['ऑस्टियोपोरोसिस से बचाव','विटामिन D और कैल्शियम का संतुलन','दूसरी बीमारियों और दवाओं के साथ सुरक्षा']],
+ ['वृद्धजन गतिशीलता और पुनर्वास विशेषज्ञ',['गिरने से बचाव','कुर्सी और काउंटर के सहारे ताक़त बढ़ाना','धीरे-धीरे आगे बढ़ना']],
+ ['भारतीय उपमहाद्वीप के क्लिनिकल और प्राकृतिक पोषण विशेषज्ञ',['भारतीय भोजन में DASH तरीका','सब्ज़ियों से भरपूर “क्षारीय” थाली (भोजन से ख़ून का pH नहीं बदलता)','नरम भोजन के विकल्प']],
+ ['चिकित्सीय योग और श्वास मार्गदर्शक',['साँस रोके बिना, रीढ़ के लिए सुरक्षित प्राणायाम','दीवार के सहारे संतुलन वाले आसन','ज़बरदस्ती आगे झुकना नहीं']]
+];
+const WL_PAGE_HI={
+ kicker:'वरिष्ठजनों के लिए हड्डी और चलने-फिरने की सेहत',title:'मज़बूत हड्डियाँ, सधे हुए क़दम',intro:'बुज़ुर्गों के लिए एक कोमल दिनचर्या: जाना-पहचाना भारतीय भोजन, सहारे के साथ सुरक्षित व्यायाम और शांत साँस। पाँच सवालों के जवाब दें और इसे अपने हिसाब से ढालें।',
+ share:'🔗 योजना का लिंक भेजें',remind:'⏰ रोज़ के फ़ोन रिमाइंडर लगाएँ',print:'🖨 फ्रिज चार्ट प्रिंट करें',start:'सवाल शुरू करें',see:'व्यायाम देखें',roles:'विशेषज्ञ भूमिकाएँ',
+ before:'<b>शुरू करने से पहले:</b> यह सामान्य जानकारी है, डॉक्टर का पर्चा नहीं। अगर पिछले एक साल में फ्रैक्चर हुआ हो या आप गिरे हों, दिल या गुर्दे की बीमारी हो, इंसुलिन या खून पतला करने की दवा लेते हों, या खड़े होने पर चक्कर आता हो, तो पहले अपने डॉक्टर या फ़िज़ियोथेरेपिस्ट से पूछें। सीने में दर्द, साँस फूलना, बेहोशी, अचानक तेज़ कमर दर्द, पैरों में नई कमज़ोरी या सुन्नपन हो, या गिरने के बाद खड़े न हो पाएँ तो <b>तुरंत आपातकालीन सेवा को फ़ोन करें।</b>',
+ q:'आपके पाँच सवाल',qsub:'परिवार का कोई सदस्य आपके साथ भर सकता है। जवाब केवल इसी ब्राउज़र में रहते हैं।',
+ ex:'हड्डी और गतिशीलता के सुरक्षित घरेलू व्यायाम',exsub:'धीरे-धीरे करें, साँस कभी न रोकें, और दर्द, चक्कर या साँस फूलने पर रुक जाएँ। बताई गई गिनती हल्की शुरुआत है, इसे पूरा करना ज़रूरी नहीं।',
+ team:'देखभाल और स्वास्थ्य विशेषज्ञ',teamsub:'यह कार्यक्रम इन चार विशेषज्ञ भूमिकाओं के आधार पर बनाया गया है। सलाहकारों के नाम अभी नहीं दिए गए हैं, और किसी स्वतंत्र चिकित्सा पैनल ने इस भाग की समीक्षा नहीं की है।',
+ disclaimer:'<b>चिकित्सा सुरक्षा सूचना:</b> यह भाग बुज़ुर्गों और उनके परिवार के लिए सामान्य जानकारी है। यह बीमारी की पहचान, पर्चा या इलाज का विकल्प नहीं है, और यहाँ बताए गए प्राकृतिक उपाय ऑस्टियोपोरोसिस, गठिया, ब्लड प्रेशर, मधुमेह या दिल की बीमारी का सिद्ध इलाज नहीं हैं। इसके आधार पर कोई दवा बंद या बदलें नहीं। खान-पान या व्यायाम में बदलाव से पहले अपने डॉक्टर से पूछें, ख़ासकर गुर्दे या दिल की बीमारी, मधुमेह की दवा, खून पतला करने की दवा, हाल में गिरने या फ्रैक्चर होने पर।'
+};
+const wlH=()=>wlLang==='hi';
+const wlP=en=>wlH()?(WL_HI[en]||en):en;                       /* plain text, current language */
+const wlBi=(hi,en)=>wlH()?`<span class="wl-bi">${hi}<span class="wl-en" lang="en">${en}</span></span>`:en;
+const wlT=en=>wlBi(WL_HI[en]||en,en);                          /* Hindi with small English underneath */
+const wlExN=(x,l=wlLang)=>l==='hi'?WL_EX_HI[x.id].n:x.n;
+
+function wlRhythm(a,lang='en',feel='good'){
+  const L=(en,hi)=>lang==='hi'?hi:en;
+  const soft=a.texture==='soft', bp=a.focus==='cardiometabolic', egg=a.diet!=='lacto-veg', nv=a.diet==='non-veg', pick=(n,s)=>soft?s:n;
+  const walk={chair:L('then 10 minutes of seated marching, or a short walk with your walker','फिर 10 मिनट कुर्सी पर बैठे-बैठे कदमताल करें, या वॉकर के साथ थोड़ा टहलें'),supported:L('then a 10-minute gentle indoor walk near a counter or wall','फिर काउंटर या दीवार के पास 10 मिनट घर के अंदर धीरे-धीरे टहलें'),independent:L('then a 10-minute gentle indoor walk','फिर 10 मिनट घर के अंदर धीरे-धीरे टहलें')}[feel==='good'?a.mobility:'none']
+    ||(feel==='stiff'?L('then a few minutes of gentle seated marching','फिर कुछ मिनट बैठे-बैठे हल्की कदमताल करें'):L('then sit upright and rest (no walk today)','फिर सीधे बैठकर आराम करें (आज सैर नहीं)'));
+  const focusMove={bones:L('Regular gentle loading matters more than effort on any one day.','किसी एक दिन ज़्यादा ज़ोर लगाने से बेहतर है रोज़ हल्का अभ्यास।'),joints:L('Warm stiff joints first with a warm towel or shower, and stay in a comfortable range.','पहले अकड़े जोड़ों को गर्म तौलिये या गुनगुने पानी से सेंकें, और आराम की सीमा में ही हिलाएँ।'),cardiometabolic:L('Do not strain or hold your breath. With insulin or sugar-lowering tablets, check your sugar and keep a snack nearby.','ज़ोर न लगाएँ और साँस न रोकें। इंसुलिन या शुगर की गोली लेते हों तो शुगर जाँचें और पास में कुछ खाने को रखें।')}[a.focus];
+  const steps=[
+   {id:'sun',t:'7:00 AM',n:L('Morning sunlight, Anulom Vilom & soaked seeds','सुबह की धूप, अनुलोम विलोम और भीगे बीज'),
+    d:L('15–20 minutes of sunlight before 10 AM and 5 minutes of Anulom Vilom (no breath-holding). Lukewarm water with soaked methi seeds, ','10 बजे से पहले 15–20 मिनट धूप और 5 मिनट अनुलोम विलोम (साँस न रोकें)। भीगी मेथी के साथ गुनगुना पानी, ')+pick(L('4 peeled soaked almonds and 2 walnuts.','4 भीगे छिले बादाम और 2 अखरोट।'),L('4 peeled soaked almonds and 2 walnuts ground into a smooth paste.','4 भीगे छिले बादाम और 2 अखरोट का महीन पेस्ट।')),
+    s:L('Sunlight, Anulom Vilom 5 min; methi water; ','धूप, अनुलोम विलोम 5 मिनट; मेथी पानी; ')+pick(L('4 soaked almonds, 2 walnuts','4 भीगे बादाम, 2 अखरोट'),L('almond–walnut paste','बादाम-अखरोट पेस्ट')),
+    a:L('Sit where you can see the sky and breathe slowly. Come indoors if it is hot.','ऐसी जगह बैठें जहाँ से आसमान दिखे और धीरे-धीरे साँस लें। गर्मी लगे तो अंदर आ जाएँ।'),
+    c:L('Early sun makes only limited vitamin D, so ask for a blood test. Ask first about methi with diabetes medicines or blood thinners. Skip nuts if allergic.','सुबह जल्दी की धूप से विटामिन D कम ही बनता है, इसलिए ख़ून की जाँच के बारे में पूछें। मधुमेह या खून पतला करने की दवा लेते हों तो मेथी से पहले डॉक्टर से पूछें। एलर्जी हो तो मेवे न लें।')},
+   {id:'bf',t:'8:30 AM',n:L('Calcium-rich breakfast','कैल्शियम से भरपूर नाश्ता'),
+    d:pick(L(`Warm ragi cardamom milk porridge with roasted white til, OR a soft moong dal chilla ${egg?'with scrambled eggs (or grated paneer)':'stuffed with grated paneer'}.`,`भुने सफ़ेद तिल के साथ इलायची वाला गर्म रागी-दूध दलिया, या ${egg?'अंडा भुर्जी (या कसे पनीर) के साथ':'कसा पनीर भरा'} नरम मूंग दाल चीला।`),L(`Warm, smooth ragi cardamom milk porridge with ground roasted til${egg?', with soft scrambled egg if you like':''}.`,`पिसे भुने तिल के साथ इलायची वाला गर्म, मुलायम रागी-दूध दलिया${egg?', चाहें तो नरम अंडा भुर्जी':''}।`))+(bp?L(' No sugar or jaggery.',' चीनी या गुड़ न डालें।'):''),
+    s:pick(L(`Ragi porridge with til, or moong chilla with ${egg?'eggs':'paneer'}`,`तिल वाला रागी दलिया, या ${egg?'अंडे':'पनीर'} के साथ मूंग चीला`),L('Smooth ragi porridge with ground til','पिसे तिल वाला मुलायम रागी दलिया')),
+    a:L('Eat sitting upright and unhurried. Ragi, til, milk and paneer all supply calcium.','सीधे बैठकर, बिना जल्दबाज़ी के खाएँ। रागी, तिल, दूध और पनीर से कैल्शियम मिलता है।'),
+    c:L('With thyroid tablets, ask how far apart to keep them from calcium-rich food.','थायरॉइड की गोली लेते हों तो पूछें कि कैल्शियम वाले भोजन से कितना अंतर रखें।')},
+   {id:'move',t:'10:00 AM',n:L('15-minute bone & mobility routine','15 मिनट का हड्डी और गतिशीलता व्यायाम'),
+    d:L('Warm up with 3 minutes of seated marching and ankle circles, then: ','पहले 3 मिनट बैठे-बैठे कदमताल करें और टखने घुमाएँ, फिर: ')+wlRoutine(a).map(x=>wlExN(x,lang)).join(', ')+L('.','।'),
+    s:L('Exercises listed below','नीचे लिखे व्यायाम'),a:L('Open a window, play soft music and move at the pace of your breath.','खिड़की खोलें, हल्का संगीत लगाएँ और अपनी साँस की गति से चलें।'),c:focusMove},
+   {id:'fruit',t:'11:00 AM',n:L('Fruit & tender coconut water','फल और नारियल पानी'),
+    d:pick(L('A bowl of ripe papaya (or a banana) with fresh tender coconut water.','एक कटोरी पका पपीता (या एक केला) और ताज़ा नारियल पानी।'),L('Mashed ripe banana or soft papaya with fresh tender coconut water.','मसला हुआ पका केला या नरम पपीता और ताज़ा नारियल पानी।'))+(bp?L(' Keep the portion small if you have diabetes.',' मधुमेह हो तो मात्रा कम रखें।'):''),
+    s:pick(L('Papaya or banana; coconut water*','पपीता या केला; नारियल पानी*'),L('Mashed banana or papaya; coconut water*','मसला केला या पपीता; नारियल पानी*')),
+    a:L('Potassium-rich fruit and vegetables are part of DASH-style eating.','पोटैशियम वाले फल और सब्ज़ियाँ DASH भोजन का हिस्सा हैं।'),
+    c:L('*Skip coconut water (and ask about fruit) with kidney disease, or if you take an ACE inhibitor, ARB or spironolactone, unless your doctor agrees: potassium can rise dangerously.','*गुर्दे की बीमारी हो, या ACE इनहिबिटर, ARB या स्पिरोनोलैक्टोन दवा लेते हों, तो डॉक्टर की सहमति के बिना नारियल पानी न पिएँ (फल के बारे में भी पूछें): ख़ून में पोटैशियम ख़तरनाक रूप से बढ़ सकता है।')},
+   {id:'lunch',t:'1:30 PM',n:L('Lunch and a short walk','दोपहर का भोजन और थोड़ी सैर'),
+    d:(nv?pick(L('Steamed rohu or mackerel turmeric curry with soft parboiled rice and cooked greens, plus dahi','हल्दी वाली भाप में पकी रोहू या मैकेरल करी, नरम उसना चावल, पकी हरी सब्ज़ी और दही'),L('Flaked, boneless rohu or mackerel in turmeric curry over very soft parboiled rice, with mashed greens and dahi','बिना काँटे की मसली रोहू या मैकेरल की हल्दी करी, बहुत नरम उसना चावल, मसला साग और दही')):pick(L('Soft jowar or multigrain phulkas, thick toor or masoor dal, cooked palak or methi and dahi','नरम ज्वार या मल्टीग्रेन फुलके, गाढ़ी तूर या मसूर दाल, पका पालक या मेथी और दही'),L('Phulka softened in thick toor or masoor dal (or soft rice), well-mashed palak or methi and dahi','गाढ़ी तूर या मसूर दाल में भिगोया फुलका (या नरम चावल), अच्छी तरह मसला पालक या मेथी और दही')))+`; ${walk}`+L('.','।')+(bp?L(' Very little salt, no pickle or papad.',' नमक बहुत कम, अचार या पापड़ नहीं।'):''),
+    s:(nv?pick(L('Fish curry, soft rice, greens, dahi','मछली करी, नरम चावल, साग, दही'),L('Boneless fish, soft rice, mashed greens, dahi','बिना काँटे की मछली, नरम चावल, मसला साग, दही')):pick(L('Phulka, dal, palak/methi, dahi','फुलका, दाल, पालक/मेथी, दही'),L('Soft phulka or rice, dal, mashed greens, dahi','नरम फुलका या चावल, दाल, मसला साग, दही')))+L('; 10-minute gentle movement','; 10 मिनट हल्की सैर'),
+    a:L('A gentle walk after eating helps digestion and blood sugar.','भोजन के बाद हल्की सैर पाचन और ब्लड शुगर में मदद करती है।'),
+    c:(nv?L('Remove every fish bone. ','मछली का हर काँटा निकालें। '):'')+L('Calcium in palak is poorly absorbed, so rotate with methi, mustard or amaranth greens.','पालक का कैल्शियम शरीर में कम घुलता है, इसलिए बदल-बदलकर मेथी, सरसों या चौलाई भी लें।')},
+   {id:'snack',t:'4:30 PM',n:pick(L('Makhana & tulsi-ginger tea','मखाना और तुलसी-अदरक चाय'),L('Moringa & moong soup','सहजन और मूंग का सूप')),
+    d:pick(L('Turmeric-roasted makhana with tulsi-ginger herbal tea.','हल्दी में भुने मखाने और तुलसी-अदरक की हर्बल चाय।'),L('Strained drumstick (moringa) and moong soup.','छना हुआ सहजन (मोरिंगा) और मूंग का सूप।'))+(bp?L(' Unsalted and unsweetened.',' बिना नमक और बिना चीनी।'):''),
+    s:pick(L('Turmeric makhana; tulsi-ginger tea','हल्दी मखाना; तुलसी-अदरक चाय'),L('Strained moringa-moong soup','छना सहजन-मूंग सूप')),
+    a:L('Take this break away from screens, ideally with family.','यह समय मोबाइल और टीवी से दूर, हो सके तो परिवार के साथ बिताएँ।'),c:''},
+   {id:'dinner',t:'7:30 PM',n:L('Early, light khichdi dinner','जल्दी और हल्की खिचड़ी'),
+    d:pick(L('Vegetable moong dal khichdi with 1 tsp pure cow ghee.','1 छोटी चम्मच गाय के शुद्ध घी के साथ सब्ज़ियों वाली मूंग दाल खिचड़ी।'),L('Thin, well-mashed vegetable moong dal khichdi with 1 tsp pure cow ghee.','1 छोटी चम्मच गाय के शुद्ध घी के साथ पतली, अच्छी तरह मसली सब्ज़ी वाली मूंग दाल खिचड़ी।')),
+    s:pick(L('Vegetable moong khichdi, 1 tsp ghee','सब्ज़ी मूंग खिचड़ी, 1 चम्मच घी'),L('Mashed moong khichdi, 1 tsp ghee','मसली मूंग खिचड़ी, 1 चम्मच घी')),
+    a:L('An early, light meal leaves time to digest before sleep.','जल्दी और हल्का भोजन सोने से पहले पचने का समय देता है।'),c:bp?L('Keep ghee to the 1 teaspoon and go easy on salt.','घी एक चम्मच ही रखें और नमक कम डालें।'):''},
+   {id:'milk',t:'9:00 PM',n:L('Haldi-Jaiphal Doodh & dim lights','हल्दी-जायफल दूध और धीमी रोशनी'),
+    d:L('Warm milk with a pinch of turmeric and only a tiny pinch of nutmeg. Dim the lights.','एक चुटकी हल्दी और बस ज़रा-सा जायफल डालकर गर्म दूध। रोशनी धीमी करें।')+(bp?L(' No sugar.',' चीनी न डालें।'):''),
+    s:L('Turmeric-nutmeg milk; dim lights','हल्दी-जायफल दूध; धीमी रोशनी'),a:L('Regular bedtimes and low light protect sleep, which muscles need to recover.','रोज़ एक समय पर सोना और धीमी रोशनी अच्छी नींद देती है, जो मांसपेशियों के आराम के लिए ज़रूरी है।'),
+    c:L('Never more than a tiny pinch of nutmeg: large amounts are poisonous. Ask first if on blood thinners.','जायफल बस ज़रा-सा ही लें: ज़्यादा मात्रा ज़हरीली होती है। खून पतला करने की दवा लेते हों तो पहले पूछें।')}
+  ];
+  const by=id=>steps.find(x=>x.id===id);
+  if(feel==='stiff')Object.assign(by('move'),{n:L('Short, gentle seated routine','छोटा और हल्का बैठकर व्यायाम'),d:L('2 minutes of seated marching, ankle circles and shoulder rolls, then: ','2 मिनट बैठे-बैठे कदमताल, टखने और कंधे घुमाना, फिर: ')+wlRoutine(a).filter(x=>WL_GENTLE[x.id]).map(x=>wlExN(x,lang)).join(', ')+L(' (half the usual repetitions).',' (आधी गिनती)।'),s:L('Gentle exercises','हल्के व्यायाम')});
+  if(feel!=='good'){const w=by('lunch');w.n=L('Lunch and rest','दोपहर का भोजन और आराम')}
+  if(feel==='unwell'){
+    const sun=by('sun');sun.n=L('Rest, water & soaked seeds','आराम, पानी और भीगे बीज');sun.d=L('No sun or breathing practice today. Stay indoors and sit. Take your soaked seeds and water as usual if you feel able.','आज धूप या प्राणायाम नहीं। अंदर बैठकर आराम करें। ठीक लगे तो भीगे बीज और पानी रोज़ की तरह लें।');sun.a=L('Open a window for fresh air and let someone know how you feel.','ताज़ी हवा के लिए खिड़की खोलें और किसी को अपनी तबीयत बताएँ।');
+    return steps.filter(x=>x.id!=='move');
+  }
+  return steps;
+}
+
+/* ---------- Read aloud (browser speech) ---------- */
+const wlSynth=window.speechSynthesis;
+let wlRun=0, wlBtn=null, wlKeep=null;
+const wlWait=ms=>new Promise(r=>setTimeout(r,ms));
+if(wlSynth){wlSynth.getVoices();wlSynth.onvoiceschanged=()=>wlSynth.getVoices()}
+function wlVoice(){
+  const vs=wlSynth.getVoices(), norm=v=>v.lang.replace('_','-').toLowerCase();
+  for(const w of wlH()?['hi-in','hi']:['en-in','en-gb','en']){const v=vs.find(v=>norm(v).startsWith(w));if(v)return v}
+  return null;
+}
+/* returns '' when speech can be used, otherwise a message for the reader */
+function wlNoVoice(){
+  if(!wlSynth||!window.SpeechSynthesisUtterance)return wlH()?'इस ब्राउज़र में आवाज़ नहीं चलती। लिंक को Chrome या Safari में खोलें।':'This browser cannot read aloud. Open the page in Chrome or Safari.';
+  if(wlH()&&wlSynth.getVoices().length&&!wlVoice())return 'इस फ़ोन या कंप्यूटर में हिंदी आवाज़ नहीं है। सेटिंग्स में “Text-to-speech” या “Spoken Content” से हिंदी आवाज़ जोड़ें।';
+  return '';
+}
+function wlSay(text){
+  return new Promise(done=>{
+    if(wlNoVoice())return done();
+    const u=new SpeechSynthesisUtterance(text), v=wlVoice();
+    u.lang=v?v.lang:(wlH()?'hi-IN':'en-IN');if(v)u.voice=v;u.rate=0.88;
+    const end=()=>{clearTimeout(t);done()}, t=setTimeout(end,4000+text.length*130);
+    u.onend=end;u.onerror=end;wlKeep=u;wlSynth.speak(u);
+  });
+}
+function wlStop(){
+  wlRun++;if(wlSynth)wlSynth.cancel();
+  if(wlBtn){wlBtn.innerHTML=wlBtn.dataset.label;wlBtn.classList.remove('on');wlBtn=null}
+  $$('.wl-count').forEach(e=>e.classList.add('hidden'));
+}
+function wlStart(btn){
+  wlStop();wlBtn=btn;btn.dataset.label=btn.innerHTML;btn.innerHTML='⏹ '+wlP('Stop');btn.classList.add('on');
+  return wlRun;
+}
+const wlNote=(btn,t)=>{const el=btn.closest('[data-wlcard]').querySelector('.wl-voice');el.textContent=t};
+function wlText(key){
+  const [kind,id]=key.split(':');
+  if(kind==='ex'){const x=WL_EX.find(e=>e.id===id),h=WL_EX_HI[id],s=wlH()?h:x;
+    return [wlExN(x),...s.steps,wlP('Reps')+': '+(wlFeel()==='stiff'&&WL_GENTLE[id]?WL_GENTLE[id][wlH()?1:0]:s.reps),wlP('Breathing')+': '+s.breath,wlP('Safety warning')+': '+s.safe]}
+  const s=wlRhythm(wlAns,wlLang,wlFeel()).find(m=>m.id===id);
+  return [s.t,s.n,s.d,s.a,s.c.replace('*','')].filter(Boolean);
 }
 function printHTML(html){$('#handout').innerHTML=html;I18N.apply($('#handout'));document.body.classList.add('printing-handout');setTimeout(()=>window.print(),60)}
 window.addEventListener('afterprint',()=>document.body.classList.remove('printing-handout'));
@@ -1560,93 +1840,228 @@ document.addEventListener('click',e=>{
     $$(`[data-act="save"][data-s="${s}"]`).forEach(el=>{el.setAttribute('aria-pressed',String(isSaved(s)));el.textContent=ok?(isSaved(s)?'★ Saved':'☆ Save'):'Storage unavailable'});
     ping('Save entry');
   }
-});
-function drawSaved(){
-  const o=store.get(),list=DB.filter(x=>o[x.s]);
-  $('#savedActions').innerHTML=list.length?`<button class="act-btn" id="svPrint">Print my list</button><button class="act-btn" id="svExport">Export (JSON)</button><button class="act-btn" id="svCheck">Check list against my medicines</button><button class="act-btn" id="svClear">Clear all</button>`:'';
-  $('#savedList').innerHTML=list.length?list.map(x=>`<div class="card p-5"><div class="flex justify-between gap-2 items-start"><div><h3 class="text-2xl font-semibold text-obsidian-900"><a href="#herb/${x.s}" class="hover:underline">${x.n}</a></h3><p class="text-xs italic text-stone-600">${x.lat}</p></div>${evBadge(x.ev)}</div>
-   <label class="text-[11px] font-semibold uppercase tracking-wider text-stone-500 block mt-3 mb-1" for="note-${x.s}">My notes</label><textarea id="note-${x.s}" data-note="${x.s}" rows="3" style="width:100%">${esc(o[x.s].note||'')}</textarea>
-   <div class="mt-2"><button class="act-btn" data-act="save" data-s="${x.s}" aria-pressed="true" id="rm-${x.s}">Remove</button></div></div>`).join(''):`<p class="text-stone-600 col-span-full">${I18N.T('saved.empty')}</p>`;
-  $$('#savedList [data-act="save"]').forEach(b=>{b.textContent='Remove';b.onclick=ev=>{ev.stopPropagation();toggleSave(b.dataset.s);drawSaved()}});
-  $$('#savedList [data-act="save"]').forEach(b=>b.removeAttribute('data-act'));
-  $$('#savedList textarea').forEach(t=>t.oninput=()=>{const o2=store.get();if(o2[t.dataset.note]){o2[t.dataset.note].note=t.value;store.set(o2)}});
-  if(list.length){
-    $('#svPrint').onclick=()=>printHandout(list);
-    $('#svExport').onclick=()=>{const blob=new Blob([JSON.stringify(list.map(x=>({entry:x.n,latin:x.lat,note:o[x.s].note||''})),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-atlas-list.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
-    $('#svCheck').onclick=()=>{chkItems=new Set(list.map(x=>x.s));location.hash='checker'};
-    $('#svClear').onclick=function(){if(this.dataset.armed){store.set({});drawNav();drawSaved()}else{this.dataset.armed='1';this.textContent='Click again to clear everything'}};
+  if(run===wlRun)wlStop();
+}
+
+/* ---------- Slow-tempo counter ---------- */
+const WL_NUM={en:['one','two','three','four','five','six','seven','eight','nine','ten'],hi:['एक','दो','तीन','चार','पाँच','छह','सात','आठ','नौ','दस']};
+/* phases: [English cue, Hindi cue, counts] */
+const WL_TEMPO={
+ sit:{reps:5,ph:[['Slowly rise up','धीरे-धीरे ऊपर उठें',2],['Hold','रुकें',2],['Slowly come down','धीरे-धीरे नीचे आएं',3]]},
+ heel:{reps:8,ph:[['Slowly rise up','धीरे-धीरे ऊपर उठें',2],['Hold','रुकें',2],['Slowly come down','धीरे-धीरे नीचे आएं',3]]},
+ wall:{reps:8,ph:[['Slowly lean towards the wall','धीरे-धीरे दीवार की ओर आएं',2],['Hold','रुकें',2],['Slowly push back','धीरे-धीरे वापस जाएं',3]]},
+ row:{reps:8,ph:[['Slowly draw your elbows back','कोहनियाँ धीरे-धीरे पीछे खींचें',2],['Hold and keep breathing','रुकें, साँस लेते रहें',3],['Slowly release','धीरे-धीरे ढीला छोड़ें',3]]},
+ tree:{reps:4,sides:true,ph:[['Hold the pose and keep breathing','इसी स्थिति में रुकें, साँस लेते रहें',10]]},
+ bridge:{reps:6,ph:[['Slowly rise up','धीरे-धीरे ऊपर उठें',2],['Hold and keep breathing','रुकें, साँस लेते रहें',3],['Slowly come down','धीरे-धीरे नीचे आएं',3]]}
+};
+async function wlCount(btn){
+  if(btn===wlBtn)return wlStop();
+  const run=wlStart(btn), t=WL_TEMPO[btn.dataset.count], x={...t,reps:wlFeel()==='stiff'?Math.ceil(t.reps/2):t.reps}, hi=wlH(), nums=WL_NUM[wlLang];
+  const box=btn.closest('[data-wlcard]').querySelector('.wl-count'), [rep,cue,num]=box.children;
+  box.classList.remove('hidden');wlNote(btn,wlNoVoice());if(wlSynth)wlSynth.resume();
+  const both=async(text,min)=>{await Promise.all([wlSay(text),wlWait(min)])};
+  rep.textContent='';num.textContent='';cue.textContent=hi?'तैयार हो जाएँ':'Get ready';await both(cue.textContent,2000);
+  for(let r=1;r<=x.reps;r++){
+    if(run!==wlRun)return;
+    const side=x.sides?(r%2?(hi?' · पहली तरफ़':' · first side'):(hi?' · दूसरी तरफ़':' · other side')):'';
+    rep.textContent=(hi?`बार ${r} / ${x.reps}`:`Round ${r} of ${x.reps}`)+side;
+    if(x.sides&&r>1){num.textContent='';cue.textContent=hi?'अब तरफ़ बदलें':'Now change sides';await both(cue.textContent,4000)}
+    for(const [en,h,n] of x.ph){
+      if(run!==wlRun)return;
+      cue.textContent=hi?h:en;num.textContent='';await both(cue.textContent,900);
+      for(let i=0;i<n;i++){if(run!==wlRun)return;num.textContent=nums[i];await both(nums[i],1100)}
+    }
   }
 }
 
-/* ============ INTERACTION CHECKER ============ */
-let chkItems=new Set(),chkSel=new Set(),lastCheck=[];
-$('#chkDl').innerHTML=DB.map(x=>`<option value="${x.n}" label="${esc(I18N.entryName(x))}">`).join('');
-const sevOf=(x,cl)=>/\b(avoid|do not|never)\b/i.test(cl)?'avoid':'caution';
-const isDN=x=>/^DO NOT/.test(x.c);
-function checkOne(x,sel){
-  const groups=new Map();
-  const clauses=x.c.split(/(?<=[.;])\s+/).map(c=>c.replace(/[;.]\s*$/,'').trim()).filter(Boolean);
-  clauses.forEach(cl=>sel.forEach(k=>{if(COND[k].re.test(cl)){if(!groups.has(cl))groups.set(cl,[]);groups.get(cl).push(I18N.CL(k))}}));
-  return [...groups].map(([cl,labels])=>({cl,labels,s:sevOf(x,cl)}));
+/* ---------- WhatsApp check-in ---------- */
+function wlCheckinText(){
+  const hi=wlH(), meals=wlDay('nha:wl:done').ids, ex=wlDay('nha:wl:ex').ids, ok=wlValid(wlAns);
+  const date=new Date().toLocaleDateString(hi?'hi-IN':'en-GB',{day:'numeric',month:'long',year:'numeric'});
+  const list=wlToday(ok?wlRoutine(wlAns):WL_EX), did=WL_EX.filter(x=>ex.includes(x.id));
+  const out=[hi?`🌿 आज की मेरी प्रगति (${date})`:`🌿 My progress today (${date})`,''];
+  const f=WL_FEEL.find(x=>x[0]===wlFeel());out.splice(1,0,(hi?'आज की तबीयत: ':'Feeling: ')+f[hi?3:2]);
+  if(ok){const steps=wlRhythm(wlAns,wlLang,wlFeel());
+    out.push(hi?`दिनचर्या: ${steps.length} में से ${steps.filter(s=>meals.includes(s.id)).length} पूरे`:`Daily rhythm: ${steps.filter(s=>meals.includes(s.id)).length} of ${steps.length} done`);
+    steps.forEach(s=>out.push(`${meals.includes(s.id)?'✅':'⬜'} ${s.t} ${s.n}`));out.push('')}
+  const n=list.filter(x=>ex.includes(x.id)).length;
+  out.push(hi?`व्यायाम: ${list.length} में से ${n} पूरे`:`Exercises: ${n} of ${list.length} done`);
+  did.forEach(x=>out.push('✅ '+wlExN(x)));
+  out.push('',hi?'आज कोई दर्द, चक्कर या गिरना? ':'Any pain, dizziness or fall today? ');
+  return out.join('\n');
 }
-function runCheck(){
-  drawCondChips($('#chkChips'),chkSel,runCheck);
-  $('#chkItems').innerHTML=[...chkItems].map(s=>{const x=DB.find(d=>d.s===s);return x?`<button class="pill-btn on" data-rm="${s}" aria-label="Remove ${x.n}">${x.n} ✕</button>`:''}).join('')||'<span class="text-sm text-stone-600">No items chosen: all entries will be scanned.</span>';
-  $$('#chkItems [data-rm]').forEach(b=>b.onclick=()=>{chkItems.delete(b.dataset.rm);runCheck()});
-  const sel=[...chkSel];
-  const pool=chkItems.size?DB.filter(x=>chkItems.has(x.s)):DB;
-  let rows=pool.map(x=>({x,hits:checkOne(x,sel),dn:isDN(x)})).filter(r=>chkItems.size||r.hits.length||r.dn);
-  const rank=r=>(r.dn?3:0)+(r.hits.some(h=>h.s==='avoid')?2:0)+(r.hits.length?1:0);
-  rows.sort((a,b)=>rank(b)-rank(a)||b.hits.length-a.hits.length||a.x.n.localeCompare(b.x.n));
-  lastCheck=rows;
-  const flagged=rows.filter(r=>r.hits.length||r.dn).length;
-  $('#chkSummary').textContent=sel.length||chkItems.size?`${flagged} of ${chkItems.size?rows.length:DB.length}${chkItems.size?' chosen':''} entries carry a caution relevant to your selection${sel.length?'':' (choose medicines or conditions above)'}.`:'Choose medicines or conditions above to begin.';
-  $('#chkNotice').innerHTML=chkSel.has('lact')?'<div class="card p-4 text-sm border-l-4 border-[#b48a4e]">'+I18N.T('chk.lact')+'</div>':'';
-  $('#chkOut').innerHTML=rows.map(({x,hits,dn})=>{
-    const worst=dn?'dn':hits.some(h=>h.s==='avoid')?'avoid':hits.length?'caution':'none';
-    const lbl={dn:'Do not use',avoid:'Avoid',caution:'Caution',none:'No listed match'}[worst];
-    return `<div class="card p-4 ${worst==='none'?'okcard':'flagcard'}"><div class="flex justify-between gap-2 items-start"><h3 class="text-xl font-semibold text-obsidian-900"><a class="hover:underline" href="#herb/${x.s}">${x.n}</a></h3><span class="sev sev-${worst}">${lbl}</span></div>
-     ${dn?`<p class="text-sm mt-2 text-[#7a261b]">${esc(I18N.firstSentence(x))} (listed as never to ingest)</p>`:''}
-     ${hits.length?`<ul class="mt-2 space-y-2 text-sm">${hits.map(h=>`<li><span class="sev sev-${h.s}">${h.s==='avoid'?'Avoid':'Caution'}</span> <b>${h.labels.join(', ')}:</b> ${esc(h.cl)}</li>`).join('')}</ul>`:(worst==='none'?'<p class="text-sm mt-2 text-stone-700">No listed caution matches your selection. This is not a safety clearance.</p>':'')}</div>`}).join('')||'';
-}
-function addChk(){const v=$('#chkIn').value.trim().toLowerCase();const x=I18N.findEntryByName(v);if(x){chkItems.add(x.s);$('#chkIn').value='';runCheck()}else $('#chkIn').setCustomValidity('')}
-$('#chkAdd').onclick=addChk;
-$('#chkIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addChk()}});
-$('#chkIn').addEventListener('change',addChk);
-$('#chkSaved').onclick=()=>{chkItems=new Set(Object.keys(store.get()).filter(s=>DB.some(d=>d.s===s)));runCheck()};
-$('#chkClear').onclick=()=>{chkItems.clear();runCheck()};
-$('#chkPrint').onclick=()=>{
-  const sel=[...chkSel].map(k=>I18N.CL(k)).join('; ')||I18N.T('chk.none');
-  printHTML(`<article class="ho"><h1>Interaction check</h1><p>${I18N.T('chk.picked')} ${sel}</p>${lastCheck.map(({x,hits,dn})=>`<h2>${x.n}${dn?' — do not use':''}</h2>${hits.length?`<ul>${hits.map(h=>`<li><b>${I18N.T(h.s==='avoid'?'chk.avoid':'chk.caution')} (${h.labels.join('; ')}):</b> ${esc(h.cl)}</li>`).join('')}</ul>`:'<p>'+I18N.T('chk.nomatch.p')+'</p>'}`).join('')}<p class="ho-disc">${I18N.T('chk.foot')} ${I18N.T('foot.upd',fmtDate())}</p></article>`);
-};
+const wlCheckinBtn=()=>`<a class="wl-wa wl-big" data-wlcheckin href="https://wa.me/" target="_blank" rel="noopener noreferrer">${wlT("Send Today's Progress on WhatsApp")}</a>`;
 
-/* ============ LEGAL, PLANS, ANALYTICS, PWA ============ */
-function drawLegalEN(){
-  const mail=CFG.CONTACT_EMAIL?`<a class="underline text-sage-700" href="mailto:${CFG.CONTACT_EMAIL}">${CFG.CONTACT_EMAIL}</a>`:'the site operator';
-  const sec=(id,h,body)=>`<div class="card p-7" id="${id}"><h3 class="text-3xl font-bold text-obsidian-900">${h}</h3><div class="mt-3 text-sm text-stone-700 space-y-3 leading-relaxed">${body}</div></div>`;
-  $('#legalBody').innerHTML=
-   sec('lg-terms','Terms of use',`<p>Last updated ${fmtDate()}.</p>
-    <p><b>Educational use only.</b> The Natural Healing Atlas is an educational and historical reference. It is not medical advice, does not diagnose or treat any condition, and creates no clinician–patient relationship. Do not delay or stop medical care because of anything you read here.</p>
-    <p><b>No cure or treatment claims.</b> Nothing on this site states or implies that any food, herb, protocol, fast or product treats, cures or prevents any disease. Where traditions make such claims, they are reported and then assessed against evidence.</p>
-    <p><b>No warranty.</b> Content is provided as is. We aim to be accurate but cannot guarantee that it is complete or current, and you use it at your own risk. To the extent the law allows, the operator is not liable for loss arising from use of the site. Nothing here limits any right you have by law that cannot be limited.</p>
-    <p><b>Content.</b> You may link to the site and print handouts for personal or clinical-education use. Please do not copy the compendium in bulk or republish it as your own.</p>
-    <p><b>Third-party links.</b> External links go to sites we do not control.</p>`)+
-   sec('lg-priv','Privacy policy',`<p>Last updated ${fmtDate()}.</p>
-    <p><b>No accounts.</b> The site does not ask you to register and does not run user accounts.</p>
-    <p><b>Saved list and notes.</b> If you save entries or write notes, they are stored in your browser's local storage on your own device. They are not sent to us. Clearing your browser data deletes them.</p>
-    <p><b>Third-party requests.</b> To display the page, your browser loads fonts from Google Fonts and the Tailwind CSS script from its content delivery network. Those providers can see your IP address and browser details under their own policies. The site's host also keeps ordinary server logs.</p>
-    ${CFG.ANALYTICS_DOMAIN?`<p><b>Analytics.</b> We use Plausible, a cookieless analytics service, to count page views and a few actions (for example printing a handout). It does not use cookies or build profiles of individuals.</p>`:`<p><b>Analytics.</b> No analytics script is currently loaded.</p>`}
-    <p><b>Email sign-up.</b> If you subscribe, we collect your email address, with your consent, only to send site updates. You can unsubscribe at any time. ${CFG.FORM_ENDPOINT?'Sign-ups are processed by the email service configured for the site.':''}</p>
-    <p><b>Your rights.</b> Depending on where you live you may have rights to access, correct or delete personal data. Contact ${mail}.</p>
-    <p><b>Children.</b> The site is not directed at children.</p>`)+
-   sec('lg-claims','Claims review policy',`<ul class="list-disc pl-5 space-y-2">
-     <li>The Atlas does not sell products, supplements or treatments and carries no affiliate links.</li>
-     <li>No entry may state or imply that a food, herb or protocol treats, cures or prevents a disease. Traditional claims are labelled as the tradition's own and set beside modern evidence.</li>
-     <li>Every entry carries an evidence grade (Some support, Limited, Unsupported, Safety concern) assigned by the method on the <a class="underline text-sage-700" href="#sources">Sources page</a>.</li>
-     <li>Safety statements should cite a primary or official source. Where an entry has no entry-specific source yet, the page says so rather than implying one.</li>
-     <li>Each entry shows the date the content was last updated.</li>
-     <li>Dosing is deliberately omitted.</li></ul>`)+
-   sec('lg-corr','Corrections',`<p>If you believe something here is wrong, unsafe or unsupported, please write to ${mail} with the entry name and, if you can, a source. Corrections that affect safety are prioritised.</p>`);
+/* ---------- How are you feeling today ---------- */
+const WL_FEEL=[['good','🌞','Energetic','चुस्त महसूस कर रहे हैं'],['stiff','🌤','Stiff / Tired','अकड़न / थकान'],['unwell','🌧','Dizzy / Unwell','चक्कर / तबीयत ठीक नहीं']];
+const wlFeel=()=>{const f=wlGet('nha:wl:feel',{});return f.date===ymd(new Date())&&f.v?f.v:'good'};
+const wlToday=list=>{const f=wlFeel();return f==='unwell'?[]:f==='stiff'?list.filter(x=>WL_GENTLE[x.id]):list};
+/* gentle choices for a stiff or tired day, with repetitions halved */
+const WL_GENTLE={row:['4–5 gentle squeezes, hold each for 3 seconds.','4–5 बार हल्के से, हर बार 3 सेकंड रुकें।'],bridge:['3–4 small lifts, hold each for 3 seconds.','3–4 बार हल्का उठाएँ, हर बार 3 सेकंड रुकें।']};
+function wlDrawFeel(){
+  const f=wlFeel(),hi=wlH(),P=(e,h)=>wlBi(h,e);
+  const notify='https://wa.me/?text='+encodeURIComponent(hi?'🙏 आज मुझे चक्कर आ रहे हैं या तबीयत ठीक नहीं है, इसलिए मैं आराम कर रहा/रही हूँ। कृपया मुझे फ़ोन करें।':'🙏 I am feeling dizzy or unwell today, so I am resting. Please give me a call.');
+  $('#wlFeel').innerHTML=`<div class="card p-4 sm:p-6"><h2 class="text-2xl font-bold text-obsidian-900">${P('How are you feeling today?','आज आप कैसा महसूस कर रहे हैं?')}</h2>
+   <div class="grid sm:grid-cols-3 gap-3 mt-3" role="group" aria-label="${hi?'आज की तबीयत':'Today’s energy'}">${WL_FEEL.map(([k,i,en,h])=>`<button type="button" class="wl-opt justify-center ${f===k?'wl-picked':''}" aria-pressed="${f===k}" data-feel="${k}"><span aria-hidden="true">${i}</span><span>${P(en,h)}</span></button>`).join('')}</div>
+   ${f==='stiff'?`<div class="wl-anchor !text-base !p-4">${P('Go gently today. Only seated and gentle movements are shown, with repetitions halved. Start with 2 minutes of seated marching, ankle circles and shoulder rolls.','आज धीरे चलें। केवल बैठकर होने वाले और हल्के व्यायाम दिखाए गए हैं, और गिनती आधी कर दी गई है। पहले 2 मिनट बैठे-बैठे कदमताल करें, टखने और कंधे घुमाएँ।')}</div>`:''}
+   ${f==='unwell'?`<div class="mt-4 p-4 rounded-2xl border-2 border-[#a33e30] bg-[#a33e30]/5 text-base" role="alert">
+     <p class="text-xl font-bold text-[#8c2318]">${P('Rest today. No exercises.','आज आराम करें। कोई व्यायाम नहीं।')}</p>
+     <ul class="list-disc pl-5 mt-2 space-y-2"><li>${P('Sit or lie down. Get up slowly, and only with someone or a firm support nearby.','बैठ जाएँ या लेट जाएँ। धीरे-धीरे उठें, और तभी जब कोई पास हो या पक्का सहारा हो।')}</li><li>${P('Take small sips of water, unless your doctor has limited your fluids.','पानी के छोटे-छोटे घूँट लें, बशर्ते डॉक्टर ने पानी कम पीने को न कहा हो।')}</li><li>${P('If you have a machine at home, check blood pressure and, with diabetes, blood sugar.','घर में मशीन हो तो ब्लड प्रेशर जाँचें, और मधुमेह हो तो शुगर भी।')}</li></ul>
+     <p class="mt-3 font-bold text-[#8c2318]">${P('Call emergency services now for chest pain, breathlessness, fainting, a drooping face, a weak arm or leg, trouble speaking, a sudden severe headache or a fall.','सीने में दर्द, साँस फूलना, बेहोशी, चेहरा टेढ़ा होना, हाथ या पैर में कमज़ोरी, बोलने में दिक्कत, अचानक तेज़ सिरदर्द या गिरने पर तुरंत आपातकालीन सेवा को फ़ोन करें।')}</p>
+     <a class="wl-wa wl-big mt-3" target="_blank" rel="noopener noreferrer" href="${notify}">${P('Notify Family on WhatsApp','परिवार को WhatsApp पर बताएँ')}</a></div>`:''}</div>`;
+}
+function wlSetFeel(v){wlStop();wlSet('nha:wl:feel',{date:ymd(new Date()),v});wlLog();wlDrawFeel();wlDrawResult();wlDrawEx();wlDrawWeek();$(`[data-feel="${v}"]`).focus({preventScroll:true})}
+
+/* ---------- Weekly consistency: active days are celebrated, rest days are never marked as missed ---------- */
+function wlLog(){
+  const log=wlGet('nha:wl:log',{}),today=ymd(new Date()),moved=wlGet('nha:wl:moved','')===today;
+  const active=moved||wlDay('nha:wl:ex').ids.length>0||wlDay('nha:wl:done').ids.includes('move');
+  if(active)log[today]='active';else if(wlFeel()!=='good')log[today]='rest';else delete log[today];
+  Object.keys(log).sort().slice(0,-60).forEach(k=>delete log[k]);wlSet('nha:wl:log',log);
+}
+function wlDrawWeek(){
+  const hi=wlH(),log=wlGet('nha:wl:log',{}),now=new Date();
+  const days=[6,5,4,3,2,1,0].map(n=>{const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-n);return {d,s:log[ymd(d)]||'',today:!n}});
+  const n=days.filter(x=>x.s==='active').length;
+  const msg=n===0?(hi?'हर दिन एक नई शुरुआत है। जब मन करे, एक छोटा-सा क़दम बढ़ाएँ।':'Every day is a fresh start. One small movement counts whenever you are ready.'):n<3?(hi?`इस हफ़्ते ${n} सक्रिय दिन। बहुत अच्छी शुरुआत!`:`${n} active day${n>1?'s':''} this week. A lovely start!`):(hi?`इस हफ़्ते ${n} सक्रिय दिन। शाबाश!`:`${n} active days this week. Wonderful!`);
+  const moved=wlGet('nha:wl:moved','')===ymd(now);
+  $('#wlWeek').innerHTML=`<div class="card p-4 sm:p-6"><h2 class="text-2xl font-bold text-obsidian-900">${wlBi('मेरा हफ़्ता','My gentle week')}</h2>
+   <p class="text-base font-semibold text-sage-700 mt-1" aria-live="polite">${msg}</p>
+   <ol class="wl-week mt-3">${days.map(x=>`<li class="${x.s} ${x.today?'today':''}"><span>${x.d.toLocaleDateString(hi?'hi-IN':'en-GB',{weekday:'short'})}</span><b aria-hidden="true">${x.s==='active'?'🌿':x.s==='rest'?'🌙':'·'}</b><span class="sr-only">${x.s==='active'?(hi?'सक्रिय':'active'):x.s==='rest'?(hi?'आराम':'rest'):''}</span></li>`).join('')}</ol>
+   <p class="text-sm text-stone-600 mt-2">${wlBi('🌿 सक्रिय दिन · 🌙 आराम का दिन। आराम भी देखभाल का हिस्सा है।','🌿 active day · 🌙 rest day. Rest is part of looking after yourself.')}</p>
+   ${wlFeel()==='unwell'?'':`<button type="button" class="pill-btn wl-big mt-3 ${moved?'on':''}" aria-pressed="${moved}" id="wlMoved">${moved?'✓ ':''}${hi?'आज मैंने थोड़ी हलचल की':'I moved a little today'}</button>`}</div>`;
+}
+
+/* ---------- Weekly grocery list and night-before prep ---------- */
+function wlGroceries(a){
+  const soft=a.texture==='soft',nv=a.diet==='non-veg',egg=a.diet!=='lacto-veg';
+  /* [id, English, Hindi]; rough amounts for one person for one week */
+  const g=[
+   ['ragi','Ragi (finger millet) flour, 300 g','रागी का आटा, 300 ग्राम'],
+   ['methi','Methi (fenugreek) seeds, 50 g','मेथी दाना, 50 ग्राम'],
+   ['nuts','Almonds (about 30) and walnuts (14)','बादाम (लगभग 30) और अखरोट (14)'],
+   ['til','White til (sesame), 100 g','सफ़ेद तिल, 100 ग्राम'],
+   ['moong','Moong dal, 500 g','मूंग दाल, 500 ग्राम'],
+   !nv&&['dal','Toor or masoor dal, 250 g','तूर या मसूर दाल, 250 ग्राम'],
+   !nv&&['atta','Jowar or multigrain atta, 500 g','ज्वार या मल्टीग्रेन आटा, 500 ग्राम'],
+   ['rice',(nv?'Parboiled rice, 750 g':'Rice for khichdi, 250 g'),(nv?'उसना चावल, 750 ग्राम':'खिचड़ी के लिए चावल, 250 ग्राम')],
+   nv&&['fish','Rohu or mackerel, about 700 g (buy fresh in 2–3 lots)','रोहू या मैकेरल, लगभग 700 ग्राम (2–3 बार में ताज़ा लें)'],
+   egg&&['egg','Eggs, 6–7','अंडे, 6–7'],
+   !egg&&!soft&&['paneer','Paneer, 250 g','पनीर, 250 ग्राम'],
+   ['milk','Milk, 3 litres','दूध, 3 लीटर'],
+   ['dahi','Dahi (curd), 1 kg','दही, 1 किलो'],
+   ['greens','Greens: palak, methi, mustard or amaranth, 1 kg','हरी पत्तेदार सब्ज़ी: पालक, मेथी, सरसों या चौलाई, 1 किलो'],
+   ['veg','Vegetables for khichdi, 1 kg','खिचड़ी के लिए सब्ज़ियाँ, 1 किलो'],
+   soft?['moringa','Drumsticks or moringa for soup','सूप के लिए सहजन (मोरिंगा)']:['makhana','Makhana, 100 g','मखाना, 100 ग्राम'],
+   !soft&&['tulsi','Tulsi and fresh ginger','तुलसी और ताज़ा अदरक'],
+   ['fruit','Ripe bananas (7) or papaya','पके केले (7) या पपीता'],
+   ['coco','Tender coconuts (only if safe for you: see the 11 AM note)','नारियल पानी (केवल अगर आपके लिए सुरक्षित हो: 11 बजे की सावधानी देखें)'],
+   ['spice','Turmeric, cardamom, whole nutmeg, a little cow ghee','हल्दी, इलायची, साबुत जायफल, थोड़ा गाय का घी']
+  ];
+  return g.filter(Boolean);
+}
+const WL_PREP=[
+ ['p1','Soak 1 teaspoon of methi seeds in a covered glass of water.','1 छोटी चम्मच मेथी दाना ढके गिलास में भिगोएँ।'],
+ ['p2','Soak 4 almonds (peel them in the morning).','4 बादाम भिगोएँ (सुबह छिलका उतारें)।'],
+ ['p3','Rinse and soak moong dal for tomorrow’s chilla, khichdi or soup (keep it in the fridge in hot weather).','कल के चीले, खिचड़ी या सूप के लिए मूंग दाल धोकर भिगोएँ (गर्मी में फ्रिज में रखें)।']
+];
+function wlDrawPrep(){
+  const hi=wlH(),open=$('#wlPrep details')?.open,ok=wlValid(wlAns),got=wlGet('nha:wl:shop',[]),night=wlDay('nha:wl:night').ids;
+  const row=(attr,id,en,h,on)=>`<li><label class="wl-opt !min-h-[52px]"><input type="checkbox" ${attr}="${id}" ${on?'checked':''}><span>${wlBi(h,en)}</span></label></li>`;
+  $('#wlPrep').innerHTML=`<details class="card p-4 sm:p-6" ${open?'open':''}><summary class="cursor-pointer text-2xl font-bold text-obsidian-900 serif">🛒 ${hi?'हफ़्ते का राशन और रात की तैयारी':'Weekly groceries & night-before prep'}</summary>
+   <h3 class="text-xl font-bold text-obsidian-900 mt-4">${wlBi('रात की 2 मिनट की तैयारी','Night-before 2-minute prep')}</h3>
+   <ul class="mt-2 space-y-2">${WL_PREP.map(([id,en,h])=>row('data-night',id,en,h,night.includes(id))).join('')}</ul>
+   <h3 class="text-xl font-bold text-obsidian-900 mt-5">${wlBi('इस हफ़्ते की ख़रीदारी','This week’s shopping')}</h3>
+   ${ok?`<p class="text-sm text-stone-600">${wlBi('एक व्यक्ति के लिए अंदाज़न मात्रा। एलर्जी हो या डॉक्टर ने मना किया हो तो वह चीज़ छोड़ दें।','Rough amounts for one person. Leave out anything you are allergic to or told to avoid.')}</p>
+   <ul class="mt-2 grid sm:grid-cols-2 gap-2">${wlGroceries(wlAns).map(([id,en,h])=>row('data-shop',id,en,h,got.includes(id))).join('')}</ul>
+   <button type="button" class="pill-btn wl-big mt-3" id="wlShopClear">${hi?'नया हफ़्ता: निशान हटाएँ':'New week: clear ticks'}</button>`:`<p class="text-base mt-2">${wlBi('अपने भोजन के हिसाब से सूची के लिए पहले पाँच सवालों के जवाब दें।','Answer the five questions to get a list for your diet.')}</p>`}</details>`;
+}
+
+/* ---------- Daily reminders (.ics calendar file) ---------- */
+function wlIcs(){
+  const hi=wlH(),d=new Date(),p=n=>String(n).padStart(2,'0'),day=''+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate());
+  const stamp=d.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',url=location.origin+'/#wellness';
+  const ev=[
+   ['sun','073000',hi?'🌞 सुबह की धूप और मेथी पानी':'🌞 Morning sun & methi water',hi?'थोड़ी धूप लें और भीगी मेथी का पानी पिएँ।':'A little sunlight and your soaked methi water.'],
+   ['move','103000',hi?'🌿 घर पर हड्डियों का व्यायाम':'🌿 Home bone routine',hi?'धीरे-धीरे, सहारे के साथ। चक्कर या तबीयत ठीक न हो तो आज आराम करें।':'Slowly and with support. If dizzy or unwell, rest today.'],
+   ['dinner','193000',hi?'🍲 जल्दी और हल्का रात का भोजन':'🍲 Early, light dinner',hi?'आराम से बैठकर खाएँ।':'Sit comfortably and eat unhurried.']
+  ];
+  const text=s=>s.replace(/\\/g,'\\\\').replace(/([;,])/g,'\\$1');
+  /* calendar lines may be at most 75 bytes; continuation lines start with a space */
+  const fold=line=>{const enc=new TextEncoder();let out='',cur='';for(const ch of line){if(enc.encode(cur+ch).length>73){out+=cur+'\r\n ';cur=''}cur+=ch}return out+cur};
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Natural Healing Atlas//Senior Wellness//EN','CALSCALE:GREGORIAN'];
+  ev.forEach(([id,t,title,desc])=>lines.push('BEGIN:VEVENT',`UID:nha-${id}@natural-healing-atlas.vercel.app`,`DTSTAMP:${stamp}`,`DTSTART:${day}T${t}`,'DURATION:PT15M','RRULE:FREQ=DAILY',`SUMMARY:${text(title)}`,`DESCRIPTION:${text(desc+' '+url)}`,'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${text(title)}`,'TRIGGER:PT0M','END:VALARM','END:VEVENT'));
+  lines.push('END:VCALENDAR');
+  return lines.map(fold).join('\r\n')+'\r\n';
+}
+function wlReminders(){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([wlIcs()],{type:'text/calendar;charset=utf-8'}));a.download='daily-wellness-reminders.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+  $('#wlShare').innerHTML=`<p class="text-base font-semibold text-sage-700">${wlBi('रिमाइंडर फ़ाइल डाउनलोड हो गई। उसे खोलें और “Add All” या “कैलेंडर में जोड़ें” चुनें: 7:30 सुबह, 10:30 सुबह और 7:30 शाम।','Reminder file downloaded. Open it and choose “Add All” or “Add to calendar”: 7:30 AM, 10:30 AM and 7:30 PM.')}</p><p class="text-sm text-stone-600">${wlBi('यह कैलेंडर सूचना है, घड़ी का अलार्म नहीं। कुछ Android फ़ोन पर फ़ाइल न खुले तो Google Calendar को कंप्यूटर पर खोलकर इंपोर्ट करें।','These are calendar notifications, not clock alarms. If an Android phone cannot open the file, import it into Google Calendar from a computer.')}</p>`;
+}
+
+/* ---------- Add to home screen ---------- */
+let wlPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();wlPrompt=e;if(typeof wlDrawInstall==='function')wlDrawInstall()});
+function wlDrawInstall(){
+  const box=$('#wlInstall'),installed=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  if(installed||wlGet('nha:wl:noinstall',false)){box.innerHTML='';return}
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const how=wlPrompt?'':ios?wlBi('iPhone/iPad: Safari में Share बटन (⬆) दबाएँ, फिर “Add to Home Screen” चुनें। ऐप के अंदर पाँच सवालों के जवाब शायद एक बार फिर देने पड़ें।','iPhone/iPad: in Safari tap Share (⬆), then “Add to Home Screen”. You may need to answer the five questions once more inside the app.'):wlBi('Android: Chrome में ⋮ मेन्यू दबाएँ, फिर “Add to Home screen” या “Install app” चुनें।','Android: in Chrome tap the ⋮ menu, then “Add to Home screen” or “Install app”.');
+  box.innerHTML=`<div class="card p-4 mt-4 flex flex-wrap items-center gap-3 border-l-8 border-sage-700"><span class="text-3xl" aria-hidden="true">📲</span><div class="grow min-w-[12rem]"><p class="font-bold text-obsidian-900 text-base">${wlBi('इसे ऐप की तरह फ़ोन की होम स्क्रीन पर रखें','Keep this on your home screen like an app')}</p><p class="text-sm text-stone-700">${how}</p></div>${wlPrompt?`<button type="button" class="pill-btn on wl-big" id="wlInstallBtn">${wlH()?'इंस्टॉल करें':'Install'}</button>`:''}<button type="button" class="pill-btn wl-big" id="wlInstallNo">${wlH()?'बंद करें':'Dismiss'}</button></div>`;
+}
+
+/* ---------- Drawing ---------- */
+const wlDay=k=>{const d=wlGet(k,{}),today=ymd(new Date());return d.date===today?d:{date:today,ids:[]}};
+function wlTick(k,id,on){const d=wlDay(k);d.ids=d.ids.filter(i=>i!==id);if(on)d.ids.push(id);wlSet(k,d)}
+function wlDrawForm(){
+  const picked=Object.fromEntries(new FormData($('#wlForm')));
+  $('#wlForm').innerHTML=WL_Q.map(([k,q,o])=>`<fieldset><legend class="serif text-2xl font-semibold text-obsidian-900 mb-2">${wlT(q)}</legend><div class="grid gap-3 ${o.length===3?'sm:grid-cols-3':'sm:grid-cols-2'}">${o.map(([v,l])=>`<label class="wl-opt"><input type="radio" name="wl_${k}" value="${v}" ${(picked['wl_'+k]||wlAns[k])===v?'checked':''}>${wlT(l)}</label>`).join('')}</div></fieldset>`).join('')+`<button type="submit" class="pill-btn on wl-big w-full sm:w-auto !px-10">${wlT('Make my daily rhythm')}</button>`;
+}
+const wlBadge=()=>wlAns.spine==='yes'?`<span class="inline-block px-3 py-1 rounded-full bg-[#8c2318] text-white text-sm font-bold">🛡 ${wlT('Spine-Safe Filter Active')}</span>`:'';
+const wlListen=key=>`<button type="button" class="pill-btn wl-big" data-say="${key}">🔊 ${wlP('Listen')}</button>`;
+function wlDrawResult(){
+  const box=$('#wlResult'), top=`<div class="flex flex-wrap gap-3 mt-4">${wlCheckinBtn()}</div>`;
+  if(!wlValid(wlAns)){box.innerHTML='';$('#wlPrint').innerHTML='';return}
+  const a=wlAns,hi=wlH(),feel=wlFeel(),en=wlRhythm(a,'en',feel),steps=wlRhythm(a,wlLang,feel),done=wlDay('nha:wl:done'),wEn=wlRhythm(a),wk=wlRhythm(a,wlLang);
+  const label=WL_Q.map(([k,,o])=>{const l=o.find(x=>x[0]===a[k])[1];return k==='spine'?wlP('Back history')+': '+wlP(l):wlP(l)});
+  const warn='Forward-bending poses (Paschimottanasana, Uttanasana, toe touches), sit-ups, deep twists and the Pelvic Bridge are left out. Please get your doctor or physiotherapist’s clearance before starting. New or sudden back pain needs prompt medical review.';
+  box.innerHTML=`<div class="card p-5 sm:p-8">
+   <h2 class="text-3xl font-bold text-obsidian-900" tabindex="-1" id="wlResultH">${wlT('Your daily rhythm')}</h2><p class="mt-2">${label.map(l=>`<span class="tag">${l}</span>`).join('')} ${wlBadge()}</p>
+   ${a.spine==='yes'?`<div class="mt-4 p-4 rounded-xl border-l-8 border-[#a33e30] bg-[#a33e30]/5 text-base">${wlT(warn)}</div>`:''}
+   ${a.texture==='soft'?`<p class="mt-3 text-sm text-stone-700">${wlT('Coughing or choking when you swallow is not just a chewing problem: please see a doctor for a swallowing assessment.')}</p>`:''}
+   <p class="mt-4 text-base font-semibold text-obsidian-900" id="wlProg" aria-live="polite"></p>
+   <ol class="mt-3 space-y-3">${steps.map((s,i)=>{const on=done.ids.includes(s.id),e=en[i];return `<li class="p-4 rounded-2xl border-2 border-stone-200 bg-white ${on?'wl-done':''}" data-wlcard><label class="flex items-start gap-4 cursor-pointer"><input type="checkbox" class="mt-1 !w-7 !h-7" data-wl="${s.id}" ${on?'checked':''}><span class="block"><span class="block text-sm font-bold text-champagne-600">${s.t}</span><span class="serif block text-2xl font-semibold text-obsidian-900">${wlBi(s.n,e.n)}</span><span class="block text-base text-stone-800 mt-1">${wlBi(s.d,e.d)}</span><span class="wl-anchor"><b>🌿 ${wlP('Nature & Lifestyle Anchor')}:</b> ${wlBi(s.a,e.a)}</span>${s.c?`<span class="block text-sm text-[#8c2318] mt-2">⚠ ${wlBi(s.c,e.c)}</span>`:''}</span></label><div class="mt-3 sm:pl-11">${wlListen('meal:'+s.id)}<p class="wl-voice text-sm text-[#8c2318] mt-1" role="status"></p></div></li>`}).join('')}</ol>
+   ${top}
+   <p class="text-sm text-stone-600 mt-4">${wlT('Times are a guide. Calcium or vitamin D tablets, and any change to medicines, are decisions for your doctor.')}</p></div>`;
+  wlProgress();
+  const days=hi?['सोम','मंगल','बुध','गुरु','शुक्र','शनि','रवि']:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const P=(h,e)=>hi?h:e;
+  $('#wlPrint').className=hi?'wl-print-hi':'';
+  $('#wlPrint').innerHTML=`<h1>${P('मेरा साप्ताहिक सेहत चार्ट','My Weekly Wellness Chart')}</h1><p>${P('सप्ताह शुरू','Week starting')}: ______________</p><table><thead><tr><th>${P('समय और भोजन या काम','Time and meal or activity')}</th>${days.map(d=>`<th>${d}</th>`).join('')}</tr></thead><tbody>${wk.map((s,i)=>`<tr><th><b>${s.t}</b> <span style="font-weight:400">${s.s}</span>${hi?`<small lang="en">${wEn[i].s}</small>`:''}</th>${'<td>☐</td>'.repeat(7)}</tr>`).join('')}</tbody></table><h2>${P('मेरे व्यायाम','My exercises')}</h2><ul>${wlRoutine(a).map(x=>`<li>☐ <b>${wlExN(x).replace(/ \(.*\)/,'')}</b>${hi?` (${x.n.replace(/ \(.*\)/,'')})`:''}: ${hi?WL_EX_HI[x.id].reps:x.reps}</li>`).join('')}</ul><p><b>${P('रुकें और मदद बुलाएँ:','Stop and call for help:')}</b> ${P('सीने में दर्द, साँस फूलना, बेहोशी, अचानक तेज़ कमर दर्द, पैर में नई कमज़ोरी, या ऐसा गिरना कि उठ न पाएँ।','chest pain, breathlessness, fainting, sudden severe back pain, new leg weakness, or a fall you cannot get up from.')}${a.spine==='yes'?` <b>${P('आगे झुकना, सिट-अप या ब्रिज नहीं।','No forward bending, sit-ups or bridge.')}</b>`:''}</p><p>${P('*गुर्दे की बीमारी हो या ACE इनहिबिटर, ARB या स्पिरोनोलैक्टोन लेते हों तो डॉक्टर की सहमति के बिना नारियल पानी नहीं। यह जानकारी है, चिकित्सा सलाह नहीं।','*No coconut water with kidney disease or ACE inhibitor, ARB or spironolactone unless your doctor agrees. Education, not medical advice.')}</p>
+  <div class="wl-sos"><b>${P('ज़रूरी स्वास्थ्य और आपातकालीन जानकारी','Quick Health & Emergency Info')}</b>${hi?' <span lang="en">/ Quick Health &amp; Emergency Info</span>':''}
+  <p>${P('योजना से','From the plan')}: ${label.join(' · ')}</p>
+  <div class="wl-sosgrid">${[['नाम और उम्र','Name & age'],['ब्लड ग्रुप','Blood group'],['बीमारियाँ','Medical conditions'],['एलर्जी','Allergies'],['दवाएँ और मात्रा','Medicines & doses'],['खून पतला करने की दवा / इंसुलिन','Blood thinner / insulin'],['परिवार का संपर्क और फ़ोन','Family contact & phone'],['डॉक्टर और फ़ोन','Doctor & phone'],['अस्पताल','Preferred hospital'],['एम्बुलेंस नंबर','Ambulance number']].map(([h,e])=>`<span>${hi?h+' / '+e:e}:</span>`).join('')}</div></div>`;
+}
+function wlProgress(){const el=$('#wlProg');if(el){const all=$$('#wlResult [data-wl]'),n=all.filter(c=>c.checked).length;el.textContent=wlH()?`आज ${all.length} में से ${n} पूरे`:`${n} of ${all.length} done today`}}
+function wlDrawEx(){
+  const chips=(id,list,cur,attr)=>$(id).innerHTML=list.map(([k,l])=>`<button type="button" class="pill-btn wl-big ${cur===k?'on':''}" aria-pressed="${cur===k}" ${attr}="${k}">${wlT(l)}</button>`).join('');
+  chips('#wlFilterLevel',WL_LEVELS,wlLv,'data-wllv');chips('#wlFilterArea',WL_AREAS,wlArea,'data-wlarea');
+  const hide=wlAns.spine==='yes',done=wlDay('nha:wl:ex'),hi=wlH();
+  const feel=wlFeel(),list=wlToday(WL_EX.filter(x=>(wlLv==='all'||x.lv.includes(wlLv))&&(wlArea==='all'||x.area===wlArea)&&!(hide&&(x.spine||x.forwardBend))));
+  ['#wlFilterLevel','#wlFilterArea','#wlExCount'].forEach(i=>$(i).classList.toggle('hidden',feel==='unwell'));
+  $('#wlExCount').innerHTML=`${hi?`${list.length} व्यायाम`:`${list.length} exercise${list.length===1?'':'s'}`} ${wlBadge()}`;
+  $('#wlExGrid').innerHTML=list.map(x=>{const on=done.ids.includes(x.id),s={...(hi?WL_EX_HI[x.id]:x)},reps=feel==='stiff'?WL_GENTLE[x.id]:null,repEn=reps?reps[0]:x.reps;if(reps)s.reps=reps[hi?1:0];return `<article class="card overflow-hidden flex flex-col ${on?'wl-done':''}" data-wlcard>
+   <div class="wl-frame"><img src="images/wellness/${x.file}.webp" alt="${x.alt}" width="800" height="600" loading="lazy" decoding="async" onerror="this.remove()"></div>
+   <div class="p-5 flex flex-col grow"><h3 class="text-2xl font-bold text-obsidian-900">${wlBi(s.n,x.n)}</h3>${hi?'':`<p class="text-base font-semibold text-sage-700" lang="hi-Latn">${x.hi}</p>`}<p class="mt-1">${s.pills.map(t=>`<span class="tag">${t}</span>`).join('')}</p>
+    <div class="flex flex-wrap gap-2 mt-3">${wlListen('ex:'+x.id)}<button type="button" class="pill-btn wl-big" data-count="${x.id}">▶ ${wlP('Slow count')}</button></div>
+    <p class="wl-voice text-sm text-[#8c2318] mt-1" role="status"></p>
+    <div class="wl-count hidden" aria-live="off"><p></p><p></p><p></p></div>
+    <ol class="list-decimal pl-5 mt-3 text-base space-y-2">${s.steps.map((t,i)=>`<li>${wlBi(t,x.steps[i])}</li>`).join('')}</ol><p class="text-sm mt-2"><b>${wlP('Reps')}:</b> ${wlBi(s.reps,repEn)}</p><p class="text-sm mt-1"><b>${wlP('Breathing')}:</b> ${wlBi(s.breath,x.breath)}</p>
+    <div class="mt-auto"><span class="wl-safe"><b>⚠ ${wlP('Safety warning')}:</b> ${wlBi(s.safe,x.safe)}</span><label class="wl-opt mt-3"><input type="checkbox" data-wlex="${x.id}" ${on?'checked':''}>${wlT('Mark Done')}</label></div></div></article>`}).join('')||`<p class="text-base text-stone-600 sm:col-span-2">${feel==='unwell'?wlBi('आज व्यायाम छिपाए गए हैं। आराम करें; कल फिर देखेंगे।','Exercises are hidden today. Rest, and we will try again another day.'):wlT('No exercises match these filters.')}</p>`;
+  $('#wlCheckin').innerHTML=wlCheckinBtn();
+}
+function wlDrawTeam(){
+  $('#wlTeam').innerHTML=WL_TEAM.map(([i,t,l],n)=>{const h=WL_TEAM_HI[n];return `<article class="card p-5"><div class="w-14 h-14 rounded-full bg-sage-100 flex items-center justify-center text-2xl" aria-hidden="true">${i}</div><h3 class="text-xl font-bold text-obsidian-900 mt-3">${wlBi(h[0],t)}</h3><ul class="list-disc pl-5 mt-2 text-sm text-stone-700 space-y-1">${l.map((x,j)=>`<li>${wlBi(h[1][j],x)}</li>`).join('')}</ul></article>`}).join('');
 }
 function drawLegal(){
   drawLegalEN();
@@ -1656,36 +2071,64 @@ function drawLegal(){
   const sec=(id,h,body)=>`<div class="card p-7" id="${id}"><h3 class="text-3xl font-bold text-obsidian-900">${h}</h3><div class="mt-3 text-sm text-stone-700 space-y-3 leading-relaxed">${body}</div></div>`;
   $('#legalBody').innerHTML=sec('lg-terms',I18N.T('legal.terms'),L.terms)+sec('lg-priv',I18N.T('legal.priv'),L.priv)+sec('lg-claims',I18N.T('legal.claims'),L.claims)+sec('lg-corr',I18N.T('legal.corr'),L.corr);
 }
-drawLegal();
-$('#footUpdated').textContent='Content last updated '+fmtDate()+'.';
-if(CFG.CHECKOUT_URL)$('#checkoutSlot').innerHTML=`<a class="act-btn" href="${CFG.CHECKOUT_URL}" rel="noopener">Subscribe</a>`;
-else $('#checkoutSlot').innerHTML='<p class="text-xs text-stone-600">Not on sale yet. Join the update list below to hear when it opens.</p>';
-$('#sub').onsubmit=async e=>{
-  e.preventDefault();const em=$('#subEmail').value.trim(),msg=$('#subMsg');
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg.textContent='Please enter a valid email address.';return}
-  if(!$('#subOk').checked){msg.textContent='Please tick the consent box first.';return}
-  if(CFG.FORM_ENDPOINT){
-    try{const r=await fetch(CFG.FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({email:em,source:'atlas-plans'})});msg.textContent=r.ok?'Thanks, you are on the list.':'Sorry, that did not go through. Please try again later.'}
-    catch(_){msg.textContent='Network error. Please try again.'}
-  } else if(CFG.CONTACT_EMAIL){
-    location.href='mailto:'+CFG.CONTACT_EMAIL+'?subject='+encodeURIComponent('Atlas updates')+'&body='+encodeURIComponent('Please add '+em+' to the update list.');
-  } else msg.textContent='Sign-up is not switched on yet.';
-};
-if(CFG.ANALYTICS_DOMAIN){const sc=document.createElement('script');sc.defer=true;sc.dataset.domain=CFG.ANALYTICS_DOMAIN;sc.src='https://plausible.io/js/script.js';document.head.appendChild(sc)}
-$$('#view-database label').forEach(l=>{const c=l.nextElementSibling;if(c&&c.id)l.htmlFor=c.id});
-$('#q').setAttribute('aria-label','Search the database');
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+function wlAll(){wlStop();wlDrawPage();wlDrawForm();wlDrawFeel();wlDrawResult();wlDrawEx();wlDrawWeek();wlDrawPrep();wlDrawInstall();wlDrawTeam();$('#wlShare').innerHTML='';$('#wlErr').textContent=''}
+function wlSetLang(l){wlLang=l==='hi'?'hi':'en';wlSet('nha:wl:lang',wlLang);wlAll()}
 
-drawApo();initSim();drawSources();setLens('both');route();
-function onLang(){
-  drawNav();drawDB();drawLegal();
-  $('#chkDl').innerHTML=DB.map(x=>`<option value="${x.n}" label="${esc(I18N.entryName(x))}">`).join('');
-  $('#footUpdated').textContent='Content last updated '+fmtDate()+'.';
-  const h=location.hash.slice(1);
-  if(h.startsWith('herb/'))drawEntry(h.slice(5));
-  if(h==='saved')drawSaved();
-  if(h==='checker')runCheck(); else drawCondChips($('#chkChips'),chkSel,runCheck);
+const wlMsg=t=>{$('#wlShare').innerHTML=`<p class="text-base font-semibold text-[#8c2318]">${wlT(t)}</p>`};
+async function wlShare(){
+  if(!wlValid(wlAns)){wlMsg('Answer the five questions first, then share.');return}
+  const url=wlLink();let copied=false;try{await navigator.clipboard.writeText(url);copied=true}catch(e){}
+  $('#wlShare').innerHTML=`<p class="text-base font-semibold text-sage-700">${wlP(copied?'Link copied.':'Copy this link:')} ${wlP('It contains the five answers, including health details, so send it only to family.')}</p><div class="flex flex-wrap gap-2 mt-2"><input readonly aria-label="Plan link" value="${esc(url)}" class="!w-full sm:!w-auto sm:grow"><a class="pill-btn on wl-big" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=${encodeURIComponent(wlP('Your daily wellness plan')+': '+url)}">${wlP('Send on WhatsApp')}</a></div>`;
 }
+function wlPrint(){if(!wlValid(wlAns)){wlMsg('Answer the five questions first, then print.');return}wlStop();document.body.classList.add('printing-fridge');window.print()}
+$('#wlForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),a={};WL_Q.forEach(([k])=>a[k]=f.get('wl_'+k));
+  if(!wlValid(a)){$('#wlErr').textContent=wlP('Please answer all five questions.');return}
+  wlStop();$('#wlErr').textContent='';$('#wlShare').innerHTML='';wlAns=a;wlSet('nha:wl:ans',a);wlSet('nha:wl:done',{date:ymd(new Date()),ids:[]});wlLv=a.mobility;wlArea='all';
+  if(location.search||location.hash.startsWith('#wellness?'))history.replaceState(null,'',location.pathname+'#wellness');
+  wlLog();wlDrawResult();wlDrawEx();wlDrawWeek();wlDrawPrep();$('#wlFeel').scrollIntoView({behavior:'smooth'});$('#wlResultH').focus({preventScroll:true})});
+$('#view-wellness').addEventListener('click',e=>{
+  const q=s=>e.target.closest(s);
+  const l=q('[data-wllv]'),r=q('[data-wlarea]'),f=q('.wl-fs [data-fs]'),say=q('[data-say]'),count=q('[data-count]'),wa=q('[data-wlcheckin]'),lang=q('[data-lang]');
+  if(l){wlStop();wlLv=l.dataset.wllv;wlDrawEx();$(`[data-wllv="${wlLv}"]`).focus()}
+  if(r){wlStop();wlArea=r.dataset.wlarea;wlDrawEx();$(`[data-wlarea="${wlArea}"]`).focus()}
+  if(f)setFS(+f.dataset.fs);
+  if(lang)wlSetLang(lang.dataset.lang);
+  if(say)wlRead(say);
+  if(count)wlCount(count);
+  if(wa)wa.href='https://wa.me/?text='+encodeURIComponent(wlCheckinText());
+  if(q('#wlShareBtn'))wlShare();
+  if(q('#wlPrintTop'))wlPrint();
+  if(q('#wlIcsBtn'))wlReminders();
+  const feel=q('[data-feel]');if(feel)wlSetFeel(feel.dataset.feel);
+  if(q('#wlMoved')){const today=ymd(new Date());wlSet('nha:wl:moved',wlGet('nha:wl:moved','')===today?'':today);wlLog();wlDrawWeek();$('#wlMoved').focus({preventScroll:true})}
+  if(q('#wlShopClear')){wlSet('nha:wl:shop',[]);wlDrawPrep()}
+  if(q('#wlInstallNo')){wlSet('nha:wl:noinstall',true);wlDrawInstall()}
+  if(q('#wlInstallBtn')&&wlPrompt){wlPrompt.prompt();wlPrompt=null;wlDrawInstall()}
+});
+$('#view-wellness').addEventListener('change',e=>{
+  const c=e.target.closest('[data-wl]'),x=e.target.closest('[data-wlex]');
+  if(c){wlTick('nha:wl:done',c.dataset.wl,c.checked);c.closest('[data-wlcard]').classList.toggle('wl-done',c.checked);wlProgress();wlLog();wlDrawWeek()}
+  if(x){wlTick('nha:wl:ex',x.dataset.wlex,x.checked);x.closest('article').classList.toggle('wl-done',x.checked);wlLog();wlDrawWeek()}
+  const shop=e.target.closest('[data-shop]'),night=e.target.closest('[data-night]');
+  if(shop){const g=wlGet('nha:wl:shop',[]).filter(i=>i!==shop.dataset.shop);if(shop.checked)g.push(shop.dataset.shop);wlSet('nha:wl:shop',g)}
+  if(night)wlTick('nha:wl:night',night.dataset.night,night.checked);
+});
+window.addEventListener('afterprint',()=>document.body.classList.remove('printing-fridge'));
+window.addEventListener('hashchange',()=>{wlStop();if(location.hash.startsWith('#wellness?')&&wlFromURL())wlAll()});
+window.addEventListener('pagehide',wlStop);
+$$('#langBar button').forEach(b=>b.onclick=()=>wlSetLang(b.dataset.lang));
+function setFS(n){document.documentElement.dataset.fs=n;$$('#fsBar button,.wl-fs button[data-fs]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fs===String(n)));wlSet('nha:fs',n)}
+$$('#fsBar button').forEach(b=>b.onclick=()=>setFS(+b.dataset.fs));
+setFS([0,1,2].includes(wlGet('nha:fs',0))?wlGet('nha:fs',0):0);
+
+wlFromURL();wlAll();
+if(new URLSearchParams(location.search).has('mobility')&&!location.hash)history.replaceState(null,'',location.pathname+location.search+'#wellness');
+drawApo();initSim();drawSources();
+function onLang(l){
+  drawCond();drawDB();
+  if(l==='hi'||l==='en'){try{wlSetLang(l)}catch(e){}}
+}
+$('#view-sources').lastElementChild.querySelector('ul')?.insertAdjacentHTML('beforeend','<li>Senior Wellness exercise pictures: AI-generated illustrations (Google Gemini), provided by the site author. They show the general idea; follow the written steps and safety notes.</li>');setLens('both');route();
 I18N.boot({DB,PR,COND,RISKS,onLang});
 onLang();
 </script>
