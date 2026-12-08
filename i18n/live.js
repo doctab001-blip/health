@@ -1,5 +1,6 @@
 window.I18N_SKIP='#view-wellness,#wlPrint,#fsBar,#langBar';
-window.I18N_NOTES=[['sources','src.note']];
+window.I18N_SKIP_UR='#fsBar,#langBar';
+window.I18N_NOTES=[];
 (function(){
  var UI=window.UI=window.UI||{};
  UI.en=UI.en||{};UI.hi=UI.hi||{};UI.ur=UI.ur||{};

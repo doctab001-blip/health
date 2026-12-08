@@ -458,9 +458,11 @@ tailwind.config = {
   [dir="rtl"] input[type="email"]{text-align:left;direction:ltr}
 
   [dir="rtl"] .skip{left:auto;right:-999px}[dir="rtl"] .skip:focus{right:12px;left:auto}
-  html[dir="rtl"] #view-wellness,html[dir="rtl"] #wellness-planner,html[dir="rtl"] #fsBar,html[dir="rtl"] .fsd{direction:ltr;text-align:left}
-  html[lang="ur"] #view-wellness,html[lang="ur"] #view-wellness *,html[lang="ur"] #langBar *,html[lang="ur"] #fsBar *{font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:inherit}
-  html[lang="ur"] #view-wellness h1,html[lang="ur"] #view-wellness h2,html[lang="ur"] #view-wellness h3{font-family:"Playfair Display",serif}
+  html[dir="rtl"] #fsBar,html[dir="rtl"] .fsd{direction:ltr;text-align:left}
+  html[lang="ur"] #langBar *,html[lang="ur"] #fsBar *{font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:inherit}
+  html[lang="ur"] #view-wellness :is(p,li,span,button,label,strong,a,summary,th,td,div),html[lang="ur"] #wlPrint *{line-height:2.1}
+  html[lang="ur"] #view-wellness :is(h1,h2,h3,h4){line-height:1.9;letter-spacing:0}
+  html[lang="ur"] .hd-name{line-height:2;overflow:visible;display:block;white-space:nowrap}
   html[lang="hi"] #view-wellness:lang(en),html[lang="hi"] #view-wellness:lang(en) *{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
 
   /* ===== RESPONSIVE HEADER: phone <768, tablet 768–1023, desktop 1024+ ===== */
@@ -1163,6 +1165,10 @@ tailwind.config = {
 <script src="i18n/full-meals3.js"></script>
 <script src="i18n/full-meals4.js"></script>
 <script src="i18n/full-herbp.js"></script>
+<script src="i18n/full-wl1.js"></script>
+<script src="i18n/full-wl2.js"></script>
+<script src="i18n/full-wl3.js"></script>
+<script src="i18n/full-srcx.js"></script>
 <script src="i18n/core.js"></script>
 <script>
 /* ============ DATA ============ */
@@ -3753,12 +3759,17 @@ function wlDrawEx(){
 function wlDrawTeam(){
   $('#wlTeam').innerHTML=WL_TEAM.map(([i,t,l],n)=>{const h=WL_TEAM_HI[n];return `<article class="card p-5"><div class="w-14 h-14 rounded-full bg-sage-100 flex items-center justify-center text-2xl" aria-hidden="true">${i}</div><h3 class="text-xl font-bold text-obsidian-900 mt-3">${wlBi(h[0],t)}</h3><ul class="list-disc pl-5 mt-2 text-sm text-stone-700 space-y-1">${l.map((x,j)=>`<li>${wlBi(h[1][j],x)}</li>`).join('')}</ul></article>`}).join('');
 }
+/* Hidden labels (screen readers) on areas the translator skips in Hindi. */
+const WL_ATTR_HI={'Text size':'अक्षर का आकार','Normal text size':'सामान्य अक्षर','Large text size':'बड़े अक्षर','Extra large text size':'बहुत बड़े अक्षर','Text size on this page':'इस पन्ने के अक्षर का आकार','Language':'भाषा','Hindi voice':'हिंदी आवाज़','Filter by mobility level':'चलने-फिरने के स्तर से छाँटें','Filter by body area':'शरीर के हिस्से से छाँटें',
+'Illustration of an older woman rising from a wooden chair with her arms forward':'चित्र: बुज़ुर्ग महिला बाँहें आगे करके लकड़ी की कुर्सी से उठ रही हैं','Illustration of an older man holding a counter and rising onto his toes':'चित्र: बुज़ुर्ग पुरुष काउंटर पकड़कर पंजों पर उठ रहे हैं','Illustration of an older woman with both hands on a wall doing a push-up':'चित्र: बुज़ुर्ग महिला दोनों हाथ दीवार पर रखकर पुश-अप कर रही हैं','Illustration of an older man seated upright, pulling a towel taut':'चित्र: बुज़ुर्ग पुरुष सीधे बैठकर तौलिया तान रहे हैं','Illustration of an older woman with one hand on the wall and one foot resting low on the other leg':'चित्र: बुज़ुर्ग महिला एक हाथ दीवार पर और एक पैर दूसरी टाँग पर नीचे टिकाए हुए','Illustration of an older man lying on a mat with knees bent and hips lifted':'चित्र: बुज़ुर्ग पुरुष चटाई पर लेटे, घुटने मोड़े और कूल्हे उठाए हुए'};
+function wlAttrs(){const ur=window.I18N&&I18N.lang==='ur';$$('#view-wellness [alt],#view-wellness [aria-label],#fsBar,#fsBar [aria-label]').forEach(el=>['alt','aria-label'].forEach(k=>{const v=el.getAttribute(k);if(v==null)return;const key='en'+(k==='alt'?'Alt':'Aria'),en=el.dataset[key]??=v;el.setAttribute(k,ur?I18N.has(en)||en:wlH()?WL_ATTR_HI[en]||en:en)}))}
 function wlDrawPage(){
   $$('#view-wellness [data-t]').forEach(el=>{el.dataset.en??=el.innerHTML;const hi=WL_PAGE_HI[el.dataset.t];el.innerHTML=wlBi(hi,el.dataset.en)});
-  $('#view-wellness').lang=wlLang;
+  $('#view-wellness').lang=window.I18N&&I18N.lang==='ur'?'ur':wlLang;
   $$('.wl-lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===wlLang));
 }
-function wlAll(){wlStop();wlVoiceBar();wlDrawPage();wlDrawForm();wlDrawFeel();wlDrawResult();wlDrawEx();wlDrawWeek();wlDrawPrep();wlDrawInstall();wlDrawTeam();$('#wlShare').innerHTML='';$('#wlErr').textContent=''}
+function wlAll(){wlStop();wlVoiceBar();wlDrawPage();wlDrawForm();wlDrawFeel();wlDrawResult();wlDrawEx();wlDrawWeek();wlDrawPrep();wlDrawInstall();wlDrawTeam();$('#wlShare').innerHTML='';$('#wlErr').textContent='';wlAttrs()}
+function wlPickLang(l){window.I18N&&I18N.lang==='ur'?I18N.setLang(l):wlSetLang(l)} /* leaving Urdu switches the whole site */
 function wlSetLang(l){wlLang=l==='hi'?'hi':'en';wlSet('nha:wl:lang',wlLang);wlAll()}
 
 const wlMsg=t=>{$('#wlShare').innerHTML=`<p class="text-base font-semibold text-[#8c2318]">${wlT(t)}</p>`};
@@ -3779,7 +3790,7 @@ $('#view-wellness').addEventListener('click',e=>{
   if(l){wlStop();wlLv=l.dataset.wllv;wlDrawEx();$(`[data-wllv="${wlLv}"]`).focus()}
   if(r){wlStop();wlArea=r.dataset.wlarea;wlDrawEx();$(`[data-wlarea="${wlArea}"]`).focus()}
   if(f)setFS(+f.dataset.fs);
-  if(lang)wlSetLang(lang.dataset.lang);
+  if(lang)wlPickLang(lang.dataset.lang);
   const gender=q('[data-gender]');if(gender)wlSetGender(gender.dataset.gender);
   if(say)wlRead(say);
   if(count)wlCount(count);
@@ -3804,7 +3815,7 @@ $('#view-wellness').addEventListener('change',e=>{
 window.addEventListener('afterprint',()=>document.body.classList.remove('printing-fridge'));
 window.addEventListener('hashchange',()=>{wlStop();if(location.hash.startsWith('#wellness?')&&wlFromURL())wlAll()});
 window.addEventListener('pagehide',wlStop);
-$$('#langBar button').forEach(b=>b.onclick=()=>wlSetLang(b.dataset.lang));
+$$('#langBar button').forEach(b=>b.onclick=()=>wlPickLang(b.dataset.lang));
 function setFS(n){document.documentElement.dataset.fs=n;$$('#fsBar button,.fsd button,.wl-fs button[data-fs]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fs===String(n)));wlSet('nha:fs',n)}
 $$('#fsBar button,.fsd button').forEach(b=>b.onclick=()=>setFS(+b.dataset.fs));
 setFS([0,1,2].includes(wlGet('nha:fs',0))?wlGet('nha:fs',0):0);
@@ -3816,7 +3827,7 @@ function onLang(l){
   l=l||I18N.lang;
   $('#heroQ').placeholder=({hi:'खोजें: हल्दी, अदरक, जोड़ों की देखभाल…',ur:'تلاش کریں: ہلدی، ادرک، جوڑوں کی دیکھ بھال…'})[l]||'Search: Haldi, Adrak, Joint care…';
   requestAnimationFrame(fitNav);
-  if(l==='hi'||l==='en'){try{wlSetLang(l)}catch(e){}}
+  try{wlSetLang(l)}catch(e){} /* Urdu renders the English page, which the translator then turns into Urdu */
 }
 $('#view-sources').lastElementChild.querySelector('ul')?.insertAdjacentHTML('beforeend','<li>Senior Wellness exercise pictures: AI-generated illustrations (Google Gemini), provided by the site author. They show the general idea; follow the written steps and safety notes.</li>');setLens('both');route();
 /* ---------- Home spotlight slideshow ---------- */
