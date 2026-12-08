@@ -13,7 +13,7 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Serif+Devanagari:wght@600;700&display=swap" rel="stylesheet">
 <script>
 tailwind.config = {
   theme: {
@@ -336,6 +336,17 @@ tailwind.config = {
   #fsBar button[aria-pressed="true"],.wl-fs button[aria-pressed="true"]{background:#121715;color:#fff}
 
   /* ===== SENIOR WELLNESS ===== */
+  .wl-lang button{min-height:2.1rem;padding:0 .7rem;border-radius:9999px;font-weight:700;font-size:.9rem;color:#26312d;line-height:1.2;white-space:nowrap}
+  .wl-lang button[aria-pressed="true"]{background:#1f4a3e;color:#fff}
+  #view-wellness:lang(hi){font-family:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif;line-height:1.7}
+  #view-wellness:lang(hi) :is(.serif,h1,h2,h3){font-family:'Playfair Display','Noto Serif Devanagari',serif;line-height:1.4;letter-spacing:0}
+  .wl-bi{display:block}
+  .wl-en{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:max(.74em,.78rem);font-weight:400;line-height:1.35;opacity:.75;text-transform:none;letter-spacing:0}
+  .wl-wa{min-height:56px;padding:.6rem 1.4rem;border-radius:9999px;background:#0f6b4f;color:#fff;font-weight:700;text-align:center}
+  .wl-count{margin-top:.6rem;padding:.9rem;border-radius:16px;background:#e4efe7;border:2px solid #275c4d;color:#14332a;text-align:center}
+  .wl-count p:nth-child(1){font-size:.95rem;font-weight:600}
+  .wl-count p:nth-child(2){font-size:1.4rem;font-weight:700}
+  .wl-count p:nth-child(3){font-size:2.4rem;font-weight:700;min-height:1.5em}
   .wl-big{font-size:1rem;min-height:48px;display:inline-flex;align-items:center;justify-content:center}
   .wl-opt{display:flex;align-items:center;gap:.7rem;min-height:68px;padding:.8rem 1rem;border-radius:16px;border:2px solid rgba(20,25,23,.14);background:#fff;font-size:1.05rem;font-weight:600;color:#141917;cursor:pointer}
   .wl-opt input{width:1.35rem!important;height:1.35rem!important}
@@ -359,6 +370,10 @@ tailwind.config = {
     #wlPrint th,#wlPrint td{border:1px solid #555;padding:3pt 4pt;font-size:11pt;line-height:1.25;vertical-align:top}
     #wlPrint th:first-child{width:52%;text-align:left}
     #wlPrint tr{break-inside:avoid}
+    #wlPrint small{display:block;font-size:7.5pt;font-weight:400;color:#444;line-height:1.15}
+    #wlPrint.wl-print-hi{font-family:'Noto Sans Devanagari',sans-serif}
+    #wlPrint.wl-print-hi :is(th,td){padding-top:1pt;padding-bottom:1pt;line-height:1.25}
+    #wlPrint.wl-print-hi h1{font-size:17pt}
     #wlPrint ul{columns:2;column-gap:14pt;margin:2pt 0;padding:0;list-style:none;font-size:9.5pt;line-height:1.3}
     #wlPrint h2{font-size:11pt;margin:5pt 0 1pt}
     #wlPrint td{text-align:center;vertical-align:middle;font-size:20pt;color:#777}
@@ -400,6 +415,7 @@ tailwind.config = {
           <button data-l="both" class="px-3 py-1 rounded-full transition-all">Both</button>
           <button data-l="modern" class="px-3 py-1 rounded-full transition-all">Modern</button>
         </div>
+        <div class="hidden flex items-center p-0.5 rounded-full glass-pill-bar wl-lang" id="langBar" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="hi" lang="hi">हिंदी<span class='hidden sm:inline'>&nbsp;(Hindi)</span></button></div>
         <div class="flex items-center p-0.5 rounded-full glass-pill-bar" id="fsBar" role="group" aria-label="Text size">
           <button type="button" data-fs="0" aria-label="Normal text size" style="font-size:13px">A</button>
           <button type="button" data-fs="1" aria-label="Large text size" style="font-size:15px">A+</button>
@@ -499,47 +515,49 @@ tailwind.config = {
 
 <!-- SENIOR WELLNESS -->
 <section id="view-wellness" class="view">
-  <span class="text-xs font-semibold uppercase tracking-widest text-champagne-600">Senior Bone &amp; Mobility Wellness</span>
-  <h1 class="text-4xl sm:text-5xl font-bold text-obsidian-900 mt-1">Stronger bones, steadier steps</h1>
-  <p class="mt-2 text-stone-700 max-w-3xl text-base">A gentle daily rhythm for older adults: food familiar from the Indian subcontinent, safe supported exercise and calm breathing. Answer five questions to shape it around you.</p>
+  <span class="text-xs font-semibold uppercase tracking-widest text-champagne-600" data-t="kicker">Senior Bone &amp; Mobility Wellness</span>
+  <h1 class="text-4xl sm:text-5xl font-bold text-obsidian-900 mt-1" data-t="title">Stronger bones, steadier steps</h1>
+  <p class="mt-2 text-stone-700 max-w-3xl text-base" data-t="intro">A gentle daily rhythm for older adults: food familiar from the Indian subcontinent, safe supported exercise and calm breathing. Answer five questions to shape it around you.</p>
   <div class="card p-3 mt-4 flex flex-wrap items-center gap-3 wl-noprint">
     <span class="flex items-center gap-1 p-1 rounded-full glass-pill-bar wl-fs" role="group" aria-label="Text size on this page">
       <button type="button" data-fs="0" aria-label="Normal text size">A</button><button type="button" data-fs="1" aria-label="Large text size">A+</button><button type="button" data-fs="2" aria-label="Extra large text size">A++</button>
     </span>
-    <button type="button" class="pill-btn wl-big" id="wlShareBtn">🔗 Share Plan Link</button>
-    <button type="button" class="pill-btn wl-big" id="wlPrintTop">🖨 Print Fridge Chart</button>
+    <span class="flex items-center gap-1 p-1 rounded-full glass-pill-bar wl-lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="hi" lang="hi">हिंदी (Hindi)</button></span>
+    <button type="button" class="pill-btn wl-big" id="wlShareBtn" data-t="share">🔗 Share Plan Link</button>
+    <button type="button" class="pill-btn wl-big" id="wlPrintTop" data-t="print">🖨 Print Fridge Chart</button>
     <div id="wlShare" class="w-full" aria-live="polite"></div>
   </div>
   <div class="flex flex-wrap gap-3 mt-4 wl-noprint">
-    <a class="pill-btn wl-big" href="#wellness-planner">Start the planner</a>
-    <a class="pill-btn wl-big" href="#wellness-exercises">See the exercises</a>
-    <a class="pill-btn wl-big" href="#wellness-team">Specialist roles</a>
+    <a class="pill-btn wl-big" href="#wellness-planner" data-t="start">Start the planner</a>
+    <a class="pill-btn wl-big" href="#wellness-exercises" data-t="see">See the exercises</a>
+    <a class="pill-btn wl-big" href="#wellness-team" data-t="roles">Specialist roles</a>
   </div>
-  <div class="card p-4 mt-5 border-l-8 border-[#a33e30] text-sm text-stone-800"><b>Before you start:</b> this is general education, not a prescription. Please ask your doctor or physiotherapist first if you have had a fracture or a fall in the past year, have heart or kidney disease, take insulin or blood thinners, or feel dizzy on standing. <b>Call emergency services</b> for chest pain, breathlessness, fainting, sudden severe back pain, new leg weakness or numbness, or if you cannot stand after a fall.</div>
+  <div class="card p-4 mt-5 border-l-8 border-[#a33e30] text-sm text-stone-800" data-t="before"><b>Before you start:</b> this is general education, not a prescription. Please ask your doctor or physiotherapist first if you have had a fracture or a fall in the past year, have heart or kidney disease, take insulin or blood thinners, or feel dizzy on standing. <b>Call emergency services</b> for chest pain, breathlessness, fainting, sudden severe back pain, new leg weakness or numbness, or if you cannot stand after a fall.</div>
 
   <div id="wellness-planner" class="card p-5 sm:p-8 mt-8 scroll-mt-4">
-    <h2 class="text-3xl font-bold text-obsidian-900">Your five questions</h2>
-    <p class="text-sm text-stone-700 mt-1">A family member can fill this in with you. Answers stay in this browser only.</p>
+    <h2 class="text-3xl font-bold text-obsidian-900" data-t="q">Your five questions</h2>
+    <p class="text-sm text-stone-700 mt-1" data-t="qsub">A family member can fill this in with you. Answers stay in this browser only.</p>
     <form id="wlForm" class="mt-5 space-y-6" novalidate></form>
     <p id="wlErr" class="text-base font-semibold text-[#8c2318] mt-3" role="alert"></p>
   </div>
   <div id="wlResult" class="mt-8 scroll-mt-4"></div>
 
   <div id="wellness-exercises" class="mt-12 scroll-mt-4">
-    <h2 class="text-3xl sm:text-4xl font-bold text-obsidian-900">Safe home bone &amp; mobility exercises</h2>
-    <p class="text-sm text-stone-700 mt-1 max-w-3xl">Move slowly, never hold your breath, and stop for pain, dizziness or breathlessness. Repetitions are gentle starting points, not targets you must reach.</p>
+    <h2 class="text-3xl sm:text-4xl font-bold text-obsidian-900" data-t="ex">Safe home bone &amp; mobility exercises</h2>
+    <p class="text-sm text-stone-700 mt-1 max-w-3xl" data-t="exsub">Move slowly, never hold your breath, and stop for pain, dizziness or breathlessness. Repetitions are gentle starting points, not targets you must reach.</p>
     <div class="flex flex-wrap gap-2 mt-4" id="wlFilterLevel" role="group" aria-label="Filter by mobility level"></div>
     <div class="flex flex-wrap gap-2 mt-2" id="wlFilterArea" role="group" aria-label="Filter by body area"></div>
     <p id="wlExCount" class="text-sm font-semibold text-obsidian-900 mt-3" aria-live="polite"></p>
     <div id="wlExGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-3"></div>
+    <div id="wlCheckin" class="flex flex-wrap gap-3 mt-5 wl-noprint"></div>
   </div>
 
   <div id="wellness-team" class="mt-12 scroll-mt-4">
-    <h2 class="text-3xl sm:text-4xl font-bold text-obsidian-900">Care &amp; wellness specialists</h2>
-    <p class="text-sm text-stone-700 mt-1 max-w-3xl">The four specialist roles this programme is designed around. Named advisors have not yet been listed, and this section has not been reviewed by an independent clinical panel.</p>
+    <h2 class="text-3xl sm:text-4xl font-bold text-obsidian-900" data-t="team">Care &amp; wellness specialists</h2>
+    <p class="text-sm text-stone-700 mt-1 max-w-3xl" data-t="teamsub">The four specialist roles this programme is designed around. Named advisors have not yet been listed, and this section has not been reviewed by an independent clinical panel.</p>
     <div id="wlTeam" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4"></div>
   </div>
-  <div class="card p-5 mt-10 border-l-8 border-[#a33e30] text-sm text-stone-800" role="contentinfo"><b>Medical safety disclaimer:</b> this section is general education for older adults and their families. It is not a diagnosis, prescription or substitute for care, and naturopathic ideas here are not proven treatments for osteoporosis, arthritis, blood pressure, diabetes or heart disease. Do not stop or change medicines because of it. Check food and exercise changes with your own doctor, especially with kidney or heart disease, diabetes medicines, blood thinners, a recent fall or a fracture.</div>
+  <div class="card p-5 mt-10 border-l-8 border-[#a33e30] text-sm text-stone-800" role="contentinfo" data-t="disclaimer"><b>Medical safety disclaimer:</b> this section is general education for older adults and their families. It is not a diagnosis, prescription or substitute for care, and naturopathic ideas here are not proven treatments for osteoporosis, arthritis, blood pressure, diabetes or heart disease. Do not stop or change medicines because of it. Check food and exercise changes with your own doctor, especially with kidney or heart disease, diabetes medicines, blood thinners, a recent fall or a fracture.</div>
 </section>
 
 <!-- TERRAIN HUB -->
@@ -772,7 +790,7 @@ tailwind.config = {
     <h2 class="text-2xl font-semibold text-obsidian-900">Privacy</h2>
     <ul class="list-disc pl-5 space-y-1.5">
       <li>There is no advertising, no analytics and no server-side account on this site, and it sets no cookies. If you use the optional My Plan profile, your name, email, plans and daily logs are stored only in your own browser’s local storage on this device. They are never sent to us or anyone else. Clearing browser data deletes them, so download a backup if you want to keep them. Your searches and filter choices also stay in your browser.</li>
-      <li>Senior Wellness answers, today’s ticked boxes and your text-size choice are also kept only in this browser’s local storage. Clearing your browser data removes them.</li>
+      <li>Senior Wellness answers, today’s ticked boxes and your text-size and language choices are also kept only in this browser’s local storage. Clearing your browser data removes them. The read-aloud buttons use your device’s own speech voices (some browsers send the text to their voice provider), and the WhatsApp buttons open WhatsApp with a message that you choose whether to send.</li>
       <li>The page loads fonts from Google Fonts and a styling library from the Tailwind CDN, so those providers can see your IP address and browser details under their own policies.</li>
       <li>The site is hosted on Vercel, which keeps standard server logs (such as IP address and requested page) for security and operation.</li>
     </ul>
@@ -1381,6 +1399,7 @@ function route(){
   $$('.navlink').forEach(a=>a.classList.toggle('active',a.dataset.v===h));
   $('#moreBtn').classList.toggle('active',MORE.includes(h));closeMore();
   $('#navM').classList.add('hidden');$('#navM').classList.remove('flex');
+  $('#langBar').classList.toggle('hidden',h!=='wellness');
   if(h==='plan'&&typeof plRender==='function'&&PL.mode==='home')plRender();
   const t=sub&&document.getElementById(sub);if(t)requestAnimationFrame(()=>t.scrollIntoView());else window.scrollTo({top:0,behavior:'smooth'});
   const m=$('#main');if(m&&document.activeElement&&document.activeElement.tagName==='A')m.focus({preventScroll:true});
@@ -2951,16 +2970,15 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-tx]');if(t
 const sv=document.getElementById('view-sources');if(sv){const c=document.createElement('div');c.className='card p-6 mt-6';c.innerHTML='<h3 class="text-2xl font-semibold text-obsidian-900">Image credits</h3><p class="text-sm text-stone-700 mt-1">Photographs are from Wikimedia Commons under the licences shown (CC0 and public domain need no credit; others are credited as required). Click a title for the original file page. Pictures in the Food &amp; Botanical Database and in your plan\'s herb cards are each item\'s lead image from its Wikipedia article, loaded live (free licences; follow the article to the file page for author and licence).</p><ul class="mt-3 text-sm space-y-1.5 list-disc pl-5">'+IMGS.concat(Object.values(ANAT)).map(m=>`<li><a class="underline" href="${imgPage(m)}" target="_blank" rel="noopener noreferrer">${m.n}</a>: ${m.a}, ${m.l}</li>`).join('')+'</ul>';sv.appendChild(c)}})();
 drawTaxo();plInit();
 /* ============ SENIOR WELLNESS ============ */
-/* Images: images/wellness/<file>.webp (4:3). Replace a file to change a picture; remove 'credit' if you replace a third-party one. */
+/* Images: images/wellness/<file>.webp (4:3). Replace a file to change a picture; */
 const WL_EX=[
- {id:'sit',n:'Chair Sit-to-Stand',hi:'Kursi Uthak-Baithak',file:'chair-sit-to-stand',credit:'Chair+Squat',area:'hip',pills:['Hip','Femur'],lv:['chair','supported','independent'],reps:'5 slow stands, rest, then 5 more. Build towards 10.',steps:['Sit near the front of a firm chair, feet hip-width apart.','Keep your back straight and lean forward from the hips.','Push through your feet and stand up slowly.','Touch the chair with the back of your legs, then sit down with control.'],breath:'Breathe out as you stand, in as you sit.',safe:'Sturdy chair without wheels, back against a wall. If you use a walker or mostly sit, use armrests with a helper beside you, and skip this if you cannot stand even with help.',alt:'Drawing of a man rising from and sitting on a wooden chair'},
- {id:'heel',n:'Counter-Supported Heel Raises',hi:'Aedi Uthana',file:'counter-heel-raises',credit:'Heel+Raise+Two+Legs',note:'Support is not shown: hold your counter.',area:'ankle',pills:['Tibia','Ankles'],lv:['supported','independent'],reps:'8–10 slow raises.',steps:['Stand facing a fixed counter and rest both hands on it.','Stand tall with feet hip-width apart.','Lift your heels as high as is comfortable.','Lower slowly until your heels touch the floor.'],breath:'Breathe out as you rise, in as you lower.',safe:'Hold a fixed counter, never a towel rail or wheeled chair. Wear non-slip footwear.',alt:'Drawing of legs standing flat, then raised onto the toes'},
- {id:'wall',n:'Wall Push-Ups',hi:'Deewar Push-Up',file:'wall-push-ups',area:'arm',pills:['Wrists','Forearms','Shoulders'],lv:['supported','independent'],reps:'8–10 gentle pushes.',steps:['Stand about an arm’s length from a clear wall.','Place palms flat at shoulder height.','Keeping your body straight, bend your elbows towards the wall.','Press back to the start.'],breath:'Breathe in as elbows bend, out as you press away.',safe:'Dry, non-slip floor. Ask first after a wrist fracture or with shoulder pain.',alt:'Drawing of an older woman leaning into a wall push-up with a straight body'},
- {id:'row',n:'Seated Towel Posture Rows',hi:'Baithkar Tauliya Khinchav',file:'seated-towel-rows',area:'spine',pills:['Thoracic spine','Posture'],lv:['chair','supported','independent'],reps:'8–10 squeezes, hold each for 3 seconds.',steps:['Sit tall with feet flat on the floor.','Hold a rolled towel at chest height and pull it gently taut.','Draw your elbows back and squeeze your shoulder blades.','Release slowly.'],breath:'Breathe out as you squeeze. Keep breathing during the hold.',safe:'Do not round or arch your back. Stop for any sharp back or shoulder pain.',alt:'Drawing of an older man seated upright holding a towel with elbows drawn back'},
- {id:'tree',n:'Wall-Supported Tree Pose (Vrikshasana)',hi:'Deewar Sahit Vrikshasana',file:'supported-tree-pose',area:'ankle',pills:['Hip stability','Balance'],lv:['supported','independent'],reps:'Up to 10–20 seconds each side, twice.',steps:['Stand side-on to a wall with one hand resting on it.','Shift your weight to the leg nearer the wall.','Rest the other foot low on the inner ankle, toes on the floor if you wish.','Bring your free hand to your chest, then change sides.'],breath:'Slow, easy breaths through the nose.',safe:'One hand stays on the wall. Foot low on the inner ankle, never on the knee.',alt:'Drawing of an older woman with one hand on the wall and one foot resting at the other ankle'},
- {id:'bridge',n:'Gentle Pelvic Bridge (Setu Bandhasana)',hi:'Halka Bridge',file:'pelvic-bridge',area:'spine',pills:['Lower spine','Glutes'],lv:['chair','supported','independent'],spine:true,reps:'6–8 small lifts, hold each for 3 seconds.',steps:['Lie on your back on a firm bed or mat, knees bent, feet flat.','Rest your arms by your sides.','Gently tighten your buttocks and lift your hips a few inches.','Lower slowly.'],breath:'Breathe out as you lift, in as you lower.',safe:'If getting up from the floor is hard, use a firm bed, with help. Skip with neck pain, or after a spinal fracture unless your physiotherapist clears it.',alt:'Drawing of an older adult on a mat with knees bent and hips lifted a little'}
+ {id:'sit',n:'Chair Sit-to-Stand',hi:'Kursi Uthak-Baithak',file:'chair-sit-to-stand',area:'hip',pills:['Hip','Femur'],lv:['chair','supported','independent'],reps:'5 slow stands, rest, then 5 more. Build towards 10.',steps:['Sit near the front of a firm chair, feet hip-width apart.','Keep your back straight and lean forward from the hips.','Push through your feet and stand up slowly.','Touch the chair with the back of your legs, then sit down with control.'],breath:'Breathe out as you stand, in as you sit.',safe:'Sturdy chair without wheels, back against a wall. If you use a walker or mostly sit, use armrests with a helper beside you, and skip this if you cannot stand even with help.',alt:'Illustration of an older woman rising from a wooden chair with her arms forward'},
+ {id:'heel',n:'Counter-Supported Heel Raises',hi:'Aedi Uthana',file:'counter-heel-raises',area:'ankle',pills:['Tibia','Ankles'],lv:['supported','independent'],reps:'8–10 slow raises.',steps:['Stand facing a fixed counter and rest both hands on it.','Stand tall with feet hip-width apart.','Lift your heels as high as is comfortable.','Lower slowly until your heels touch the floor.'],breath:'Breathe out as you rise, in as you lower.',safe:'Hold a fixed counter, never a towel rail or wheeled chair. Wear non-slip footwear.',alt:'Illustration of an older man holding a counter and rising onto his toes'},
+ {id:'wall',n:'Wall Push-Ups',hi:'Deewar Push-Up',file:'wall-push-ups',area:'arm',pills:['Wrists','Forearms','Shoulders'],lv:['supported','independent'],reps:'8–10 gentle pushes.',steps:['Stand about an arm’s length from a clear wall.','Place palms flat at shoulder height.','Keeping your body straight, bend your elbows towards the wall.','Press back to the start.'],breath:'Breathe in as elbows bend, out as you press away.',safe:'Dry, non-slip floor. Ask first after a wrist fracture or with shoulder pain.',alt:'Illustration of an older woman with both hands on a wall doing a push-up'},
+ {id:'row',n:'Seated Towel Posture Rows',hi:'Baithkar Tauliya Khinchav',file:'seated-towel-rows',area:'spine',pills:['Thoracic spine','Posture'],lv:['chair','supported','independent'],reps:'8–10 squeezes, hold each for 3 seconds.',steps:['Sit tall with feet flat on the floor.','Hold a rolled towel at chest height and pull it gently taut.','Draw your elbows back and squeeze your shoulder blades.','Release slowly.'],breath:'Breathe out as you squeeze. Keep breathing during the hold.',safe:'Do not round or arch your back. Stop for any sharp back or shoulder pain.',alt:'Illustration of an older man seated upright, pulling a towel taut'},
+ {id:'tree',n:'Wall-Supported Tree Pose (Vrikshasana)',hi:'Deewar Sahit Vrikshasana',file:'supported-tree-pose',area:'ankle',pills:['Hip stability','Balance'],lv:['supported','independent'],reps:'Up to 10–20 seconds each side, twice.',steps:['Stand side-on to a wall with one hand resting on it.','Shift your weight to the leg nearer the wall.','Rest the other foot low on the inner ankle, toes on the floor if you wish.','Bring your free hand to your chest, then change sides.'],breath:'Slow, easy breaths through the nose.',safe:'One hand stays on the wall. Foot low on the inner ankle, never on the knee.',alt:'Illustration of an older woman with one hand on the wall and one foot resting low on the other leg'},
+ {id:'bridge',n:'Gentle Pelvic Bridge (Setu Bandhasana)',hi:'Halka Bridge',file:'pelvic-bridge',area:'spine',pills:['Lower spine','Glutes'],lv:['chair','supported','independent'],spine:true,reps:'6–8 small lifts, hold each for 3 seconds.',steps:['Lie on your back on a firm bed or mat, knees bent, feet flat.','Rest your arms by your sides.','Gently tighten your buttocks and lift your hips a few inches.','Lower slowly.'],breath:'Breathe out as you lift, in as you lower.',safe:'If getting up from the floor is hard, use a firm bed, with help. Skip with neck pain, or after a spinal fracture unless your physiotherapist clears it.',alt:'Illustration of an older man lying on a mat with knees bent and hips lifted'}
 ];
-const wlCredit=x=>'https://commons.wikimedia.org/wiki/File:Exercise_'+x.credit.replace(/\+/g,'_')+'.png';
 const WL_AREAS=[['all','All areas'],['hip','Hips & legs'],['spine','Spine & posture'],['arm','Wrists & arms'],['ankle','Ankles & balance']];
 const WL_LEVELS=[['all','All levels'],['chair','Mostly seated / walker'],['supported','Counter / wall support'],['independent','Independent']];
 const WL_Q=[
@@ -2980,132 +2998,315 @@ const wlGet=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){r
 const wlSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const wlOk=(k,v)=>WL_Q.some(q=>q[0]===k&&q[2].some(o=>o[0]===v));
 const wlValid=a=>WL_Q.every(([k])=>wlOk(k,a[k]));
+let wlLang=wlGet('nha:wl:lang','en')==='hi'?'hi':'en';
 let wlAns=wlGet('nha:wl:ans',{}), wlLv=wlValid(wlAns)?wlAns.mobility:'all', wlArea='all';
 
 /* Shared plan links keep answers after the #, so they are not sent to the web server. A ?query form is also read. */
 function wlFromURL(){
   const h=location.hash, q=new URLSearchParams(h.startsWith('#wellness?')?h.slice(h.indexOf('?')+1):location.search);
+  const lg=['en','hi'].includes(q.get('lang'))?q.get('lang'):'';if(lg){wlLang=lg;wlSet('nha:wl:lang',lg)}
   const got={};WL_Q.forEach(([k])=>{if(wlOk(k,q.get(k)))got[k]=q.get(k)});
-  if(!Object.keys(got).length)return false;
-  wlAns=Object.keys(got).length===WL_Q.length?got:{...(wlValid(wlAns)?wlAns:{}),...got};
+  if(!Object.keys(got).length)return !!lg;
+  if(Object.keys(got).length)wlAns=Object.keys(got).length===WL_Q.length?got:{...(wlValid(wlAns)?wlAns:{}),...got};
   if(wlValid(wlAns)){wlSet('nha:wl:ans',wlAns);wlLv=wlAns.mobility}
   return true;
 }
-const wlLink=()=>location.origin+location.pathname+'#wellness?'+new URLSearchParams(WL_Q.map(([k])=>[k,wlAns[k]]));
+const wlLink=()=>location.origin+location.pathname+'#wellness?'+new URLSearchParams([...WL_Q.map(([k])=>[k,wlAns[k]]),['lang',wlLang]]);
 
 function wlRoutine(a){return WL_EX.filter(x=>x.lv.includes(a.mobility)&&!(a.spine==='yes'&&(x.spine||x.forwardBend)))}
-function wlRhythm(a){
+
+/* ---------- English / Hindi ---------- */
+const WL_EX_HI={
+ sit:{n:'कुर्सी उठक-बैठक',pills:['कूल्हा','जाँघ की हड्डी'],reps:'धीरे-धीरे 5 बार खड़े हों, आराम करें, फिर 5 बार। धीरे-धीरे 10 तक बढ़ाएँ।',steps:['मज़बूत कुर्सी के आगे वाले हिस्से पर बैठें, पैर कूल्हों जितनी दूरी पर रखें।','पीठ सीधी रखें और कूल्हों से थोड़ा आगे झुकें।','पैरों पर ज़ोर देकर धीरे-धीरे खड़े हों।','जब कुर्सी पैरों के पीछे महसूस हो, तब सँभलकर धीरे से बैठें।'],breath:'खड़े होते समय साँस छोड़ें, बैठते समय साँस लें।',safe:'बिना पहियों वाली मज़बूत कुर्सी लें और उसे दीवार से सटाकर रखें। अगर आप वॉकर इस्तेमाल करते हैं या ज़्यादातर बैठे रहते हैं, तो हत्थे वाली कुर्सी लें और किसी को पास खड़ा रखें। सहारे से भी खड़े न हो पाएँ तो यह व्यायाम न करें।'},
+ heel:{n:'एड़ी उठाना',pills:['पिंडली की हड्डी','टखने'],reps:'8–10 बार धीरे-धीरे।',steps:['पक्के काउंटर की ओर मुँह करके खड़े हों और दोनों हाथ उस पर रखें।','सीधे खड़े हों, पैर कूल्हों जितनी दूरी पर रखें।','जितना आराम से हो सके, एड़ियाँ ऊपर उठाएँ।','एड़ियों को धीरे-धीरे ज़मीन पर वापस लाएँ।'],breath:'ऊपर उठते समय साँस छोड़ें, नीचे आते समय साँस लें।',safe:'पक्के काउंटर को पकड़ें, तौलिया टाँगने वाली रॉड या पहियों वाली कुर्सी को कभी नहीं। बिना फिसलने वाले जूते-चप्पल पहनें।'},
+ wall:{n:'दीवार पुश-अप',pills:['कलाई','बाँह','कंधे'],reps:'8–10 बार हल्के से।',steps:['खाली दीवार से लगभग एक हाथ की दूरी पर खड़े हों।','हथेलियाँ कंधे की ऊँचाई पर दीवार पर टिकाएँ।','शरीर सीधा रखते हुए कोहनियाँ मोड़ें और दीवार की ओर आएँ।','दीवार को धकेलकर वापस पहली स्थिति में आएँ।'],breath:'कोहनी मोड़ते समय साँस लें, धकेलते समय साँस छोड़ें।',safe:'फ़र्श सूखा हो और फिसलन वाला न हो। कलाई टूट चुकी हो या कंधे में दर्द हो तो पहले डॉक्टर से पूछें।'},
+ row:{n:'बैठकर तौलिया खिंचाव',pills:['पीठ का ऊपरी हिस्सा','मुद्रा'],reps:'8–10 बार, हर बार 3 सेकंड रुकें।',steps:['पैर ज़मीन पर टिकाकर सीधे बैठें।','लिपटा हुआ तौलिया छाती की ऊँचाई पर पकड़ें और हल्का-सा तानें।','कोहनियाँ पीछे खींचें और कंधों की हड्डियों को पास लाएँ।','धीरे-धीरे ढीला छोड़ें।'],breath:'खींचते समय साँस छोड़ें। रुकते समय साँस लेते रहें।',safe:'पीठ को न गोल करें, न पीछे मोड़ें। पीठ या कंधे में तेज़ दर्द हो तो रुक जाएँ।'},
+ tree:{n:'दीवार सहित वृक्षासन',pills:['कूल्हे की स्थिरता','संतुलन'],reps:'हर तरफ़ 10–20 सेकंड तक, दो बार।',steps:['दीवार के बगल में खड़े हों और एक हाथ दीवार पर रखें।','शरीर का भार दीवार के पास वाले पैर पर लाएँ।','दूसरे पैर को टखने के अंदर, नीचे की ओर टिकाएँ। चाहें तो पंजे ज़मीन पर रहने दें।','खाली हाथ छाती के पास लाएँ, फिर दूसरी तरफ़ करें।'],breath:'नाक से धीमी, आराम भरी साँस लें।',safe:'एक हाथ हमेशा दीवार पर रहे। पैर टखने के पास नीचे रखें, घुटने पर कभी नहीं।'},
+ bridge:{n:'हल्का ब्रिज (सेतु बंधासन)',pills:['कमर','कूल्हे की मांसपेशियाँ'],reps:'6–8 बार हल्का उठाएँ, हर बार 3 सेकंड रुकें।',steps:['सख़्त बिस्तर या चटाई पर पीठ के बल लेटें, घुटने मोड़ें, पैर टिकाएँ।','हाथ शरीर के बगल में रखें।','कूल्हों की मांसपेशियाँ हल्के से कसें और कूल्हों को कुछ इंच उठाएँ।','धीरे-धीरे नीचे आएँ।'],breath:'ऊपर उठते समय साँस छोड़ें, नीचे आते समय साँस लें।',safe:'ज़मीन से उठने में कठिनाई हो तो सख़्त बिस्तर पर, किसी की मदद से करें। गर्दन में दर्द हो तो न करें। रीढ़ का फ्रैक्चर हो चुका हो तो फ़िज़ियोथेरेपिस्ट की अनुमति के बिना न करें।'}
+};
+const WL_HI={
+ '1. How do you move around?':'1. आप कैसे चलते-फिरते हैं?','2. What is your main health focus?':'2. आपकी सेहत की मुख्य चिंता क्या है?','3. Any spinal fracture or severe back pain, now or before?':'3. क्या अभी या पहले कभी रीढ़ का फ्रैक्चर या तेज़ कमर दर्द हुआ है?','4. Which diet do you follow?':'4. आप कैसा भोजन लेते हैं?','5. Chewing and digestion?':'5. चबाना और पाचन कैसा है?',
+ 'Mostly seated / uses walker':'ज़्यादातर बैठे रहते हैं / वॉकर लेते हैं','Walks indoors, needs counter or wall support':'घर में चलते हैं, काउंटर या दीवार का सहारा चाहिए','Walks independently':'बिना सहारे चलते हैं',
+ 'Weak bones / Osteopenia / Osteoporosis':'कमज़ोर हड्डियाँ / ऑस्टियोपीनिया / ऑस्टियोपोरोसिस','Joint stiffness / Arthritis':'जोड़ों में अकड़न / गठिया','High BP / Diabetes / Heart health':'हाई बीपी / मधुमेह / दिल की सेहत',
+ 'Yes':'हाँ','No':'नहीं','Lacto-Veg':'शाकाहारी (दूध सहित)','Eggetarian':'अंडाहारी','Non-Veg':'मांसाहारी','Standard home foods':'सामान्य घर का खाना','Soft & easy-to-digest foods':'नरम और आसानी से पचने वाला खाना','Back history':'कमर की तकलीफ़',
+ 'All levels':'सभी स्तर','Mostly seated / walker':'बैठे रहने वाले / वॉकर','Counter / wall support':'काउंटर / दीवार का सहारा','Independent':'बिना सहारे','All areas':'सभी अंग','Hips & legs':'कूल्हे और पैर','Spine & posture':'रीढ़ और मुद्रा','Wrists & arms':'कलाई और बाँह','Ankles & balance':'टखने और संतुलन',
+ 'Make my daily rhythm':'मेरी दिनचर्या बनाएँ','Please answer all five questions.':'कृपया पाँचों सवालों के जवाब दें।','Your daily rhythm':'आपकी रोज़ की दिनचर्या','Spine-Safe Filter Active':'रीढ़-सुरक्षा फ़िल्टर चालू',
+ 'Nature & Lifestyle Anchor':'प्रकृति और जीवनशैली सुझाव','Safety warning':'सावधानी','Reps':'कितनी बार','Breathing':'साँस','Mark Done':'पूरा हुआ','No exercises match these filters.':'इन फ़िल्टरों में कोई व्यायाम नहीं है।',
+ 'Forward-bending poses (Paschimottanasana, Uttanasana, toe touches), sit-ups, deep twists and the Pelvic Bridge are left out. Please get your doctor or physiotherapist’s clearance before starting. New or sudden back pain needs prompt medical review.':'आगे झुकने वाले आसन (पश्चिमोत्तानासन, उत्तानासन, पंजे छूना), सिट-अप, गहरे मरोड़ और पेल्विक ब्रिज हटा दिए गए हैं। शुरू करने से पहले अपने डॉक्टर या फ़िज़ियोथेरेपिस्ट से अनुमति लें। नया या अचानक कमर दर्द हो तो जल्दी डॉक्टर को दिखाएँ।',
+ 'Coughing or choking when you swallow is not just a chewing problem: please see a doctor for a swallowing assessment.':'निगलते समय खाँसी या फंदा लगना सिर्फ़ चबाने की दिक्कत नहीं है: कृपया निगलने की जाँच के लिए डॉक्टर को दिखाएँ।',
+ 'Times are a guide. Calcium or vitamin D tablets, and any change to medicines, are decisions for your doctor.':'समय केवल अंदाज़े के लिए हैं। कैल्शियम या विटामिन D की गोलियाँ और दवाओं में कोई भी बदलाव आपके डॉक्टर ही तय करें।',
+ 'Answer the five questions first, then share.':'पहले पाँच सवालों के जवाब दें, फिर भेजें।','Answer the five questions first, then print.':'पहले पाँच सवालों के जवाब दें, फिर प्रिंट करें।','Link copied.':'लिंक कॉपी हो गया।','Copy this link:':'यह लिंक कॉपी करें:','It contains the five answers, including health details, so send it only to family.':'इसमें सेहत की जानकारी सहित पाँचों जवाब हैं, इसलिए केवल परिवार को भेजें।','Send on WhatsApp':'WhatsApp पर भेजें','Your daily wellness plan':'आपकी रोज़ की सेहत योजना',
+ 'Listen':'हिंदी में सुनें','Stop':'रोकें','Slow count':'धीमी गिनती',"Send Today's Progress on WhatsApp":'आज की प्रगति WhatsApp पर भेजें'
+};
+const WL_TEAM_HI=[
+ ['आंतरिक चिकित्सा और अस्थि स्वास्थ्य प्रमुख',['ऑस्टियोपोरोसिस से बचाव','विटामिन D और कैल्शियम का संतुलन','दूसरी बीमारियों और दवाओं के साथ सुरक्षा']],
+ ['वृद्धजन गतिशीलता और पुनर्वास विशेषज्ञ',['गिरने से बचाव','कुर्सी और काउंटर के सहारे ताक़त बढ़ाना','धीरे-धीरे आगे बढ़ना']],
+ ['भारतीय उपमहाद्वीप के क्लिनिकल और प्राकृतिक पोषण विशेषज्ञ',['भारतीय भोजन में DASH तरीका','सब्ज़ियों से भरपूर “क्षारीय” थाली (भोजन से ख़ून का pH नहीं बदलता)','नरम भोजन के विकल्प']],
+ ['चिकित्सीय योग और श्वास मार्गदर्शक',['साँस रोके बिना, रीढ़ के लिए सुरक्षित प्राणायाम','दीवार के सहारे संतुलन वाले आसन','ज़बरदस्ती आगे झुकना नहीं']]
+];
+const WL_PAGE_HI={
+ kicker:'वरिष्ठजनों के लिए हड्डी और चलने-फिरने की सेहत',title:'मज़बूत हड्डियाँ, सधे हुए क़दम',intro:'बुज़ुर्गों के लिए एक कोमल दिनचर्या: जाना-पहचाना भारतीय भोजन, सहारे के साथ सुरक्षित व्यायाम और शांत साँस। पाँच सवालों के जवाब दें और इसे अपने हिसाब से ढालें।',
+ share:'🔗 योजना का लिंक भेजें',print:'🖨 फ्रिज चार्ट प्रिंट करें',start:'सवाल शुरू करें',see:'व्यायाम देखें',roles:'विशेषज्ञ भूमिकाएँ',
+ before:'<b>शुरू करने से पहले:</b> यह सामान्य जानकारी है, डॉक्टर का पर्चा नहीं। अगर पिछले एक साल में फ्रैक्चर हुआ हो या आप गिरे हों, दिल या गुर्दे की बीमारी हो, इंसुलिन या खून पतला करने की दवा लेते हों, या खड़े होने पर चक्कर आता हो, तो पहले अपने डॉक्टर या फ़िज़ियोथेरेपिस्ट से पूछें। सीने में दर्द, साँस फूलना, बेहोशी, अचानक तेज़ कमर दर्द, पैरों में नई कमज़ोरी या सुन्नपन हो, या गिरने के बाद खड़े न हो पाएँ तो <b>तुरंत आपातकालीन सेवा को फ़ोन करें।</b>',
+ q:'आपके पाँच सवाल',qsub:'परिवार का कोई सदस्य आपके साथ भर सकता है। जवाब केवल इसी ब्राउज़र में रहते हैं।',
+ ex:'हड्डी और गतिशीलता के सुरक्षित घरेलू व्यायाम',exsub:'धीरे-धीरे करें, साँस कभी न रोकें, और दर्द, चक्कर या साँस फूलने पर रुक जाएँ। बताई गई गिनती हल्की शुरुआत है, इसे पूरा करना ज़रूरी नहीं।',
+ team:'देखभाल और स्वास्थ्य विशेषज्ञ',teamsub:'यह कार्यक्रम इन चार विशेषज्ञ भूमिकाओं के आधार पर बनाया गया है। सलाहकारों के नाम अभी नहीं दिए गए हैं, और किसी स्वतंत्र चिकित्सा पैनल ने इस भाग की समीक्षा नहीं की है।',
+ disclaimer:'<b>चिकित्सा सुरक्षा सूचना:</b> यह भाग बुज़ुर्गों और उनके परिवार के लिए सामान्य जानकारी है। यह बीमारी की पहचान, पर्चा या इलाज का विकल्प नहीं है, और यहाँ बताए गए प्राकृतिक उपाय ऑस्टियोपोरोसिस, गठिया, ब्लड प्रेशर, मधुमेह या दिल की बीमारी का सिद्ध इलाज नहीं हैं। इसके आधार पर कोई दवा बंद या बदलें नहीं। खान-पान या व्यायाम में बदलाव से पहले अपने डॉक्टर से पूछें, ख़ासकर गुर्दे या दिल की बीमारी, मधुमेह की दवा, खून पतला करने की दवा, हाल में गिरने या फ्रैक्चर होने पर।'
+};
+const wlH=()=>wlLang==='hi';
+const wlP=en=>wlH()?(WL_HI[en]||en):en;                       /* plain text, current language */
+const wlBi=(hi,en)=>wlH()?`<span class="wl-bi">${hi}<span class="wl-en" lang="en">${en}</span></span>`:en;
+const wlT=en=>wlBi(WL_HI[en]||en,en);                          /* Hindi with small English underneath */
+const wlExN=(x,l=wlLang)=>l==='hi'?WL_EX_HI[x.id].n:x.n;
+
+function wlRhythm(a,lang='en'){
+  const L=(en,hi)=>lang==='hi'?hi:en;
   const soft=a.texture==='soft', bp=a.focus==='cardiometabolic', egg=a.diet!=='lacto-veg', nv=a.diet==='non-veg', pick=(n,s)=>soft?s:n;
-  const walk={chair:'then 10 minutes of seated marching, or a short walk with your walker',supported:'then a 10-minute gentle indoor walk near a counter or wall',independent:'then a 10-minute gentle indoor walk'}[a.mobility];
-  const focusMove={bones:'Regular gentle loading matters more than effort on any one day.',joints:'Warm stiff joints first with a warm towel or shower, and stay in a comfortable range.',cardiometabolic:'Do not strain or hold your breath. With insulin or sugar-lowering tablets, check your sugar and keep a snack nearby.'}[a.focus];
+  const walk={chair:L('then 10 minutes of seated marching, or a short walk with your walker','फिर 10 मिनट कुर्सी पर बैठे-बैठे कदमताल करें, या वॉकर के साथ थोड़ा टहलें'),supported:L('then a 10-minute gentle indoor walk near a counter or wall','फिर काउंटर या दीवार के पास 10 मिनट घर के अंदर धीरे-धीरे टहलें'),independent:L('then a 10-minute gentle indoor walk','फिर 10 मिनट घर के अंदर धीरे-धीरे टहलें')}[a.mobility];
+  const focusMove={bones:L('Regular gentle loading matters more than effort on any one day.','किसी एक दिन ज़्यादा ज़ोर लगाने से बेहतर है रोज़ हल्का अभ्यास।'),joints:L('Warm stiff joints first with a warm towel or shower, and stay in a comfortable range.','पहले अकड़े जोड़ों को गर्म तौलिये या गुनगुने पानी से सेंकें, और आराम की सीमा में ही हिलाएँ।'),cardiometabolic:L('Do not strain or hold your breath. With insulin or sugar-lowering tablets, check your sugar and keep a snack nearby.','ज़ोर न लगाएँ और साँस न रोकें। इंसुलिन या शुगर की गोली लेते हों तो शुगर जाँचें और पास में कुछ खाने को रखें।')}[a.focus];
   return [
-   {id:'sun',t:'7:00 AM',n:'Morning sunlight, Anulom Vilom & soaked seeds',
-    d:`15–20 minutes of sunlight before 10 AM and 5 minutes of Anulom Vilom (no breath-holding). Lukewarm water with soaked methi seeds, ${pick('4 peeled soaked almonds and 2 walnuts.','4 peeled soaked almonds and 2 walnuts ground into a smooth paste.')}`,
-    s:`Sunlight, Anulom Vilom 5 min; methi water; ${pick('4 soaked almonds, 2 walnuts','almond–walnut paste')}`,
-    a:'Sit where you can see the sky and breathe slowly. Come indoors if it is hot.',
-    c:'Early sun makes only limited vitamin D, so ask for a blood test. Ask first about methi with diabetes medicines or blood thinners. Skip nuts if allergic.'},
-   {id:'bf',t:'8:30 AM',n:'Calcium-rich breakfast',
-    d:pick(`Warm ragi cardamom milk porridge with roasted white til, OR a soft moong dal chilla ${egg?'with scrambled eggs (or grated paneer)':'stuffed with grated paneer'}.`,`Warm, smooth ragi cardamom milk porridge with ground roasted til${egg?', with soft scrambled egg if you like':''}.`)+(bp?' No sugar or jaggery.':''),
-    s:pick(`Ragi porridge with til, or moong chilla with ${egg?'eggs':'paneer'}`,'Smooth ragi porridge with ground til'),
-    a:'Eat sitting upright and unhurried. Ragi, til, milk and paneer all supply calcium.',
-    c:'With thyroid tablets, ask how far apart to keep them from calcium-rich food.'},
-   {id:'move',t:'10:00 AM',n:'15-minute bone & mobility routine',
-    d:`Warm up with 3 minutes of seated marching and ankle circles, then: ${wlRoutine(a).map(x=>x.n).join(', ')}.`,
-    s:'Exercises listed below',a:'Open a window, play soft music and move at the pace of your breath.',c:focusMove},
-   {id:'fruit',t:'11:00 AM',n:'Fruit & tender coconut water',
-    d:pick('A bowl of ripe papaya (or a banana) with fresh tender coconut water.','Mashed ripe banana or soft papaya with fresh tender coconut water.')+(bp?' Keep the portion small if you have diabetes.':''),
-    s:pick('Papaya or banana; coconut water*','Mashed banana or papaya; coconut water*'),
-    a:'Potassium-rich fruit and vegetables are part of DASH-style eating.',
-    c:'*Skip coconut water (and ask about fruit) with kidney disease, or if you take an ACE inhibitor, ARB or spironolactone, unless your doctor agrees: potassium can rise dangerously.'},
-   {id:'lunch',t:'1:30 PM',n:'Lunch and a short walk',
-    d:(nv?pick('Steamed rohu or mackerel turmeric curry with soft parboiled rice and cooked greens, plus dahi','Flaked, boneless rohu or mackerel in turmeric curry over very soft parboiled rice, with mashed greens and dahi'):pick('Soft jowar or multigrain phulkas, thick toor or masoor dal, cooked palak or methi and dahi','Phulka softened in thick toor or masoor dal (or soft rice), well-mashed palak or methi and dahi'))+`; ${walk}.`+(bp?' Very little salt, no pickle or papad.':''),
-    s:(nv?pick('Fish curry, soft rice, greens, dahi','Boneless fish, soft rice, mashed greens, dahi'):pick('Phulka, dal, palak/methi, dahi','Soft phulka or rice, dal, mashed greens, dahi'))+'; 10-minute gentle movement',
-    a:'A gentle walk after eating helps digestion and blood sugar.',
-    c:(nv?'Remove every fish bone. ':'')+'Calcium in palak is poorly absorbed, so rotate with methi, mustard or amaranth greens.'},
-   {id:'snack',t:'4:30 PM',n:pick('Makhana & tulsi-ginger tea','Moringa & moong soup'),
-    d:pick('Turmeric-roasted makhana with tulsi-ginger herbal tea.','Strained drumstick (moringa) and moong soup.')+(bp?' Unsalted and unsweetened.':''),
-    s:pick('Turmeric makhana; tulsi-ginger tea','Strained moringa-moong soup'),
-    a:'Take this break away from screens, ideally with family.',c:''},
-   {id:'dinner',t:'7:30 PM',n:'Early, light khichdi dinner',
-    d:pick('Vegetable moong dal khichdi with 1 tsp pure cow ghee.','Thin, well-mashed vegetable moong dal khichdi with 1 tsp pure cow ghee.'),
-    s:pick('Vegetable moong khichdi, 1 tsp ghee','Mashed moong khichdi, 1 tsp ghee'),
-    a:'An early, light meal leaves time to digest before sleep.',c:bp?'Keep ghee to the 1 teaspoon and go easy on salt.':''},
-   {id:'milk',t:'9:00 PM',n:'Haldi-Jaiphal Doodh & dim lights',
-    d:'Warm milk with a pinch of turmeric and only a tiny pinch of nutmeg. Dim the lights.'+(bp?' No sugar.':''),
-    s:'Turmeric-nutmeg milk; dim lights',a:'Regular bedtimes and low light protect sleep, which muscles need to recover.',
-    c:'Never more than a tiny pinch of nutmeg: large amounts are poisonous. Ask first if on blood thinners.'}
+   {id:'sun',t:'7:00 AM',n:L('Morning sunlight, Anulom Vilom & soaked seeds','सुबह की धूप, अनुलोम विलोम और भीगे बीज'),
+    d:L('15–20 minutes of sunlight before 10 AM and 5 minutes of Anulom Vilom (no breath-holding). Lukewarm water with soaked methi seeds, ','10 बजे से पहले 15–20 मिनट धूप और 5 मिनट अनुलोम विलोम (साँस न रोकें)। भीगी मेथी के साथ गुनगुना पानी, ')+pick(L('4 peeled soaked almonds and 2 walnuts.','4 भीगे छिले बादाम और 2 अखरोट।'),L('4 peeled soaked almonds and 2 walnuts ground into a smooth paste.','4 भीगे छिले बादाम और 2 अखरोट का महीन पेस्ट।')),
+    s:L('Sunlight, Anulom Vilom 5 min; methi water; ','धूप, अनुलोम विलोम 5 मिनट; मेथी पानी; ')+pick(L('4 soaked almonds, 2 walnuts','4 भीगे बादाम, 2 अखरोट'),L('almond–walnut paste','बादाम-अखरोट पेस्ट')),
+    a:L('Sit where you can see the sky and breathe slowly. Come indoors if it is hot.','ऐसी जगह बैठें जहाँ से आसमान दिखे और धीरे-धीरे साँस लें। गर्मी लगे तो अंदर आ जाएँ।'),
+    c:L('Early sun makes only limited vitamin D, so ask for a blood test. Ask first about methi with diabetes medicines or blood thinners. Skip nuts if allergic.','सुबह जल्दी की धूप से विटामिन D कम ही बनता है, इसलिए ख़ून की जाँच के बारे में पूछें। मधुमेह या खून पतला करने की दवा लेते हों तो मेथी से पहले डॉक्टर से पूछें। एलर्जी हो तो मेवे न लें।')},
+   {id:'bf',t:'8:30 AM',n:L('Calcium-rich breakfast','कैल्शियम से भरपूर नाश्ता'),
+    d:pick(L(`Warm ragi cardamom milk porridge with roasted white til, OR a soft moong dal chilla ${egg?'with scrambled eggs (or grated paneer)':'stuffed with grated paneer'}.`,`भुने सफ़ेद तिल के साथ इलायची वाला गर्म रागी-दूध दलिया, या ${egg?'अंडा भुर्जी (या कसे पनीर) के साथ':'कसा पनीर भरा'} नरम मूंग दाल चीला।`),L(`Warm, smooth ragi cardamom milk porridge with ground roasted til${egg?', with soft scrambled egg if you like':''}.`,`पिसे भुने तिल के साथ इलायची वाला गर्म, मुलायम रागी-दूध दलिया${egg?', चाहें तो नरम अंडा भुर्जी':''}।`))+(bp?L(' No sugar or jaggery.',' चीनी या गुड़ न डालें।'):''),
+    s:pick(L(`Ragi porridge with til, or moong chilla with ${egg?'eggs':'paneer'}`,`तिल वाला रागी दलिया, या ${egg?'अंडे':'पनीर'} के साथ मूंग चीला`),L('Smooth ragi porridge with ground til','पिसे तिल वाला मुलायम रागी दलिया')),
+    a:L('Eat sitting upright and unhurried. Ragi, til, milk and paneer all supply calcium.','सीधे बैठकर, बिना जल्दबाज़ी के खाएँ। रागी, तिल, दूध और पनीर से कैल्शियम मिलता है।'),
+    c:L('With thyroid tablets, ask how far apart to keep them from calcium-rich food.','थायरॉइड की गोली लेते हों तो पूछें कि कैल्शियम वाले भोजन से कितना अंतर रखें।')},
+   {id:'move',t:'10:00 AM',n:L('15-minute bone & mobility routine','15 मिनट का हड्डी और गतिशीलता व्यायाम'),
+    d:L('Warm up with 3 minutes of seated marching and ankle circles, then: ','पहले 3 मिनट बैठे-बैठे कदमताल करें और टखने घुमाएँ, फिर: ')+wlRoutine(a).map(x=>wlExN(x,lang)).join(', ')+L('.','।'),
+    s:L('Exercises listed below','नीचे लिखे व्यायाम'),a:L('Open a window, play soft music and move at the pace of your breath.','खिड़की खोलें, हल्का संगीत लगाएँ और अपनी साँस की गति से चलें।'),c:focusMove},
+   {id:'fruit',t:'11:00 AM',n:L('Fruit & tender coconut water','फल और नारियल पानी'),
+    d:pick(L('A bowl of ripe papaya (or a banana) with fresh tender coconut water.','एक कटोरी पका पपीता (या एक केला) और ताज़ा नारियल पानी।'),L('Mashed ripe banana or soft papaya with fresh tender coconut water.','मसला हुआ पका केला या नरम पपीता और ताज़ा नारियल पानी।'))+(bp?L(' Keep the portion small if you have diabetes.',' मधुमेह हो तो मात्रा कम रखें।'):''),
+    s:pick(L('Papaya or banana; coconut water*','पपीता या केला; नारियल पानी*'),L('Mashed banana or papaya; coconut water*','मसला केला या पपीता; नारियल पानी*')),
+    a:L('Potassium-rich fruit and vegetables are part of DASH-style eating.','पोटैशियम वाले फल और सब्ज़ियाँ DASH भोजन का हिस्सा हैं।'),
+    c:L('*Skip coconut water (and ask about fruit) with kidney disease, or if you take an ACE inhibitor, ARB or spironolactone, unless your doctor agrees: potassium can rise dangerously.','*गुर्दे की बीमारी हो, या ACE इनहिबिटर, ARB या स्पिरोनोलैक्टोन दवा लेते हों, तो डॉक्टर की सहमति के बिना नारियल पानी न पिएँ (फल के बारे में भी पूछें): ख़ून में पोटैशियम ख़तरनाक रूप से बढ़ सकता है।')},
+   {id:'lunch',t:'1:30 PM',n:L('Lunch and a short walk','दोपहर का भोजन और थोड़ी सैर'),
+    d:(nv?pick(L('Steamed rohu or mackerel turmeric curry with soft parboiled rice and cooked greens, plus dahi','हल्दी वाली भाप में पकी रोहू या मैकेरल करी, नरम उसना चावल, पकी हरी सब्ज़ी और दही'),L('Flaked, boneless rohu or mackerel in turmeric curry over very soft parboiled rice, with mashed greens and dahi','बिना काँटे की मसली रोहू या मैकेरल की हल्दी करी, बहुत नरम उसना चावल, मसला साग और दही')):pick(L('Soft jowar or multigrain phulkas, thick toor or masoor dal, cooked palak or methi and dahi','नरम ज्वार या मल्टीग्रेन फुलके, गाढ़ी तूर या मसूर दाल, पका पालक या मेथी और दही'),L('Phulka softened in thick toor or masoor dal (or soft rice), well-mashed palak or methi and dahi','गाढ़ी तूर या मसूर दाल में भिगोया फुलका (या नरम चावल), अच्छी तरह मसला पालक या मेथी और दही')))+`; ${walk}`+L('.','।')+(bp?L(' Very little salt, no pickle or papad.',' नमक बहुत कम, अचार या पापड़ नहीं।'):''),
+    s:(nv?pick(L('Fish curry, soft rice, greens, dahi','मछली करी, नरम चावल, साग, दही'),L('Boneless fish, soft rice, mashed greens, dahi','बिना काँटे की मछली, नरम चावल, मसला साग, दही')):pick(L('Phulka, dal, palak/methi, dahi','फुलका, दाल, पालक/मेथी, दही'),L('Soft phulka or rice, dal, mashed greens, dahi','नरम फुलका या चावल, दाल, मसला साग, दही')))+L('; 10-minute gentle movement','; 10 मिनट हल्की सैर'),
+    a:L('A gentle walk after eating helps digestion and blood sugar.','भोजन के बाद हल्की सैर पाचन और ब्लड शुगर में मदद करती है।'),
+    c:(nv?L('Remove every fish bone. ','मछली का हर काँटा निकालें। '):'')+L('Calcium in palak is poorly absorbed, so rotate with methi, mustard or amaranth greens.','पालक का कैल्शियम शरीर में कम घुलता है, इसलिए बदल-बदलकर मेथी, सरसों या चौलाई भी लें।')},
+   {id:'snack',t:'4:30 PM',n:pick(L('Makhana & tulsi-ginger tea','मखाना और तुलसी-अदरक चाय'),L('Moringa & moong soup','सहजन और मूंग का सूप')),
+    d:pick(L('Turmeric-roasted makhana with tulsi-ginger herbal tea.','हल्दी में भुने मखाने और तुलसी-अदरक की हर्बल चाय।'),L('Strained drumstick (moringa) and moong soup.','छना हुआ सहजन (मोरिंगा) और मूंग का सूप।'))+(bp?L(' Unsalted and unsweetened.',' बिना नमक और बिना चीनी।'):''),
+    s:pick(L('Turmeric makhana; tulsi-ginger tea','हल्दी मखाना; तुलसी-अदरक चाय'),L('Strained moringa-moong soup','छना सहजन-मूंग सूप')),
+    a:L('Take this break away from screens, ideally with family.','यह समय मोबाइल और टीवी से दूर, हो सके तो परिवार के साथ बिताएँ।'),c:''},
+   {id:'dinner',t:'7:30 PM',n:L('Early, light khichdi dinner','जल्दी और हल्की खिचड़ी'),
+    d:pick(L('Vegetable moong dal khichdi with 1 tsp pure cow ghee.','1 छोटी चम्मच गाय के शुद्ध घी के साथ सब्ज़ियों वाली मूंग दाल खिचड़ी।'),L('Thin, well-mashed vegetable moong dal khichdi with 1 tsp pure cow ghee.','1 छोटी चम्मच गाय के शुद्ध घी के साथ पतली, अच्छी तरह मसली सब्ज़ी वाली मूंग दाल खिचड़ी।')),
+    s:pick(L('Vegetable moong khichdi, 1 tsp ghee','सब्ज़ी मूंग खिचड़ी, 1 चम्मच घी'),L('Mashed moong khichdi, 1 tsp ghee','मसली मूंग खिचड़ी, 1 चम्मच घी')),
+    a:L('An early, light meal leaves time to digest before sleep.','जल्दी और हल्का भोजन सोने से पहले पचने का समय देता है।'),c:bp?L('Keep ghee to the 1 teaspoon and go easy on salt.','घी एक चम्मच ही रखें और नमक कम डालें।'):''},
+   {id:'milk',t:'9:00 PM',n:L('Haldi-Jaiphal Doodh & dim lights','हल्दी-जायफल दूध और धीमी रोशनी'),
+    d:L('Warm milk with a pinch of turmeric and only a tiny pinch of nutmeg. Dim the lights.','एक चुटकी हल्दी और बस ज़रा-सा जायफल डालकर गर्म दूध। रोशनी धीमी करें।')+(bp?L(' No sugar.',' चीनी न डालें।'):''),
+    s:L('Turmeric-nutmeg milk; dim lights','हल्दी-जायफल दूध; धीमी रोशनी'),a:L('Regular bedtimes and low light protect sleep, which muscles need to recover.','रोज़ एक समय पर सोना और धीमी रोशनी अच्छी नींद देती है, जो मांसपेशियों के आराम के लिए ज़रूरी है।'),
+    c:L('Never more than a tiny pinch of nutmeg: large amounts are poisonous. Ask first if on blood thinners.','जायफल बस ज़रा-सा ही लें: ज़्यादा मात्रा ज़हरीली होती है। खून पतला करने की दवा लेते हों तो पहले पूछें।')}
   ];
 }
+
+/* ---------- Read aloud (browser speech) ---------- */
+const wlSynth=window.speechSynthesis;
+let wlRun=0, wlBtn=null, wlKeep=null;
+const wlWait=ms=>new Promise(r=>setTimeout(r,ms));
+if(wlSynth){wlSynth.getVoices();wlSynth.onvoiceschanged=()=>wlSynth.getVoices()}
+function wlVoice(){
+  const vs=wlSynth.getVoices(), norm=v=>v.lang.replace('_','-').toLowerCase();
+  for(const w of wlH()?['hi-in','hi']:['en-in','en-gb','en']){const v=vs.find(v=>norm(v).startsWith(w));if(v)return v}
+  return null;
+}
+/* returns '' when speech can be used, otherwise a message for the reader */
+function wlNoVoice(){
+  if(!wlSynth||!window.SpeechSynthesisUtterance)return wlH()?'इस ब्राउज़र में आवाज़ नहीं चलती। लिंक को Chrome या Safari में खोलें।':'This browser cannot read aloud. Open the page in Chrome or Safari.';
+  if(wlH()&&wlSynth.getVoices().length&&!wlVoice())return 'इस फ़ोन या कंप्यूटर में हिंदी आवाज़ नहीं है। सेटिंग्स में “Text-to-speech” या “Spoken Content” से हिंदी आवाज़ जोड़ें।';
+  return '';
+}
+function wlSay(text){
+  return new Promise(done=>{
+    if(wlNoVoice())return done();
+    const u=new SpeechSynthesisUtterance(text), v=wlVoice();
+    u.lang=v?v.lang:(wlH()?'hi-IN':'en-IN');if(v)u.voice=v;u.rate=0.88;
+    const end=()=>{clearTimeout(t);done()}, t=setTimeout(end,4000+text.length*130);
+    u.onend=end;u.onerror=end;wlKeep=u;wlSynth.speak(u);
+  });
+}
+function wlStop(){
+  wlRun++;if(wlSynth)wlSynth.cancel();
+  if(wlBtn){wlBtn.innerHTML=wlBtn.dataset.label;wlBtn.classList.remove('on');wlBtn=null}
+  $$('.wl-count').forEach(e=>e.classList.add('hidden'));
+}
+function wlStart(btn){
+  wlStop();wlBtn=btn;btn.dataset.label=btn.innerHTML;btn.innerHTML='⏹ '+wlP('Stop');btn.classList.add('on');
+  return wlRun;
+}
+const wlNote=(btn,t)=>{const el=btn.closest('[data-wlcard]').querySelector('.wl-voice');el.textContent=t};
+function wlText(key){
+  const [kind,id]=key.split(':');
+  if(kind==='ex'){const x=WL_EX.find(e=>e.id===id),h=WL_EX_HI[id],s=wlH()?h:x;
+    return [wlExN(x),...s.steps,wlP('Reps')+': '+s.reps,wlP('Breathing')+': '+s.breath,wlP('Safety warning')+': '+s.safe]}
+  const s=wlRhythm(wlAns,wlLang).find(m=>m.id===id);
+  return [s.t,s.n,s.d,s.a,s.c.replace('*','')].filter(Boolean);
+}
+async function wlRead(btn){
+  if(btn===wlBtn)return wlStop();
+  const run=wlStart(btn), msg=wlNoVoice();wlNote(btn,msg);
+  if(msg)return wlStop();
+  wlSynth.resume();
+  /* one short utterance per sentence: long ones can cut off in some browsers */
+  for(const part of wlText(btn.dataset.say).flatMap(t=>t.split(/(?<=[.।?!])\s+/))){
+    if(run!==wlRun)return;await wlSay(part);
+  }
+  if(run===wlRun)wlStop();
+}
+
+/* ---------- Slow-tempo counter ---------- */
+const WL_NUM={en:['one','two','three','four','five','six','seven','eight','nine','ten'],hi:['एक','दो','तीन','चार','पाँच','छह','सात','आठ','नौ','दस']};
+/* phases: [English cue, Hindi cue, counts] */
+const WL_TEMPO={
+ sit:{reps:5,ph:[['Slowly rise up','धीरे-धीरे ऊपर उठें',2],['Hold','रुकें',2],['Slowly come down','धीरे-धीरे नीचे आएं',3]]},
+ heel:{reps:8,ph:[['Slowly rise up','धीरे-धीरे ऊपर उठें',2],['Hold','रुकें',2],['Slowly come down','धीरे-धीरे नीचे आएं',3]]},
+ wall:{reps:8,ph:[['Slowly lean towards the wall','धीरे-धीरे दीवार की ओर आएं',2],['Hold','रुकें',2],['Slowly push back','धीरे-धीरे वापस जाएं',3]]},
+ row:{reps:8,ph:[['Slowly draw your elbows back','कोहनियाँ धीरे-धीरे पीछे खींचें',2],['Hold and keep breathing','रुकें, साँस लेते रहें',3],['Slowly release','धीरे-धीरे ढीला छोड़ें',3]]},
+ tree:{reps:4,sides:true,ph:[['Hold the pose and keep breathing','इसी स्थिति में रुकें, साँस लेते रहें',10]]},
+ bridge:{reps:6,ph:[['Slowly rise up','धीरे-धीरे ऊपर उठें',2],['Hold and keep breathing','रुकें, साँस लेते रहें',3],['Slowly come down','धीरे-धीरे नीचे आएं',3]]}
+};
+async function wlCount(btn){
+  if(btn===wlBtn)return wlStop();
+  const run=wlStart(btn), x=WL_TEMPO[btn.dataset.count], hi=wlH(), nums=WL_NUM[wlLang];
+  const box=btn.closest('[data-wlcard]').querySelector('.wl-count'), [rep,cue,num]=box.children;
+  box.classList.remove('hidden');wlNote(btn,wlNoVoice());if(wlSynth)wlSynth.resume();
+  const both=async(text,min)=>{await Promise.all([wlSay(text),wlWait(min)])};
+  rep.textContent='';num.textContent='';cue.textContent=hi?'तैयार हो जाएँ':'Get ready';await both(cue.textContent,2000);
+  for(let r=1;r<=x.reps;r++){
+    if(run!==wlRun)return;
+    const side=x.sides?(r%2?(hi?' · पहली तरफ़':' · first side'):(hi?' · दूसरी तरफ़':' · other side')):'';
+    rep.textContent=(hi?`बार ${r} / ${x.reps}`:`Round ${r} of ${x.reps}`)+side;
+    if(x.sides&&r>1){num.textContent='';cue.textContent=hi?'अब तरफ़ बदलें':'Now change sides';await both(cue.textContent,4000)}
+    for(const [en,h,n] of x.ph){
+      if(run!==wlRun)return;
+      cue.textContent=hi?h:en;num.textContent='';await both(cue.textContent,900);
+      for(let i=0;i<n;i++){if(run!==wlRun)return;num.textContent=nums[i];await both(nums[i],1100)}
+    }
+  }
+  if(run!==wlRun)return;
+  rep.textContent='';num.textContent='🌿';cue.textContent=hi?'बहुत बढ़िया! अब आराम करें।':'Well done. Now rest.';await wlSay(cue.textContent);await wlWait(2500);
+  if(run===wlRun)wlStop();
+}
+
+/* ---------- WhatsApp check-in ---------- */
+function wlCheckinText(){
+  const hi=wlH(), meals=wlDay('nha:wl:done').ids, ex=wlDay('nha:wl:ex').ids, ok=wlValid(wlAns);
+  const date=new Date().toLocaleDateString(hi?'hi-IN':'en-GB',{day:'numeric',month:'long',year:'numeric'});
+  const list=ok?wlRoutine(wlAns):WL_EX, did=WL_EX.filter(x=>ex.includes(x.id));
+  const out=[hi?`🌿 आज की मेरी प्रगति (${date})`:`🌿 My progress today (${date})`,''];
+  if(ok){const steps=wlRhythm(wlAns,wlLang);
+    out.push(hi?`दिनचर्या: ${steps.length} में से ${meals.length} पूरे`:`Daily rhythm: ${meals.length} of ${steps.length} done`);
+    steps.forEach(s=>out.push(`${meals.includes(s.id)?'✅':'⬜'} ${s.t} ${s.n}`));out.push('')}
+  const n=list.filter(x=>ex.includes(x.id)).length;
+  out.push(hi?`व्यायाम: ${list.length} में से ${n} पूरे`:`Exercises: ${n} of ${list.length} done`);
+  did.forEach(x=>out.push('✅ '+wlExN(x)));
+  out.push('',hi?'आज कोई दर्द, चक्कर या गिरना? ':'Any pain, dizziness or fall today? ');
+  return out.join('\n');
+}
+const wlCheckinBtn=()=>`<a class="wl-wa wl-big" data-wlcheckin href="https://wa.me/" target="_blank" rel="noopener noreferrer">${wlT("Send Today's Progress on WhatsApp")}</a>`;
+
+/* ---------- Drawing ---------- */
 const wlDay=k=>{const d=wlGet(k,{}),today=ymd(new Date());return d.date===today?d:{date:today,ids:[]}};
 function wlTick(k,id,on){const d=wlDay(k);d.ids=d.ids.filter(i=>i!==id);if(on)d.ids.push(id);wlSet(k,d)}
 function wlDrawForm(){
-  $('#wlForm').innerHTML=WL_Q.map(([k,q,o])=>`<fieldset><legend class="serif text-2xl font-semibold text-obsidian-900 mb-2">${q}</legend><div class="grid gap-3 ${o.length===3?'sm:grid-cols-3':'sm:grid-cols-2'}">${o.map(([v,l])=>`<label class="wl-opt"><input type="radio" name="wl_${k}" value="${v}" ${wlAns[k]===v?'checked':''}>${l}</label>`).join('')}</div></fieldset>`).join('')+'<button type="submit" class="pill-btn on wl-big w-full sm:w-auto !px-10">Make my daily rhythm</button>';
+  const picked=Object.fromEntries(new FormData($('#wlForm')));
+  $('#wlForm').innerHTML=WL_Q.map(([k,q,o])=>`<fieldset><legend class="serif text-2xl font-semibold text-obsidian-900 mb-2">${wlT(q)}</legend><div class="grid gap-3 ${o.length===3?'sm:grid-cols-3':'sm:grid-cols-2'}">${o.map(([v,l])=>`<label class="wl-opt"><input type="radio" name="wl_${k}" value="${v}" ${(picked['wl_'+k]||wlAns[k])===v?'checked':''}>${wlT(l)}</label>`).join('')}</div></fieldset>`).join('')+`<button type="submit" class="pill-btn on wl-big w-full sm:w-auto !px-10">${wlT('Make my daily rhythm')}</button>`;
 }
-const wlBadge=()=>wlAns.spine==='yes'?'<span class="inline-block px-3 py-1 rounded-full bg-[#8c2318] text-white text-sm font-bold">🛡 Spine-Safe Filter Active</span>':'';
+const wlBadge=()=>wlAns.spine==='yes'?`<span class="inline-block px-3 py-1 rounded-full bg-[#8c2318] text-white text-sm font-bold">🛡 ${wlT('Spine-Safe Filter Active')}</span>`:'';
+const wlListen=key=>`<button type="button" class="pill-btn wl-big" data-say="${key}">🔊 ${wlP('Listen')}</button>`;
 function wlDrawResult(){
-  const box=$('#wlResult');if(!wlValid(wlAns)){box.innerHTML='';$('#wlPrint').innerHTML='';return}
-  const a=wlAns,steps=wlRhythm(a),done=wlDay('nha:wl:done');
-  const label=WL_Q.map(([k,,o])=>(k==='spine'?'Back history: ':'')+o.find(x=>x[0]===a[k])[1]);
+  const box=$('#wlResult'), top=`<div class="flex flex-wrap gap-3 mt-4">${wlCheckinBtn()}</div>`;
+  if(!wlValid(wlAns)){box.innerHTML='';$('#wlPrint').innerHTML='';return}
+  const a=wlAns,hi=wlH(),en=wlRhythm(a),steps=wlRhythm(a,wlLang),done=wlDay('nha:wl:done');
+  const label=WL_Q.map(([k,,o])=>{const l=o.find(x=>x[0]===a[k])[1];return k==='spine'?wlP('Back history')+': '+wlP(l):wlP(l)});
+  const warn='Forward-bending poses (Paschimottanasana, Uttanasana, toe touches), sit-ups, deep twists and the Pelvic Bridge are left out. Please get your doctor or physiotherapist’s clearance before starting. New or sudden back pain needs prompt medical review.';
   box.innerHTML=`<div class="card p-5 sm:p-8">
-   <div class="flex flex-wrap items-end justify-between gap-3"><div><h2 class="text-3xl font-bold text-obsidian-900" tabindex="-1" id="wlResultH">Your daily rhythm</h2><p class="mt-2">${label.map(l=>`<span class="tag">${l}</span>`).join('')} ${wlBadge()}</p></div></div>
-   ${a.spine==='yes'?'<div class="mt-4 p-4 rounded-xl border-l-8 border-[#a33e30] bg-[#a33e30]/5 text-base">Forward-bending poses (Paschimottanasana, Uttanasana, toe touches), sit-ups, deep twists and the Pelvic Bridge are left out. Please get your doctor or physiotherapist’s clearance before starting. New or sudden back pain needs prompt medical review.</div>':''}
-   ${a.texture==='soft'?'<p class="mt-3 text-sm text-stone-700">Coughing or choking when you swallow is not just a chewing problem: please see a doctor for a swallowing assessment.</p>':''}
+   <h2 class="text-3xl font-bold text-obsidian-900" tabindex="-1" id="wlResultH">${wlT('Your daily rhythm')}</h2><p class="mt-2">${label.map(l=>`<span class="tag">${l}</span>`).join('')} ${wlBadge()}</p>
+   ${a.spine==='yes'?`<div class="mt-4 p-4 rounded-xl border-l-8 border-[#a33e30] bg-[#a33e30]/5 text-base">${wlT(warn)}</div>`:''}
+   ${a.texture==='soft'?`<p class="mt-3 text-sm text-stone-700">${wlT('Coughing or choking when you swallow is not just a chewing problem: please see a doctor for a swallowing assessment.')}</p>`:''}
    <p class="mt-4 text-base font-semibold text-obsidian-900" id="wlProg" aria-live="polite"></p>
-   <ol class="mt-3 space-y-3">${steps.map(s=>{const on=done.ids.includes(s.id);return `<li><label class="flex items-start gap-4 p-4 rounded-2xl border-2 border-stone-200 bg-white cursor-pointer ${on?'wl-done':''}"><input type="checkbox" class="mt-1 !w-7 !h-7" data-wl="${s.id}" ${on?'checked':''}><span class="block"><span class="block text-sm font-bold text-champagne-600">${s.t}</span><span class="serif block text-2xl font-semibold text-obsidian-900">${s.n}</span><span class="block text-base text-stone-800 mt-1">${s.d}</span><span class="wl-anchor"><b>🌿 Nature &amp; Lifestyle Anchor:</b> ${s.a}</span>${s.c?`<span class="block text-sm text-[#8c2318] mt-2">⚠ ${s.c}</span>`:''}</span></label></li>`}).join('')}</ol>
-   <p class="text-sm text-stone-600 mt-4">Times are a guide. Calcium or vitamin D tablets, and any change to medicines, are decisions for your doctor.</p></div>`;
+   <ol class="mt-3 space-y-3">${steps.map((s,i)=>{const on=done.ids.includes(s.id),e=en[i];return `<li class="p-4 rounded-2xl border-2 border-stone-200 bg-white ${on?'wl-done':''}" data-wlcard><label class="flex items-start gap-4 cursor-pointer"><input type="checkbox" class="mt-1 !w-7 !h-7" data-wl="${s.id}" ${on?'checked':''}><span class="block"><span class="block text-sm font-bold text-champagne-600">${s.t}</span><span class="serif block text-2xl font-semibold text-obsidian-900">${wlBi(s.n,e.n)}</span><span class="block text-base text-stone-800 mt-1">${wlBi(s.d,e.d)}</span><span class="wl-anchor"><b>🌿 ${wlP('Nature & Lifestyle Anchor')}:</b> ${wlBi(s.a,e.a)}</span>${s.c?`<span class="block text-sm text-[#8c2318] mt-2">⚠ ${wlBi(s.c,e.c)}</span>`:''}</span></label><div class="mt-3 sm:pl-11">${wlListen('meal:'+s.id)}<p class="wl-voice text-sm text-[#8c2318] mt-1" role="status"></p></div></li>`}).join('')}</ol>
+   ${top}
+   <p class="text-sm text-stone-600 mt-4">${wlT('Times are a guide. Calcium or vitamin D tablets, and any change to medicines, are decisions for your doctor.')}</p></div>`;
   wlProgress();
-  $('#wlPrint').innerHTML=`<h1>My Weekly Wellness Chart</h1><p>Name: ______________________ &nbsp; Week starting: ______________ &nbsp; Doctor’s phone: ______________________</p><table><thead><tr><th>Time and meal or activity</th>${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<th>${d}</th>`).join('')}</tr></thead><tbody>${steps.map(s=>`<tr><th><b>${s.t}</b> <span style="font-weight:400">${s.s}</span></th>${'<td>☐</td>'.repeat(7)}</tr>`).join('')}</tbody></table><h2>My exercises</h2><ul>${wlRoutine(a).map(x=>`<li>☐ <b>${x.n.replace(/ \(.*\)/,'')}</b>: ${x.reps}</li>`).join('')}</ul><p><b>Stop and call for help:</b> chest pain, breathlessness, fainting, sudden severe back pain, new leg weakness, or a fall you cannot get up from.${a.spine==='yes'?' <b>No forward bending, sit-ups or bridge.</b>':''}</p><p>*No coconut water with kidney disease or ACE inhibitor, ARB or spironolactone unless your doctor agrees. Education, not medical advice.</p>`;
+  const days=hi?['सोम','मंगल','बुध','गुरु','शुक्र','शनि','रवि']:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const P=(h,e)=>hi?h:e;
+  $('#wlPrint').className=hi?'wl-print-hi':'';
+  $('#wlPrint').innerHTML=`<h1>${P('मेरा साप्ताहिक सेहत चार्ट','My Weekly Wellness Chart')}</h1><p>${P('नाम','Name')}: ______________________ &nbsp; ${P('सप्ताह शुरू','Week starting')}: ______________ &nbsp; ${P('डॉक्टर का फ़ोन','Doctor’s phone')}: ______________________</p><table><thead><tr><th>${P('समय और भोजन या काम','Time and meal or activity')}</th>${days.map(d=>`<th>${d}</th>`).join('')}</tr></thead><tbody>${steps.map((s,i)=>`<tr><th><b>${s.t}</b> <span style="font-weight:400">${s.s}</span>${hi?`<small lang="en">${en[i].s}</small>`:''}</th>${'<td>☐</td>'.repeat(7)}</tr>`).join('')}</tbody></table><h2>${P('मेरे व्यायाम','My exercises')}</h2><ul>${wlRoutine(a).map(x=>`<li>☐ <b>${wlExN(x).replace(/ \(.*\)/,'')}</b>${hi?` (${x.n.replace(/ \(.*\)/,'')})`:''}: ${hi?WL_EX_HI[x.id].reps:x.reps}</li>`).join('')}</ul><p><b>${P('रुकें और मदद बुलाएँ:','Stop and call for help:')}</b> ${P('सीने में दर्द, साँस फूलना, बेहोशी, अचानक तेज़ कमर दर्द, पैर में नई कमज़ोरी, या ऐसा गिरना कि उठ न पाएँ।','chest pain, breathlessness, fainting, sudden severe back pain, new leg weakness, or a fall you cannot get up from.')}${a.spine==='yes'?` <b>${P('आगे झुकना, सिट-अप या ब्रिज नहीं।','No forward bending, sit-ups or bridge.')}</b>`:''}</p><p>${P('*गुर्दे की बीमारी हो या ACE इनहिबिटर, ARB या स्पिरोनोलैक्टोन लेते हों तो डॉक्टर की सहमति के बिना नारियल पानी नहीं। यह जानकारी है, चिकित्सा सलाह नहीं।','*No coconut water with kidney disease or ACE inhibitor, ARB or spironolactone unless your doctor agrees. Education, not medical advice.')}</p>`;
 }
-function wlProgress(){const el=$('#wlProg');if(el){const all=$$('#wlResult [data-wl]');el.textContent=`${all.filter(c=>c.checked).length} of ${all.length} done today`}}
+function wlProgress(){const el=$('#wlProg');if(el){const all=$$('#wlResult [data-wl]'),n=all.filter(c=>c.checked).length;el.textContent=wlH()?`आज ${all.length} में से ${n} पूरे`:`${n} of ${all.length} done today`}}
 function wlDrawEx(){
-  const chips=(id,list,cur,attr)=>$(id).innerHTML=list.map(([k,l])=>`<button type="button" class="pill-btn wl-big ${cur===k?'on':''}" aria-pressed="${cur===k}" ${attr}="${k}">${l}</button>`).join('');
+  const chips=(id,list,cur,attr)=>$(id).innerHTML=list.map(([k,l])=>`<button type="button" class="pill-btn wl-big ${cur===k?'on':''}" aria-pressed="${cur===k}" ${attr}="${k}">${wlT(l)}</button>`).join('');
   chips('#wlFilterLevel',WL_LEVELS,wlLv,'data-wllv');chips('#wlFilterArea',WL_AREAS,wlArea,'data-wlarea');
-  const hide=wlAns.spine==='yes',done=wlDay('nha:wl:ex');
+  const hide=wlAns.spine==='yes',done=wlDay('nha:wl:ex'),hi=wlH();
   const list=WL_EX.filter(x=>(wlLv==='all'||x.lv.includes(wlLv))&&(wlArea==='all'||x.area===wlArea)&&!(hide&&(x.spine||x.forwardBend)));
-  $('#wlExCount').innerHTML=`${list.length} exercise${list.length===1?'':'s'} ${wlBadge()}`;
-  $('#wlExGrid').innerHTML=list.map(x=>{const on=done.ids.includes(x.id);return `<article class="card overflow-hidden flex flex-col ${on?'wl-done':''}">
+  $('#wlExCount').innerHTML=`${hi?`${list.length} व्यायाम`:`${list.length} exercise${list.length===1?'':'s'}`} ${wlBadge()}`;
+  $('#wlExGrid').innerHTML=list.map(x=>{const on=done.ids.includes(x.id),s=hi?WL_EX_HI[x.id]:x;return `<article class="card overflow-hidden flex flex-col ${on?'wl-done':''}" data-wlcard>
    <div class="wl-frame"><img src="images/wellness/${x.file}.webp" alt="${x.alt}" width="800" height="600" loading="lazy" decoding="async" onerror="this.remove()"></div>
-   ${x.credit?`<p class="px-5 pt-2 text-xs text-stone-500">${x.note?x.note+' ':''}Picture: <a class="underline" href="${wlCredit(x)}" target="_blank" rel="noopener noreferrer">BruceBlaus</a>, <a class="underline" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized.</p>`:''}
-   <div class="p-5 flex flex-col grow"><h3 class="text-2xl font-bold text-obsidian-900">${x.n}</h3><p class="text-base font-semibold text-sage-700" lang="hi-Latn">${x.hi}</p><p class="mt-1">${x.pills.map(t=>`<span class="tag">${t}</span>`).join('')}</p>
-    <ol class="list-decimal pl-5 mt-2 text-base space-y-1">${x.steps.map(t=>`<li>${t}</li>`).join('')}</ol><p class="text-sm mt-2"><b>Reps:</b> ${x.reps}</p><p class="text-sm mt-1"><b>Breathing:</b> ${x.breath}</p>
-    <div class="mt-auto"><span class="wl-safe"><b>⚠ Safety warning:</b> ${x.safe}</span><label class="wl-opt mt-3"><input type="checkbox" data-wlex="${x.id}" ${on?'checked':''}>Mark Done</label></div></div></article>`}).join('')||'<p class="text-base text-stone-600">No exercises match these filters.</p>';
+   <div class="p-5 flex flex-col grow"><h3 class="text-2xl font-bold text-obsidian-900">${wlBi(s.n,x.n)}</h3>${hi?'':`<p class="text-base font-semibold text-sage-700" lang="hi-Latn">${x.hi}</p>`}<p class="mt-1">${s.pills.map(t=>`<span class="tag">${t}</span>`).join('')}</p>
+    <div class="flex flex-wrap gap-2 mt-3">${wlListen('ex:'+x.id)}<button type="button" class="pill-btn wl-big" data-count="${x.id}">▶ ${wlP('Slow count')}</button></div>
+    <p class="wl-voice text-sm text-[#8c2318] mt-1" role="status"></p>
+    <div class="wl-count hidden" aria-live="off"><p></p><p></p><p></p></div>
+    <ol class="list-decimal pl-5 mt-3 text-base space-y-2">${s.steps.map((t,i)=>`<li>${wlBi(t,x.steps[i])}</li>`).join('')}</ol><p class="text-sm mt-2"><b>${wlP('Reps')}:</b> ${wlBi(s.reps,x.reps)}</p><p class="text-sm mt-1"><b>${wlP('Breathing')}:</b> ${wlBi(s.breath,x.breath)}</p>
+    <div class="mt-auto"><span class="wl-safe"><b>⚠ ${wlP('Safety warning')}:</b> ${wlBi(s.safe,x.safe)}</span><label class="wl-opt mt-3"><input type="checkbox" data-wlex="${x.id}" ${on?'checked':''}>${wlT('Mark Done')}</label></div></div></article>`}).join('')||`<p class="text-base text-stone-600">${wlT('No exercises match these filters.')}</p>`;
+  $('#wlCheckin').innerHTML=wlCheckinBtn();
 }
-$('#wlTeam').innerHTML=WL_TEAM.map(([i,t,l])=>`<article class="card p-5"><div class="w-14 h-14 rounded-full bg-sage-100 flex items-center justify-center text-2xl" aria-hidden="true">${i}</div><h3 class="text-xl font-bold text-obsidian-900 mt-3">${t}</h3><ul class="list-disc pl-5 mt-2 text-sm text-stone-700 space-y-1">${l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
-const wlMsg=t=>{$('#wlShare').innerHTML=`<p class="text-base font-semibold text-[#8c2318]">${t}</p>`};
+function wlDrawTeam(){
+  $('#wlTeam').innerHTML=WL_TEAM.map(([i,t,l],n)=>{const h=WL_TEAM_HI[n];return `<article class="card p-5"><div class="w-14 h-14 rounded-full bg-sage-100 flex items-center justify-center text-2xl" aria-hidden="true">${i}</div><h3 class="text-xl font-bold text-obsidian-900 mt-3">${wlBi(h[0],t)}</h3><ul class="list-disc pl-5 mt-2 text-sm text-stone-700 space-y-1">${l.map((x,j)=>`<li>${wlBi(h[1][j],x)}</li>`).join('')}</ul></article>`}).join('');
+}
+function wlDrawPage(){
+  $$('#view-wellness [data-t]').forEach(el=>{el.dataset.en??=el.innerHTML;const hi=WL_PAGE_HI[el.dataset.t];el.innerHTML=wlBi(hi,el.dataset.en)});
+  $('#view-wellness').lang=wlLang;
+  $$('.wl-lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===wlLang));
+}
+function wlAll(){wlStop();wlDrawPage();wlDrawForm();wlDrawResult();wlDrawEx();wlDrawTeam();$('#wlShare').innerHTML='';$('#wlErr').textContent=''}
+function wlSetLang(l){wlLang=l==='hi'?'hi':'en';wlSet('nha:wl:lang',wlLang);wlAll()}
+
+const wlMsg=t=>{$('#wlShare').innerHTML=`<p class="text-base font-semibold text-[#8c2318]">${wlT(t)}</p>`};
 async function wlShare(){
   if(!wlValid(wlAns)){wlMsg('Answer the five questions first, then share.');return}
   const url=wlLink();let copied=false;try{await navigator.clipboard.writeText(url);copied=true}catch(e){}
-  $('#wlShare').innerHTML=`<p class="text-base font-semibold text-sage-700">${copied?'Link copied.':'Copy this link:'} It contains the five answers, including health details, so send it only to family.</p><div class="flex flex-wrap gap-2 mt-2"><input readonly aria-label="Plan link" value="${esc(url)}" class="!w-full sm:!w-auto sm:grow"><a class="pill-btn on wl-big" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=${encodeURIComponent('Your daily wellness plan: '+url)}">Send on WhatsApp</a></div>`;
+  $('#wlShare').innerHTML=`<p class="text-base font-semibold text-sage-700">${wlP(copied?'Link copied.':'Copy this link:')} ${wlP('It contains the five answers, including health details, so send it only to family.')}</p><div class="flex flex-wrap gap-2 mt-2"><input readonly aria-label="Plan link" value="${esc(url)}" class="!w-full sm:!w-auto sm:grow"><a class="pill-btn on wl-big" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=${encodeURIComponent(wlP('Your daily wellness plan')+': '+url)}">${wlP('Send on WhatsApp')}</a></div>`;
 }
-function wlPrint(){if(!wlValid(wlAns)){wlMsg('Answer the five questions first, then print.');return}document.body.classList.add('printing-fridge');window.print()}
+function wlPrint(){if(!wlValid(wlAns)){wlMsg('Answer the five questions first, then print.');return}wlStop();document.body.classList.add('printing-fridge');window.print()}
 $('#wlForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),a={};WL_Q.forEach(([k])=>a[k]=f.get('wl_'+k));
-  if(!wlValid(a)){$('#wlErr').textContent='Please answer all five questions.';return}
-  $('#wlErr').textContent='';$('#wlShare').innerHTML='';wlAns=a;wlSet('nha:wl:ans',a);wlSet('nha:wl:done',{date:ymd(new Date()),ids:[]});wlLv=a.mobility;wlArea='all';
+  if(!wlValid(a)){$('#wlErr').textContent=wlP('Please answer all five questions.');return}
+  wlStop();$('#wlErr').textContent='';$('#wlShare').innerHTML='';wlAns=a;wlSet('nha:wl:ans',a);wlSet('nha:wl:done',{date:ymd(new Date()),ids:[]});wlLv=a.mobility;wlArea='all';
   if(location.search||location.hash.startsWith('#wellness?'))history.replaceState(null,'',location.pathname+'#wellness');
   wlDrawResult();wlDrawEx();$('#wlResult').scrollIntoView({behavior:'smooth'});$('#wlResultH').focus({preventScroll:true})});
 $('#view-wellness').addEventListener('click',e=>{
-  const l=e.target.closest('[data-wllv]'),r=e.target.closest('[data-wlarea]'),f=e.target.closest('.wl-fs [data-fs]');
-  if(l){wlLv=l.dataset.wllv;wlDrawEx();$(`[data-wllv="${wlLv}"]`).focus()}
-  if(r){wlArea=r.dataset.wlarea;wlDrawEx();$(`[data-wlarea="${wlArea}"]`).focus()}
+  const q=s=>e.target.closest(s);
+  const l=q('[data-wllv]'),r=q('[data-wlarea]'),f=q('.wl-fs [data-fs]'),say=q('[data-say]'),count=q('[data-count]'),wa=q('[data-wlcheckin]'),lang=q('[data-lang]');
+  if(l){wlStop();wlLv=l.dataset.wllv;wlDrawEx();$(`[data-wllv="${wlLv}"]`).focus()}
+  if(r){wlStop();wlArea=r.dataset.wlarea;wlDrawEx();$(`[data-wlarea="${wlArea}"]`).focus()}
   if(f)setFS(+f.dataset.fs);
-  if(e.target.closest('#wlShareBtn'))wlShare();
-  if(e.target.closest('#wlPrintTop'))wlPrint();
+  if(lang)wlSetLang(lang.dataset.lang);
+  if(say)wlRead(say);
+  if(count)wlCount(count);
+  if(wa)wa.href='https://wa.me/?text='+encodeURIComponent(wlCheckinText());
+  if(q('#wlShareBtn'))wlShare();
+  if(q('#wlPrintTop'))wlPrint();
 });
 $('#view-wellness').addEventListener('change',e=>{
   const c=e.target.closest('[data-wl]'),x=e.target.closest('[data-wlex]');
-  if(c){wlTick('nha:wl:done',c.dataset.wl,c.checked);c.closest('label').classList.toggle('wl-done',c.checked);wlProgress()}
+  if(c){wlTick('nha:wl:done',c.dataset.wl,c.checked);c.closest('[data-wlcard]').classList.toggle('wl-done',c.checked);wlProgress()}
   if(x){wlTick('nha:wl:ex',x.dataset.wlex,x.checked);x.closest('article').classList.toggle('wl-done',x.checked)}
 });
 window.addEventListener('afterprint',()=>document.body.classList.remove('printing-fridge'));
-window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#wellness?')&&wlFromURL()){wlDrawForm();wlDrawResult();wlDrawEx()}});
-function setFS(n){document.documentElement.dataset.fs=n;$$('#fsBar button,.wl-fs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fs===String(n)));wlSet('nha:fs',n)}
+window.addEventListener('hashchange',()=>{wlStop();if(location.hash.startsWith('#wellness?')&&wlFromURL())wlAll()});
+window.addEventListener('pagehide',wlStop);
+$$('#langBar button').forEach(b=>b.onclick=()=>wlSetLang(b.dataset.lang));
+function setFS(n){document.documentElement.dataset.fs=n;$$('#fsBar button,.wl-fs button[data-fs]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fs===String(n)));wlSet('nha:fs',n)}
 $$('#fsBar button').forEach(b=>b.onclick=()=>setFS(+b.dataset.fs));
 setFS([0,1,2].includes(wlGet('nha:fs',0))?wlGet('nha:fs',0):0);
 
-wlFromURL();wlDrawForm();wlDrawResult();wlDrawEx();
+wlFromURL();wlAll();
 if(new URLSearchParams(location.search).has('mobility')&&!location.hash)history.replaceState(null,'',location.pathname+location.search+'#wellness');
 drawApo();initSim();drawSources();
-$('#view-sources').lastElementChild.querySelector('ul')?.insertAdjacentHTML('beforeend',WL_EX.filter(x=>x.credit).map(x=>`<li><a class="underline" href="${wlCredit(x)}" target="_blank" rel="noopener noreferrer">${x.n} drawing</a>: BruceBlaus, CC BY-SA 4.0 (resized). Other Senior Wellness exercise drawings are original to this site.</li>`).join(''));setLens('both');route();
+$('#view-sources').lastElementChild.querySelector('ul')?.insertAdjacentHTML('beforeend','<li>Senior Wellness exercise pictures: AI-generated illustrations (Google Gemini), provided by the site author. They show the general idea; follow the written steps and safety notes.</li>');setLens('both');route();
 </script>
 </body>
 </html>
