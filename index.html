@@ -8,7 +8,12 @@
 <meta property="og:title" content="Natural Healing Atlas">
 <meta property="og:description" content="Natural options by condition, credited to the practitioners who taught them and graded against modern evidence. Free, no ads, optional on-device profile.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#121715">
+<meta name="theme-color" content="#1f4a3e">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Healing Atlas">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23121715'/%3E%3Cpath d='M16 5c6 3.5 9 9 5.500 16-2 3.500-5.500 6-5.500 7 0-1-3.500-3.500-5.500-7C7 14 10 8.500 16 5Z' fill='%23cfa96e'/%3E%3C/svg%3E">
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -343,6 +348,13 @@ tailwind.config = {
   .wl-bi{display:block}
   .wl-en{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:max(.74em,.78rem);font-weight:400;line-height:1.35;opacity:.75;text-transform:none;letter-spacing:0}
   .wl-wa{min-height:56px;padding:.6rem 1.4rem;border-radius:9999px;background:#0f6b4f;color:#fff;font-weight:700;text-align:center}
+  .wl-picked{border-color:#1f4a3e!important;background:#e4efe7!important;box-shadow:inset 0 0 0 2px #1f4a3e}
+  .wl-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.2rem;text-align:center}
+  .wl-week li{display:flex;flex-direction:column;gap:.2rem;padding:.5rem .1rem;border-radius:12px;background:#f3f1ec;font-size:.72rem;min-width:0;overflow:hidden;color:#26312d}
+  .wl-week li b{font-size:1.15rem;line-height:1.2}
+  .wl-week li.active{background:#d6e8dc}
+  .wl-week li.rest{background:#ece9f2}
+  .wl-week li.today{outline:2px solid #1f4a3e}
   .wl-count{margin-top:.6rem;padding:.9rem;border-radius:16px;background:#e4efe7;border:2px solid #275c4d;color:#14332a;text-align:center}
   .wl-count p:nth-child(1){font-size:.95rem;font-weight:600}
   .wl-count p:nth-child(2){font-size:1.4rem;font-weight:700}
@@ -372,8 +384,13 @@ tailwind.config = {
     #wlPrint tr{break-inside:avoid}
     #wlPrint small{display:block;font-size:7.5pt;font-weight:400;color:#444;line-height:1.15}
     #wlPrint.wl-print-hi{font-family:'Noto Sans Devanagari',sans-serif}
-    #wlPrint.wl-print-hi :is(th,td){padding-top:1pt;padding-bottom:1pt;line-height:1.25}
-    #wlPrint.wl-print-hi h1{font-size:17pt}
+    #wlPrint :is(th,td){padding-top:1pt;padding-bottom:1pt;line-height:1.25}
+    #wlPrint h1{font-size:16pt;margin:0}
+    #wlPrint p{margin:2pt 0}
+    #wlPrint .wl-sos{border:1.5pt solid #000;border-radius:4pt;padding:3pt 7pt;margin-top:4pt;break-inside:avoid;font-size:9.5pt}
+    #wlPrint .wl-sos p{margin:1pt 0;font-size:8.5pt}
+    #wlPrint .wl-sosgrid{display:grid;grid-template-columns:1fr 1fr;column-gap:14pt}
+    #wlPrint .wl-sosgrid span{border-bottom:.6pt solid #888;padding-top:6pt;line-height:1.2}
     #wlPrint ul{columns:2;column-gap:14pt;margin:2pt 0;padding:0;list-style:none;font-size:9.5pt;line-height:1.3}
     #wlPrint h2{font-size:11pt;margin:5pt 0 1pt}
     #wlPrint td{text-align:center;vertical-align:middle;font-size:20pt;color:#777}
@@ -525,8 +542,10 @@ tailwind.config = {
     <span class="flex items-center gap-1 p-1 rounded-full glass-pill-bar wl-lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="hi" lang="hi">हिंदी (Hindi)</button></span>
     <button type="button" class="pill-btn wl-big" id="wlShareBtn" data-t="share">🔗 Share Plan Link</button>
     <button type="button" class="pill-btn wl-big" id="wlPrintTop" data-t="print">🖨 Print Fridge Chart</button>
+    <button type="button" class="pill-btn wl-big" id="wlIcsBtn" data-t="remind">⏰ Set Daily Phone Reminders</button>
     <div id="wlShare" class="w-full" aria-live="polite"></div>
   </div>
+  <div id="wlInstall" class="wl-noprint"></div>
   <div class="flex flex-wrap gap-3 mt-4 wl-noprint">
     <a class="pill-btn wl-big" href="#wellness-planner" data-t="start">Start the planner</a>
     <a class="pill-btn wl-big" href="#wellness-exercises" data-t="see">See the exercises</a>
@@ -540,7 +559,10 @@ tailwind.config = {
     <form id="wlForm" class="mt-5 space-y-6" novalidate></form>
     <p id="wlErr" class="text-base font-semibold text-[#8c2318] mt-3" role="alert"></p>
   </div>
-  <div id="wlResult" class="mt-8 scroll-mt-4"></div>
+  <div id="wlFeel" class="mt-8 scroll-mt-4 wl-noprint"></div>
+  <div id="wlResult" class="mt-4 scroll-mt-4"></div>
+  <div id="wlWeek" class="mt-6 wl-noprint"></div>
+  <div id="wlPrep" class="mt-4 wl-noprint"></div>
 
   <div id="wellness-exercises" class="mt-12 scroll-mt-4">
     <h2 class="text-3xl sm:text-4xl font-bold text-obsidian-900" data-t="ex">Safe home bone &amp; mobility exercises</h2>
@@ -790,7 +812,7 @@ tailwind.config = {
     <h2 class="text-2xl font-semibold text-obsidian-900">Privacy</h2>
     <ul class="list-disc pl-5 space-y-1.5">
       <li>There is no advertising, no analytics and no server-side account on this site, and it sets no cookies. If you use the optional My Plan profile, your name, email, plans and daily logs are stored only in your own browser’s local storage on this device. They are never sent to us or anyone else. Clearing browser data deletes them, so download a backup if you want to keep them. Your searches and filter choices also stay in your browser.</li>
-      <li>Senior Wellness answers, today’s ticked boxes and your text-size and language choices are also kept only in this browser’s local storage. Clearing your browser data removes them. The read-aloud buttons use your device’s own speech voices (some browsers send the text to their voice provider), and the WhatsApp buttons open WhatsApp with a message that you choose whether to send.</li>
+      <li>Senior Wellness answers, today’s ticked boxes and your text-size, language, daily energy check-in, weekly tracker and shopping ticks are also kept only in this browser’s local storage. Clearing your browser data removes them. The read-aloud buttons use your device’s own speech voices (some browsers send the text to their voice provider), and the WhatsApp buttons open WhatsApp with a message that you choose whether to send.</li>
       <li>The page loads fonts from Google Fonts and a styling library from the Tailwind CDN, so those providers can see your IP address and browser details under their own policies.</li>
       <li>The site is hosted on Vercel, which keeps standard server logs (such as IP address and requested page) for security and operation.</li>
     </ul>
@@ -3046,7 +3068,7 @@ const WL_TEAM_HI=[
 ];
 const WL_PAGE_HI={
  kicker:'वरिष्ठजनों के लिए हड्डी और चलने-फिरने की सेहत',title:'मज़बूत हड्डियाँ, सधे हुए क़दम',intro:'बुज़ुर्गों के लिए एक कोमल दिनचर्या: जाना-पहचाना भारतीय भोजन, सहारे के साथ सुरक्षित व्यायाम और शांत साँस। पाँच सवालों के जवाब दें और इसे अपने हिसाब से ढालें।',
- share:'🔗 योजना का लिंक भेजें',print:'🖨 फ्रिज चार्ट प्रिंट करें',start:'सवाल शुरू करें',see:'व्यायाम देखें',roles:'विशेषज्ञ भूमिकाएँ',
+ share:'🔗 योजना का लिंक भेजें',remind:'⏰ रोज़ के फ़ोन रिमाइंडर लगाएँ',print:'🖨 फ्रिज चार्ट प्रिंट करें',start:'सवाल शुरू करें',see:'व्यायाम देखें',roles:'विशेषज्ञ भूमिकाएँ',
  before:'<b>शुरू करने से पहले:</b> यह सामान्य जानकारी है, डॉक्टर का पर्चा नहीं। अगर पिछले एक साल में फ्रैक्चर हुआ हो या आप गिरे हों, दिल या गुर्दे की बीमारी हो, इंसुलिन या खून पतला करने की दवा लेते हों, या खड़े होने पर चक्कर आता हो, तो पहले अपने डॉक्टर या फ़िज़ियोथेरेपिस्ट से पूछें। सीने में दर्द, साँस फूलना, बेहोशी, अचानक तेज़ कमर दर्द, पैरों में नई कमज़ोरी या सुन्नपन हो, या गिरने के बाद खड़े न हो पाएँ तो <b>तुरंत आपातकालीन सेवा को फ़ोन करें।</b>',
  q:'आपके पाँच सवाल',qsub:'परिवार का कोई सदस्य आपके साथ भर सकता है। जवाब केवल इसी ब्राउज़र में रहते हैं।',
  ex:'हड्डी और गतिशीलता के सुरक्षित घरेलू व्यायाम',exsub:'धीरे-धीरे करें, साँस कभी न रोकें, और दर्द, चक्कर या साँस फूलने पर रुक जाएँ। बताई गई गिनती हल्की शुरुआत है, इसे पूरा करना ज़रूरी नहीं।',
@@ -3059,12 +3081,13 @@ const wlBi=(hi,en)=>wlH()?`<span class="wl-bi">${hi}<span class="wl-en" lang="en
 const wlT=en=>wlBi(WL_HI[en]||en,en);                          /* Hindi with small English underneath */
 const wlExN=(x,l=wlLang)=>l==='hi'?WL_EX_HI[x.id].n:x.n;
 
-function wlRhythm(a,lang='en'){
+function wlRhythm(a,lang='en',feel='good'){
   const L=(en,hi)=>lang==='hi'?hi:en;
   const soft=a.texture==='soft', bp=a.focus==='cardiometabolic', egg=a.diet!=='lacto-veg', nv=a.diet==='non-veg', pick=(n,s)=>soft?s:n;
-  const walk={chair:L('then 10 minutes of seated marching, or a short walk with your walker','फिर 10 मिनट कुर्सी पर बैठे-बैठे कदमताल करें, या वॉकर के साथ थोड़ा टहलें'),supported:L('then a 10-minute gentle indoor walk near a counter or wall','फिर काउंटर या दीवार के पास 10 मिनट घर के अंदर धीरे-धीरे टहलें'),independent:L('then a 10-minute gentle indoor walk','फिर 10 मिनट घर के अंदर धीरे-धीरे टहलें')}[a.mobility];
+  const walk={chair:L('then 10 minutes of seated marching, or a short walk with your walker','फिर 10 मिनट कुर्सी पर बैठे-बैठे कदमताल करें, या वॉकर के साथ थोड़ा टहलें'),supported:L('then a 10-minute gentle indoor walk near a counter or wall','फिर काउंटर या दीवार के पास 10 मिनट घर के अंदर धीरे-धीरे टहलें'),independent:L('then a 10-minute gentle indoor walk','फिर 10 मिनट घर के अंदर धीरे-धीरे टहलें')}[feel==='good'?a.mobility:'none']
+    ||(feel==='stiff'?L('then a few minutes of gentle seated marching','फिर कुछ मिनट बैठे-बैठे हल्की कदमताल करें'):L('then sit upright and rest (no walk today)','फिर सीधे बैठकर आराम करें (आज सैर नहीं)'));
   const focusMove={bones:L('Regular gentle loading matters more than effort on any one day.','किसी एक दिन ज़्यादा ज़ोर लगाने से बेहतर है रोज़ हल्का अभ्यास।'),joints:L('Warm stiff joints first with a warm towel or shower, and stay in a comfortable range.','पहले अकड़े जोड़ों को गर्म तौलिये या गुनगुने पानी से सेंकें, और आराम की सीमा में ही हिलाएँ।'),cardiometabolic:L('Do not strain or hold your breath. With insulin or sugar-lowering tablets, check your sugar and keep a snack nearby.','ज़ोर न लगाएँ और साँस न रोकें। इंसुलिन या शुगर की गोली लेते हों तो शुगर जाँचें और पास में कुछ खाने को रखें।')}[a.focus];
-  return [
+  const steps=[
    {id:'sun',t:'7:00 AM',n:L('Morning sunlight, Anulom Vilom & soaked seeds','सुबह की धूप, अनुलोम विलोम और भीगे बीज'),
     d:L('15–20 minutes of sunlight before 10 AM and 5 minutes of Anulom Vilom (no breath-holding). Lukewarm water with soaked methi seeds, ','10 बजे से पहले 15–20 मिनट धूप और 5 मिनट अनुलोम विलोम (साँस न रोकें)। भीगी मेथी के साथ गुनगुना पानी, ')+pick(L('4 peeled soaked almonds and 2 walnuts.','4 भीगे छिले बादाम और 2 अखरोट।'),L('4 peeled soaked almonds and 2 walnuts ground into a smooth paste.','4 भीगे छिले बादाम और 2 अखरोट का महीन पेस्ट।')),
     s:L('Sunlight, Anulom Vilom 5 min; methi water; ','धूप, अनुलोम विलोम 5 मिनट; मेथी पानी; ')+pick(L('4 soaked almonds, 2 walnuts','4 भीगे बादाम, 2 अखरोट'),L('almond–walnut paste','बादाम-अखरोट पेस्ट')),
@@ -3101,6 +3124,14 @@ function wlRhythm(a,lang='en'){
     s:L('Turmeric-nutmeg milk; dim lights','हल्दी-जायफल दूध; धीमी रोशनी'),a:L('Regular bedtimes and low light protect sleep, which muscles need to recover.','रोज़ एक समय पर सोना और धीमी रोशनी अच्छी नींद देती है, जो मांसपेशियों के आराम के लिए ज़रूरी है।'),
     c:L('Never more than a tiny pinch of nutmeg: large amounts are poisonous. Ask first if on blood thinners.','जायफल बस ज़रा-सा ही लें: ज़्यादा मात्रा ज़हरीली होती है। खून पतला करने की दवा लेते हों तो पहले पूछें।')}
   ];
+  const by=id=>steps.find(x=>x.id===id);
+  if(feel==='stiff')Object.assign(by('move'),{n:L('Short, gentle seated routine','छोटा और हल्का बैठकर व्यायाम'),d:L('2 minutes of seated marching, ankle circles and shoulder rolls, then: ','2 मिनट बैठे-बैठे कदमताल, टखने और कंधे घुमाना, फिर: ')+wlRoutine(a).filter(x=>WL_GENTLE[x.id]).map(x=>wlExN(x,lang)).join(', ')+L(' (half the usual repetitions).',' (आधी गिनती)।'),s:L('Gentle exercises','हल्के व्यायाम')});
+  if(feel!=='good'){const w=by('lunch');w.n=L('Lunch and rest','दोपहर का भोजन और आराम')}
+  if(feel==='unwell'){
+    const sun=by('sun');sun.n=L('Rest, water & soaked seeds','आराम, पानी और भीगे बीज');sun.d=L('No sun or breathing practice today. Stay indoors and sit. Take your soaked seeds and water as usual if you feel able.','आज धूप या प्राणायाम नहीं। अंदर बैठकर आराम करें। ठीक लगे तो भीगे बीज और पानी रोज़ की तरह लें।');sun.a=L('Open a window for fresh air and let someone know how you feel.','ताज़ी हवा के लिए खिड़की खोलें और किसी को अपनी तबीयत बताएँ।');
+    return steps.filter(x=>x.id!=='move');
+  }
+  return steps;
 }
 
 /* ---------- Read aloud (browser speech) ---------- */
@@ -3141,8 +3172,8 @@ const wlNote=(btn,t)=>{const el=btn.closest('[data-wlcard]').querySelector('.wl-
 function wlText(key){
   const [kind,id]=key.split(':');
   if(kind==='ex'){const x=WL_EX.find(e=>e.id===id),h=WL_EX_HI[id],s=wlH()?h:x;
-    return [wlExN(x),...s.steps,wlP('Reps')+': '+s.reps,wlP('Breathing')+': '+s.breath,wlP('Safety warning')+': '+s.safe]}
-  const s=wlRhythm(wlAns,wlLang).find(m=>m.id===id);
+    return [wlExN(x),...s.steps,wlP('Reps')+': '+(wlFeel()==='stiff'&&WL_GENTLE[id]?WL_GENTLE[id][wlH()?1:0]:s.reps),wlP('Breathing')+': '+s.breath,wlP('Safety warning')+': '+s.safe]}
+  const s=wlRhythm(wlAns,wlLang,wlFeel()).find(m=>m.id===id);
   return [s.t,s.n,s.d,s.a,s.c.replace('*','')].filter(Boolean);
 }
 async function wlRead(btn){
@@ -3170,7 +3201,7 @@ const WL_TEMPO={
 };
 async function wlCount(btn){
   if(btn===wlBtn)return wlStop();
-  const run=wlStart(btn), x=WL_TEMPO[btn.dataset.count], hi=wlH(), nums=WL_NUM[wlLang];
+  const run=wlStart(btn), t=WL_TEMPO[btn.dataset.count], x={...t,reps:wlFeel()==='stiff'?Math.ceil(t.reps/2):t.reps}, hi=wlH(), nums=WL_NUM[wlLang];
   const box=btn.closest('[data-wlcard]').querySelector('.wl-count'), [rep,cue,num]=box.children;
   box.classList.remove('hidden');wlNote(btn,wlNoVoice());if(wlSynth)wlSynth.resume();
   const both=async(text,min)=>{await Promise.all([wlSay(text),wlWait(min)])};
@@ -3195,10 +3226,11 @@ async function wlCount(btn){
 function wlCheckinText(){
   const hi=wlH(), meals=wlDay('nha:wl:done').ids, ex=wlDay('nha:wl:ex').ids, ok=wlValid(wlAns);
   const date=new Date().toLocaleDateString(hi?'hi-IN':'en-GB',{day:'numeric',month:'long',year:'numeric'});
-  const list=ok?wlRoutine(wlAns):WL_EX, did=WL_EX.filter(x=>ex.includes(x.id));
+  const list=wlToday(ok?wlRoutine(wlAns):WL_EX), did=WL_EX.filter(x=>ex.includes(x.id));
   const out=[hi?`🌿 आज की मेरी प्रगति (${date})`:`🌿 My progress today (${date})`,''];
-  if(ok){const steps=wlRhythm(wlAns,wlLang);
-    out.push(hi?`दिनचर्या: ${steps.length} में से ${meals.length} पूरे`:`Daily rhythm: ${meals.length} of ${steps.length} done`);
+  const f=WL_FEEL.find(x=>x[0]===wlFeel());out.splice(1,0,(hi?'आज की तबीयत: ':'Feeling: ')+f[hi?3:2]);
+  if(ok){const steps=wlRhythm(wlAns,wlLang,wlFeel());
+    out.push(hi?`दिनचर्या: ${steps.length} में से ${steps.filter(s=>meals.includes(s.id)).length} पूरे`:`Daily rhythm: ${steps.filter(s=>meals.includes(s.id)).length} of ${steps.length} done`);
     steps.forEach(s=>out.push(`${meals.includes(s.id)?'✅':'⬜'} ${s.t} ${s.n}`));out.push('')}
   const n=list.filter(x=>ex.includes(x.id)).length;
   out.push(hi?`व्यायाम: ${list.length} में से ${n} पूरे`:`Exercises: ${n} of ${list.length} done`);
@@ -3207,6 +3239,124 @@ function wlCheckinText(){
   return out.join('\n');
 }
 const wlCheckinBtn=()=>`<a class="wl-wa wl-big" data-wlcheckin href="https://wa.me/" target="_blank" rel="noopener noreferrer">${wlT("Send Today's Progress on WhatsApp")}</a>`;
+
+/* ---------- How are you feeling today ---------- */
+const WL_FEEL=[['good','🌞','Energetic','चुस्त महसूस कर रहे हैं'],['stiff','🌤','Stiff / Tired','अकड़न / थकान'],['unwell','🌧','Dizzy / Unwell','चक्कर / तबीयत ठीक नहीं']];
+const wlFeel=()=>{const f=wlGet('nha:wl:feel',{});return f.date===ymd(new Date())&&f.v?f.v:'good'};
+const wlToday=list=>{const f=wlFeel();return f==='unwell'?[]:f==='stiff'?list.filter(x=>WL_GENTLE[x.id]):list};
+/* gentle choices for a stiff or tired day, with repetitions halved */
+const WL_GENTLE={row:['4–5 gentle squeezes, hold each for 3 seconds.','4–5 बार हल्के से, हर बार 3 सेकंड रुकें।'],bridge:['3–4 small lifts, hold each for 3 seconds.','3–4 बार हल्का उठाएँ, हर बार 3 सेकंड रुकें।']};
+function wlDrawFeel(){
+  const f=wlFeel(),hi=wlH(),P=(e,h)=>wlBi(h,e);
+  const notify='https://wa.me/?text='+encodeURIComponent(hi?'🙏 आज मुझे चक्कर आ रहे हैं या तबीयत ठीक नहीं है, इसलिए मैं आराम कर रहा/रही हूँ। कृपया मुझे फ़ोन करें।':'🙏 I am feeling dizzy or unwell today, so I am resting. Please give me a call.');
+  $('#wlFeel').innerHTML=`<div class="card p-4 sm:p-6"><h2 class="text-2xl font-bold text-obsidian-900">${P('How are you feeling today?','आज आप कैसा महसूस कर रहे हैं?')}</h2>
+   <div class="grid sm:grid-cols-3 gap-3 mt-3" role="group" aria-label="${hi?'आज की तबीयत':'Today’s energy'}">${WL_FEEL.map(([k,i,en,h])=>`<button type="button" class="wl-opt justify-center ${f===k?'wl-picked':''}" aria-pressed="${f===k}" data-feel="${k}"><span aria-hidden="true">${i}</span><span>${P(en,h)}</span></button>`).join('')}</div>
+   ${f==='stiff'?`<div class="wl-anchor !text-base !p-4">${P('Go gently today. Only seated and gentle movements are shown, with repetitions halved. Start with 2 minutes of seated marching, ankle circles and shoulder rolls.','आज धीरे चलें। केवल बैठकर होने वाले और हल्के व्यायाम दिखाए गए हैं, और गिनती आधी कर दी गई है। पहले 2 मिनट बैठे-बैठे कदमताल करें, टखने और कंधे घुमाएँ।')}</div>`:''}
+   ${f==='unwell'?`<div class="mt-4 p-4 rounded-2xl border-2 border-[#a33e30] bg-[#a33e30]/5 text-base" role="alert">
+     <p class="text-xl font-bold text-[#8c2318]">${P('Rest today. No exercises.','आज आराम करें। कोई व्यायाम नहीं।')}</p>
+     <ul class="list-disc pl-5 mt-2 space-y-2"><li>${P('Sit or lie down. Get up slowly, and only with someone or a firm support nearby.','बैठ जाएँ या लेट जाएँ। धीरे-धीरे उठें, और तभी जब कोई पास हो या पक्का सहारा हो।')}</li><li>${P('Take small sips of water, unless your doctor has limited your fluids.','पानी के छोटे-छोटे घूँट लें, बशर्ते डॉक्टर ने पानी कम पीने को न कहा हो।')}</li><li>${P('If you have a machine at home, check blood pressure and, with diabetes, blood sugar.','घर में मशीन हो तो ब्लड प्रेशर जाँचें, और मधुमेह हो तो शुगर भी।')}</li></ul>
+     <p class="mt-3 font-bold text-[#8c2318]">${P('Call emergency services now for chest pain, breathlessness, fainting, a drooping face, a weak arm or leg, trouble speaking, a sudden severe headache or a fall.','सीने में दर्द, साँस फूलना, बेहोशी, चेहरा टेढ़ा होना, हाथ या पैर में कमज़ोरी, बोलने में दिक्कत, अचानक तेज़ सिरदर्द या गिरने पर तुरंत आपातकालीन सेवा को फ़ोन करें।')}</p>
+     <a class="wl-wa wl-big mt-3" target="_blank" rel="noopener noreferrer" href="${notify}">${P('Notify Family on WhatsApp','परिवार को WhatsApp पर बताएँ')}</a></div>`:''}</div>`;
+}
+function wlSetFeel(v){wlStop();wlSet('nha:wl:feel',{date:ymd(new Date()),v});wlLog();wlDrawFeel();wlDrawResult();wlDrawEx();wlDrawWeek();$(`[data-feel="${v}"]`).focus({preventScroll:true})}
+
+/* ---------- Weekly consistency: active days are celebrated, rest days are never marked as missed ---------- */
+function wlLog(){
+  const log=wlGet('nha:wl:log',{}),today=ymd(new Date()),moved=wlGet('nha:wl:moved','')===today;
+  const active=moved||wlDay('nha:wl:ex').ids.length>0||wlDay('nha:wl:done').ids.includes('move');
+  if(active)log[today]='active';else if(wlFeel()!=='good')log[today]='rest';else delete log[today];
+  Object.keys(log).sort().slice(0,-60).forEach(k=>delete log[k]);wlSet('nha:wl:log',log);
+}
+function wlDrawWeek(){
+  const hi=wlH(),log=wlGet('nha:wl:log',{}),now=new Date();
+  const days=[6,5,4,3,2,1,0].map(n=>{const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-n);return {d,s:log[ymd(d)]||'',today:!n}});
+  const n=days.filter(x=>x.s==='active').length;
+  const msg=n===0?(hi?'हर दिन एक नई शुरुआत है। जब मन करे, एक छोटा-सा क़दम बढ़ाएँ।':'Every day is a fresh start. One small movement counts whenever you are ready.'):n<3?(hi?`इस हफ़्ते ${n} सक्रिय दिन। बहुत अच्छी शुरुआत!`:`${n} active day${n>1?'s':''} this week. A lovely start!`):(hi?`इस हफ़्ते ${n} सक्रिय दिन। शाबाश!`:`${n} active days this week. Wonderful!`);
+  const moved=wlGet('nha:wl:moved','')===ymd(now);
+  $('#wlWeek').innerHTML=`<div class="card p-4 sm:p-6"><h2 class="text-2xl font-bold text-obsidian-900">${wlBi('मेरा हफ़्ता','My gentle week')}</h2>
+   <p class="text-base font-semibold text-sage-700 mt-1" aria-live="polite">${msg}</p>
+   <ol class="wl-week mt-3">${days.map(x=>`<li class="${x.s} ${x.today?'today':''}"><span>${x.d.toLocaleDateString(hi?'hi-IN':'en-GB',{weekday:'short'})}</span><b aria-hidden="true">${x.s==='active'?'🌿':x.s==='rest'?'🌙':'·'}</b><span class="sr-only">${x.s==='active'?(hi?'सक्रिय':'active'):x.s==='rest'?(hi?'आराम':'rest'):''}</span></li>`).join('')}</ol>
+   <p class="text-sm text-stone-600 mt-2">${wlBi('🌿 सक्रिय दिन · 🌙 आराम का दिन। आराम भी देखभाल का हिस्सा है।','🌿 active day · 🌙 rest day. Rest is part of looking after yourself.')}</p>
+   ${wlFeel()==='unwell'?'':`<button type="button" class="pill-btn wl-big mt-3 ${moved?'on':''}" aria-pressed="${moved}" id="wlMoved">${moved?'✓ ':''}${hi?'आज मैंने थोड़ी हलचल की':'I moved a little today'}</button>`}</div>`;
+}
+
+/* ---------- Weekly grocery list and night-before prep ---------- */
+function wlGroceries(a){
+  const soft=a.texture==='soft',nv=a.diet==='non-veg',egg=a.diet!=='lacto-veg';
+  /* [id, English, Hindi]; rough amounts for one person for one week */
+  const g=[
+   ['ragi','Ragi (finger millet) flour, 300 g','रागी का आटा, 300 ग्राम'],
+   ['methi','Methi (fenugreek) seeds, 50 g','मेथी दाना, 50 ग्राम'],
+   ['nuts','Almonds (about 30) and walnuts (14)','बादाम (लगभग 30) और अखरोट (14)'],
+   ['til','White til (sesame), 100 g','सफ़ेद तिल, 100 ग्राम'],
+   ['moong','Moong dal, 500 g','मूंग दाल, 500 ग्राम'],
+   !nv&&['dal','Toor or masoor dal, 250 g','तूर या मसूर दाल, 250 ग्राम'],
+   !nv&&['atta','Jowar or multigrain atta, 500 g','ज्वार या मल्टीग्रेन आटा, 500 ग्राम'],
+   ['rice',(nv?'Parboiled rice, 750 g':'Rice for khichdi, 250 g'),(nv?'उसना चावल, 750 ग्राम':'खिचड़ी के लिए चावल, 250 ग्राम')],
+   nv&&['fish','Rohu or mackerel, about 700 g (buy fresh in 2–3 lots)','रोहू या मैकेरल, लगभग 700 ग्राम (2–3 बार में ताज़ा लें)'],
+   egg&&['egg','Eggs, 6–7','अंडे, 6–7'],
+   !egg&&!soft&&['paneer','Paneer, 250 g','पनीर, 250 ग्राम'],
+   ['milk','Milk, 3 litres','दूध, 3 लीटर'],
+   ['dahi','Dahi (curd), 1 kg','दही, 1 किलो'],
+   ['greens','Greens: palak, methi, mustard or amaranth, 1 kg','हरी पत्तेदार सब्ज़ी: पालक, मेथी, सरसों या चौलाई, 1 किलो'],
+   ['veg','Vegetables for khichdi, 1 kg','खिचड़ी के लिए सब्ज़ियाँ, 1 किलो'],
+   soft?['moringa','Drumsticks or moringa for soup','सूप के लिए सहजन (मोरिंगा)']:['makhana','Makhana, 100 g','मखाना, 100 ग्राम'],
+   !soft&&['tulsi','Tulsi and fresh ginger','तुलसी और ताज़ा अदरक'],
+   ['fruit','Ripe bananas (7) or papaya','पके केले (7) या पपीता'],
+   ['coco','Tender coconuts (only if safe for you: see the 11 AM note)','नारियल पानी (केवल अगर आपके लिए सुरक्षित हो: 11 बजे की सावधानी देखें)'],
+   ['spice','Turmeric, cardamom, whole nutmeg, a little cow ghee','हल्दी, इलायची, साबुत जायफल, थोड़ा गाय का घी']
+  ];
+  return g.filter(Boolean);
+}
+const WL_PREP=[
+ ['p1','Soak 1 teaspoon of methi seeds in a covered glass of water.','1 छोटी चम्मच मेथी दाना ढके गिलास में भिगोएँ।'],
+ ['p2','Soak 4 almonds (peel them in the morning).','4 बादाम भिगोएँ (सुबह छिलका उतारें)।'],
+ ['p3','Rinse and soak moong dal for tomorrow’s chilla, khichdi or soup (keep it in the fridge in hot weather).','कल के चीले, खिचड़ी या सूप के लिए मूंग दाल धोकर भिगोएँ (गर्मी में फ्रिज में रखें)।']
+];
+function wlDrawPrep(){
+  const hi=wlH(),open=$('#wlPrep details')?.open,ok=wlValid(wlAns),got=wlGet('nha:wl:shop',[]),night=wlDay('nha:wl:night').ids;
+  const row=(attr,id,en,h,on)=>`<li><label class="wl-opt !min-h-[52px]"><input type="checkbox" ${attr}="${id}" ${on?'checked':''}><span>${wlBi(h,en)}</span></label></li>`;
+  $('#wlPrep').innerHTML=`<details class="card p-4 sm:p-6" ${open?'open':''}><summary class="cursor-pointer text-2xl font-bold text-obsidian-900 serif">🛒 ${hi?'हफ़्ते का राशन और रात की तैयारी':'Weekly groceries & night-before prep'}</summary>
+   <h3 class="text-xl font-bold text-obsidian-900 mt-4">${wlBi('रात की 2 मिनट की तैयारी','Night-before 2-minute prep')}</h3>
+   <ul class="mt-2 space-y-2">${WL_PREP.map(([id,en,h])=>row('data-night',id,en,h,night.includes(id))).join('')}</ul>
+   <h3 class="text-xl font-bold text-obsidian-900 mt-5">${wlBi('इस हफ़्ते की ख़रीदारी','This week’s shopping')}</h3>
+   ${ok?`<p class="text-sm text-stone-600">${wlBi('एक व्यक्ति के लिए अंदाज़न मात्रा। एलर्जी हो या डॉक्टर ने मना किया हो तो वह चीज़ छोड़ दें।','Rough amounts for one person. Leave out anything you are allergic to or told to avoid.')}</p>
+   <ul class="mt-2 grid sm:grid-cols-2 gap-2">${wlGroceries(wlAns).map(([id,en,h])=>row('data-shop',id,en,h,got.includes(id))).join('')}</ul>
+   <button type="button" class="pill-btn wl-big mt-3" id="wlShopClear">${hi?'नया हफ़्ता: निशान हटाएँ':'New week: clear ticks'}</button>`:`<p class="text-base mt-2">${wlBi('अपने भोजन के हिसाब से सूची के लिए पहले पाँच सवालों के जवाब दें।','Answer the five questions to get a list for your diet.')}</p>`}</details>`;
+}
+
+/* ---------- Daily reminders (.ics calendar file) ---------- */
+function wlIcs(){
+  const hi=wlH(),d=new Date(),p=n=>String(n).padStart(2,'0'),day=''+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate());
+  const stamp=d.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',url=location.origin+'/#wellness';
+  const ev=[
+   ['sun','073000',hi?'🌞 सुबह की धूप और मेथी पानी':'🌞 Morning sun & methi water',hi?'थोड़ी धूप लें और भीगी मेथी का पानी पिएँ।':'A little sunlight and your soaked methi water.'],
+   ['move','103000',hi?'🌿 घर पर हड्डियों का व्यायाम':'🌿 Home bone routine',hi?'धीरे-धीरे, सहारे के साथ। चक्कर या तबीयत ठीक न हो तो आज आराम करें।':'Slowly and with support. If dizzy or unwell, rest today.'],
+   ['dinner','193000',hi?'🍲 जल्दी और हल्का रात का भोजन':'🍲 Early, light dinner',hi?'आराम से बैठकर खाएँ।':'Sit comfortably and eat unhurried.']
+  ];
+  const text=s=>s.replace(/\\/g,'\\\\').replace(/([;,])/g,'\\$1');
+  /* calendar lines may be at most 75 bytes; continuation lines start with a space */
+  const fold=line=>{const enc=new TextEncoder();let out='',cur='';for(const ch of line){if(enc.encode(cur+ch).length>73){out+=cur+'\r\n ';cur=''}cur+=ch}return out+cur};
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Natural Healing Atlas//Senior Wellness//EN','CALSCALE:GREGORIAN'];
+  ev.forEach(([id,t,title,desc])=>lines.push('BEGIN:VEVENT',`UID:nha-${id}@natural-healing-atlas.vercel.app`,`DTSTAMP:${stamp}`,`DTSTART:${day}T${t}`,'DURATION:PT15M','RRULE:FREQ=DAILY',`SUMMARY:${text(title)}`,`DESCRIPTION:${text(desc+' '+url)}`,'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${text(title)}`,'TRIGGER:PT0M','END:VALARM','END:VEVENT'));
+  lines.push('END:VCALENDAR');
+  return lines.map(fold).join('\r\n')+'\r\n';
+}
+function wlReminders(){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([wlIcs()],{type:'text/calendar;charset=utf-8'}));a.download='daily-wellness-reminders.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+  $('#wlShare').innerHTML=`<p class="text-base font-semibold text-sage-700">${wlBi('रिमाइंडर फ़ाइल डाउनलोड हो गई। उसे खोलें और “Add All” या “कैलेंडर में जोड़ें” चुनें: 7:30 सुबह, 10:30 सुबह और 7:30 शाम।','Reminder file downloaded. Open it and choose “Add All” or “Add to calendar”: 7:30 AM, 10:30 AM and 7:30 PM.')}</p><p class="text-sm text-stone-600">${wlBi('यह कैलेंडर सूचना है, घड़ी का अलार्म नहीं। कुछ Android फ़ोन पर फ़ाइल न खुले तो Google Calendar को कंप्यूटर पर खोलकर इंपोर्ट करें।','These are calendar notifications, not clock alarms. If an Android phone cannot open the file, import it into Google Calendar from a computer.')}</p>`;
+}
+
+/* ---------- Add to home screen ---------- */
+let wlPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();wlPrompt=e;if(typeof wlDrawInstall==='function')wlDrawInstall()});
+function wlDrawInstall(){
+  const box=$('#wlInstall'),installed=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  if(installed||wlGet('nha:wl:noinstall',false)){box.innerHTML='';return}
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const how=wlPrompt?'':ios?wlBi('iPhone/iPad: Safari में Share बटन (⬆) दबाएँ, फिर “Add to Home Screen” चुनें। ऐप के अंदर पाँच सवालों के जवाब शायद एक बार फिर देने पड़ें।','iPhone/iPad: in Safari tap Share (⬆), then “Add to Home Screen”. You may need to answer the five questions once more inside the app.'):wlBi('Android: Chrome में ⋮ मेन्यू दबाएँ, फिर “Add to Home screen” या “Install app” चुनें।','Android: in Chrome tap the ⋮ menu, then “Add to Home screen” or “Install app”.');
+  box.innerHTML=`<div class="card p-4 mt-4 flex flex-wrap items-center gap-3 border-l-8 border-sage-700"><span class="text-3xl" aria-hidden="true">📲</span><div class="grow min-w-[12rem]"><p class="font-bold text-obsidian-900 text-base">${wlBi('इसे ऐप की तरह फ़ोन की होम स्क्रीन पर रखें','Keep this on your home screen like an app')}</p><p class="text-sm text-stone-700">${how}</p></div>${wlPrompt?`<button type="button" class="pill-btn on wl-big" id="wlInstallBtn">${wlH()?'इंस्टॉल करें':'Install'}</button>`:''}<button type="button" class="pill-btn wl-big" id="wlInstallNo">${wlH()?'बंद करें':'Dismiss'}</button></div>`;
+}
 
 /* ---------- Drawing ---------- */
 const wlDay=k=>{const d=wlGet(k,{}),today=ymd(new Date());return d.date===today?d:{date:today,ids:[]}};
@@ -3220,7 +3370,7 @@ const wlListen=key=>`<button type="button" class="pill-btn wl-big" data-say="${k
 function wlDrawResult(){
   const box=$('#wlResult'), top=`<div class="flex flex-wrap gap-3 mt-4">${wlCheckinBtn()}</div>`;
   if(!wlValid(wlAns)){box.innerHTML='';$('#wlPrint').innerHTML='';return}
-  const a=wlAns,hi=wlH(),en=wlRhythm(a),steps=wlRhythm(a,wlLang),done=wlDay('nha:wl:done');
+  const a=wlAns,hi=wlH(),feel=wlFeel(),en=wlRhythm(a,'en',feel),steps=wlRhythm(a,wlLang,feel),done=wlDay('nha:wl:done'),wEn=wlRhythm(a),wk=wlRhythm(a,wlLang);
   const label=WL_Q.map(([k,,o])=>{const l=o.find(x=>x[0]===a[k])[1];return k==='spine'?wlP('Back history')+': '+wlP(l):wlP(l)});
   const warn='Forward-bending poses (Paschimottanasana, Uttanasana, toe touches), sit-ups, deep twists and the Pelvic Bridge are left out. Please get your doctor or physiotherapist’s clearance before starting. New or sudden back pain needs prompt medical review.';
   box.innerHTML=`<div class="card p-5 sm:p-8">
@@ -3235,23 +3385,27 @@ function wlDrawResult(){
   const days=hi?['सोम','मंगल','बुध','गुरु','शुक्र','शनि','रवि']:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
   const P=(h,e)=>hi?h:e;
   $('#wlPrint').className=hi?'wl-print-hi':'';
-  $('#wlPrint').innerHTML=`<h1>${P('मेरा साप्ताहिक सेहत चार्ट','My Weekly Wellness Chart')}</h1><p>${P('नाम','Name')}: ______________________ &nbsp; ${P('सप्ताह शुरू','Week starting')}: ______________ &nbsp; ${P('डॉक्टर का फ़ोन','Doctor’s phone')}: ______________________</p><table><thead><tr><th>${P('समय और भोजन या काम','Time and meal or activity')}</th>${days.map(d=>`<th>${d}</th>`).join('')}</tr></thead><tbody>${steps.map((s,i)=>`<tr><th><b>${s.t}</b> <span style="font-weight:400">${s.s}</span>${hi?`<small lang="en">${en[i].s}</small>`:''}</th>${'<td>☐</td>'.repeat(7)}</tr>`).join('')}</tbody></table><h2>${P('मेरे व्यायाम','My exercises')}</h2><ul>${wlRoutine(a).map(x=>`<li>☐ <b>${wlExN(x).replace(/ \(.*\)/,'')}</b>${hi?` (${x.n.replace(/ \(.*\)/,'')})`:''}: ${hi?WL_EX_HI[x.id].reps:x.reps}</li>`).join('')}</ul><p><b>${P('रुकें और मदद बुलाएँ:','Stop and call for help:')}</b> ${P('सीने में दर्द, साँस फूलना, बेहोशी, अचानक तेज़ कमर दर्द, पैर में नई कमज़ोरी, या ऐसा गिरना कि उठ न पाएँ।','chest pain, breathlessness, fainting, sudden severe back pain, new leg weakness, or a fall you cannot get up from.')}${a.spine==='yes'?` <b>${P('आगे झुकना, सिट-अप या ब्रिज नहीं।','No forward bending, sit-ups or bridge.')}</b>`:''}</p><p>${P('*गुर्दे की बीमारी हो या ACE इनहिबिटर, ARB या स्पिरोनोलैक्टोन लेते हों तो डॉक्टर की सहमति के बिना नारियल पानी नहीं। यह जानकारी है, चिकित्सा सलाह नहीं।','*No coconut water with kidney disease or ACE inhibitor, ARB or spironolactone unless your doctor agrees. Education, not medical advice.')}</p>`;
+  $('#wlPrint').innerHTML=`<h1>${P('मेरा साप्ताहिक सेहत चार्ट','My Weekly Wellness Chart')}</h1><p>${P('सप्ताह शुरू','Week starting')}: ______________</p><table><thead><tr><th>${P('समय और भोजन या काम','Time and meal or activity')}</th>${days.map(d=>`<th>${d}</th>`).join('')}</tr></thead><tbody>${wk.map((s,i)=>`<tr><th><b>${s.t}</b> <span style="font-weight:400">${s.s}</span>${hi?`<small lang="en">${wEn[i].s}</small>`:''}</th>${'<td>☐</td>'.repeat(7)}</tr>`).join('')}</tbody></table><h2>${P('मेरे व्यायाम','My exercises')}</h2><ul>${wlRoutine(a).map(x=>`<li>☐ <b>${wlExN(x).replace(/ \(.*\)/,'')}</b>${hi?` (${x.n.replace(/ \(.*\)/,'')})`:''}: ${hi?WL_EX_HI[x.id].reps:x.reps}</li>`).join('')}</ul><p><b>${P('रुकें और मदद बुलाएँ:','Stop and call for help:')}</b> ${P('सीने में दर्द, साँस फूलना, बेहोशी, अचानक तेज़ कमर दर्द, पैर में नई कमज़ोरी, या ऐसा गिरना कि उठ न पाएँ।','chest pain, breathlessness, fainting, sudden severe back pain, new leg weakness, or a fall you cannot get up from.')}${a.spine==='yes'?` <b>${P('आगे झुकना, सिट-अप या ब्रिज नहीं।','No forward bending, sit-ups or bridge.')}</b>`:''}</p><p>${P('*गुर्दे की बीमारी हो या ACE इनहिबिटर, ARB या स्पिरोनोलैक्टोन लेते हों तो डॉक्टर की सहमति के बिना नारियल पानी नहीं। यह जानकारी है, चिकित्सा सलाह नहीं।','*No coconut water with kidney disease or ACE inhibitor, ARB or spironolactone unless your doctor agrees. Education, not medical advice.')}</p>
+  <div class="wl-sos"><b>${P('ज़रूरी स्वास्थ्य और आपातकालीन जानकारी','Quick Health & Emergency Info')}</b>${hi?' <span lang="en">/ Quick Health &amp; Emergency Info</span>':''}
+  <p>${P('योजना से','From the plan')}: ${label.join(' · ')}</p>
+  <div class="wl-sosgrid">${[['नाम और उम्र','Name & age'],['ब्लड ग्रुप','Blood group'],['बीमारियाँ','Medical conditions'],['एलर्जी','Allergies'],['दवाएँ और मात्रा','Medicines & doses'],['खून पतला करने की दवा / इंसुलिन','Blood thinner / insulin'],['परिवार का संपर्क और फ़ोन','Family contact & phone'],['डॉक्टर और फ़ोन','Doctor & phone'],['अस्पताल','Preferred hospital'],['एम्बुलेंस नंबर','Ambulance number']].map(([h,e])=>`<span>${hi?h+' / '+e:e}:</span>`).join('')}</div></div>`;
 }
 function wlProgress(){const el=$('#wlProg');if(el){const all=$$('#wlResult [data-wl]'),n=all.filter(c=>c.checked).length;el.textContent=wlH()?`आज ${all.length} में से ${n} पूरे`:`${n} of ${all.length} done today`}}
 function wlDrawEx(){
   const chips=(id,list,cur,attr)=>$(id).innerHTML=list.map(([k,l])=>`<button type="button" class="pill-btn wl-big ${cur===k?'on':''}" aria-pressed="${cur===k}" ${attr}="${k}">${wlT(l)}</button>`).join('');
   chips('#wlFilterLevel',WL_LEVELS,wlLv,'data-wllv');chips('#wlFilterArea',WL_AREAS,wlArea,'data-wlarea');
   const hide=wlAns.spine==='yes',done=wlDay('nha:wl:ex'),hi=wlH();
-  const list=WL_EX.filter(x=>(wlLv==='all'||x.lv.includes(wlLv))&&(wlArea==='all'||x.area===wlArea)&&!(hide&&(x.spine||x.forwardBend)));
+  const feel=wlFeel(),list=wlToday(WL_EX.filter(x=>(wlLv==='all'||x.lv.includes(wlLv))&&(wlArea==='all'||x.area===wlArea)&&!(hide&&(x.spine||x.forwardBend))));
+  ['#wlFilterLevel','#wlFilterArea','#wlExCount'].forEach(i=>$(i).classList.toggle('hidden',feel==='unwell'));
   $('#wlExCount').innerHTML=`${hi?`${list.length} व्यायाम`:`${list.length} exercise${list.length===1?'':'s'}`} ${wlBadge()}`;
-  $('#wlExGrid').innerHTML=list.map(x=>{const on=done.ids.includes(x.id),s=hi?WL_EX_HI[x.id]:x;return `<article class="card overflow-hidden flex flex-col ${on?'wl-done':''}" data-wlcard>
+  $('#wlExGrid').innerHTML=list.map(x=>{const on=done.ids.includes(x.id),s={...(hi?WL_EX_HI[x.id]:x)},reps=feel==='stiff'?WL_GENTLE[x.id]:null,repEn=reps?reps[0]:x.reps;if(reps)s.reps=reps[hi?1:0];return `<article class="card overflow-hidden flex flex-col ${on?'wl-done':''}" data-wlcard>
    <div class="wl-frame"><img src="images/wellness/${x.file}.webp" alt="${x.alt}" width="800" height="600" loading="lazy" decoding="async" onerror="this.remove()"></div>
    <div class="p-5 flex flex-col grow"><h3 class="text-2xl font-bold text-obsidian-900">${wlBi(s.n,x.n)}</h3>${hi?'':`<p class="text-base font-semibold text-sage-700" lang="hi-Latn">${x.hi}</p>`}<p class="mt-1">${s.pills.map(t=>`<span class="tag">${t}</span>`).join('')}</p>
     <div class="flex flex-wrap gap-2 mt-3">${wlListen('ex:'+x.id)}<button type="button" class="pill-btn wl-big" data-count="${x.id}">▶ ${wlP('Slow count')}</button></div>
     <p class="wl-voice text-sm text-[#8c2318] mt-1" role="status"></p>
     <div class="wl-count hidden" aria-live="off"><p></p><p></p><p></p></div>
-    <ol class="list-decimal pl-5 mt-3 text-base space-y-2">${s.steps.map((t,i)=>`<li>${wlBi(t,x.steps[i])}</li>`).join('')}</ol><p class="text-sm mt-2"><b>${wlP('Reps')}:</b> ${wlBi(s.reps,x.reps)}</p><p class="text-sm mt-1"><b>${wlP('Breathing')}:</b> ${wlBi(s.breath,x.breath)}</p>
-    <div class="mt-auto"><span class="wl-safe"><b>⚠ ${wlP('Safety warning')}:</b> ${wlBi(s.safe,x.safe)}</span><label class="wl-opt mt-3"><input type="checkbox" data-wlex="${x.id}" ${on?'checked':''}>${wlT('Mark Done')}</label></div></div></article>`}).join('')||`<p class="text-base text-stone-600">${wlT('No exercises match these filters.')}</p>`;
+    <ol class="list-decimal pl-5 mt-3 text-base space-y-2">${s.steps.map((t,i)=>`<li>${wlBi(t,x.steps[i])}</li>`).join('')}</ol><p class="text-sm mt-2"><b>${wlP('Reps')}:</b> ${wlBi(s.reps,repEn)}</p><p class="text-sm mt-1"><b>${wlP('Breathing')}:</b> ${wlBi(s.breath,x.breath)}</p>
+    <div class="mt-auto"><span class="wl-safe"><b>⚠ ${wlP('Safety warning')}:</b> ${wlBi(s.safe,x.safe)}</span><label class="wl-opt mt-3"><input type="checkbox" data-wlex="${x.id}" ${on?'checked':''}>${wlT('Mark Done')}</label></div></div></article>`}).join('')||`<p class="text-base text-stone-600 sm:col-span-2">${feel==='unwell'?wlBi('आज व्यायाम छिपाए गए हैं। आराम करें; कल फिर देखेंगे।','Exercises are hidden today. Rest, and we will try again another day.'):wlT('No exercises match these filters.')}</p>`;
   $('#wlCheckin').innerHTML=wlCheckinBtn();
 }
 function wlDrawTeam(){
@@ -3262,7 +3416,7 @@ function wlDrawPage(){
   $('#view-wellness').lang=wlLang;
   $$('.wl-lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===wlLang));
 }
-function wlAll(){wlStop();wlDrawPage();wlDrawForm();wlDrawResult();wlDrawEx();wlDrawTeam();$('#wlShare').innerHTML='';$('#wlErr').textContent=''}
+function wlAll(){wlStop();wlDrawPage();wlDrawForm();wlDrawFeel();wlDrawResult();wlDrawEx();wlDrawWeek();wlDrawPrep();wlDrawInstall();wlDrawTeam();$('#wlShare').innerHTML='';$('#wlErr').textContent=''}
 function wlSetLang(l){wlLang=l==='hi'?'hi':'en';wlSet('nha:wl:lang',wlLang);wlAll()}
 
 const wlMsg=t=>{$('#wlShare').innerHTML=`<p class="text-base font-semibold text-[#8c2318]">${wlT(t)}</p>`};
@@ -3276,7 +3430,7 @@ $('#wlForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormDa
   if(!wlValid(a)){$('#wlErr').textContent=wlP('Please answer all five questions.');return}
   wlStop();$('#wlErr').textContent='';$('#wlShare').innerHTML='';wlAns=a;wlSet('nha:wl:ans',a);wlSet('nha:wl:done',{date:ymd(new Date()),ids:[]});wlLv=a.mobility;wlArea='all';
   if(location.search||location.hash.startsWith('#wellness?'))history.replaceState(null,'',location.pathname+'#wellness');
-  wlDrawResult();wlDrawEx();$('#wlResult').scrollIntoView({behavior:'smooth'});$('#wlResultH').focus({preventScroll:true})});
+  wlLog();wlDrawResult();wlDrawEx();wlDrawWeek();wlDrawPrep();$('#wlFeel').scrollIntoView({behavior:'smooth'});$('#wlResultH').focus({preventScroll:true})});
 $('#view-wellness').addEventListener('click',e=>{
   const q=s=>e.target.closest(s);
   const l=q('[data-wllv]'),r=q('[data-wlarea]'),f=q('.wl-fs [data-fs]'),say=q('[data-say]'),count=q('[data-count]'),wa=q('[data-wlcheckin]'),lang=q('[data-lang]');
@@ -3289,11 +3443,20 @@ $('#view-wellness').addEventListener('click',e=>{
   if(wa)wa.href='https://wa.me/?text='+encodeURIComponent(wlCheckinText());
   if(q('#wlShareBtn'))wlShare();
   if(q('#wlPrintTop'))wlPrint();
+  if(q('#wlIcsBtn'))wlReminders();
+  const feel=q('[data-feel]');if(feel)wlSetFeel(feel.dataset.feel);
+  if(q('#wlMoved')){const today=ymd(new Date());wlSet('nha:wl:moved',wlGet('nha:wl:moved','')===today?'':today);wlLog();wlDrawWeek();$('#wlMoved').focus({preventScroll:true})}
+  if(q('#wlShopClear')){wlSet('nha:wl:shop',[]);wlDrawPrep()}
+  if(q('#wlInstallNo')){wlSet('nha:wl:noinstall',true);wlDrawInstall()}
+  if(q('#wlInstallBtn')&&wlPrompt){wlPrompt.prompt();wlPrompt=null;wlDrawInstall()}
 });
 $('#view-wellness').addEventListener('change',e=>{
   const c=e.target.closest('[data-wl]'),x=e.target.closest('[data-wlex]');
-  if(c){wlTick('nha:wl:done',c.dataset.wl,c.checked);c.closest('[data-wlcard]').classList.toggle('wl-done',c.checked);wlProgress()}
-  if(x){wlTick('nha:wl:ex',x.dataset.wlex,x.checked);x.closest('article').classList.toggle('wl-done',x.checked)}
+  if(c){wlTick('nha:wl:done',c.dataset.wl,c.checked);c.closest('[data-wlcard]').classList.toggle('wl-done',c.checked);wlProgress();wlLog();wlDrawWeek()}
+  if(x){wlTick('nha:wl:ex',x.dataset.wlex,x.checked);x.closest('article').classList.toggle('wl-done',x.checked);wlLog();wlDrawWeek()}
+  const shop=e.target.closest('[data-shop]'),night=e.target.closest('[data-night]');
+  if(shop){const g=wlGet('nha:wl:shop',[]).filter(i=>i!==shop.dataset.shop);if(shop.checked)g.push(shop.dataset.shop);wlSet('nha:wl:shop',g)}
+  if(night)wlTick('nha:wl:night',night.dataset.night,night.checked);
 });
 window.addEventListener('afterprint',()=>document.body.classList.remove('printing-fridge'));
 window.addEventListener('hashchange',()=>{wlStop();if(location.hash.startsWith('#wellness?')&&wlFromURL())wlAll()});
