@@ -633,7 +633,7 @@ tailwind.config = {
   .navlink.nav-wl{background:#e0f2ef;color:#115e59;border:1px solid #b5e0d9}
   .navlink.active{background:#e4efe7;color:#143026;font-weight:700}
   .navlink.nav-wl.active{background:#115e59;color:#fff;border-color:#115e59}
-  .hd-nav>a.navlink.active:not(.nav-wl){padding-inline:12px}
+  .hd-nav>a
   @media (min-width:1024px) and (max-width:1279px){.hd-nav>a.navlink{font-size:15px}}
   .hd-row.tight .hd-nav{gap:4px}.hd-row.tight .hd-nav>a.navlink{padding-inline:8px;font-size:15px}
   .hd-row.two{flex-wrap:wrap;row-gap:2px}
@@ -648,7 +648,7 @@ tailwind.config = {
   #subNav:empty{display:none}
   #subNav a{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border-radius:9999px;background:#fff;border:1px solid #d1e7da;color:#143026;font-size:15px;font-weight:600}
   #subNav a[aria-current]{background:#143026;border-color:#143026;color:#fff}
-  @media (max-width:899px){.hd-row.two .hd-nav{gap:2px}.hd-row.two .hd-nav>a.navlink,.hd-row.two .hd-nav>a.navlink.active:not(.nav-wl){font-size:14.5px;padding-inline:6px}.hd-row.two .hd-nav>a.navlink.nav-wl{padding-inline:8px}}
+  @media (max-width:899px){.hd-row.two .hd-nav{gap:2px}.hd-row.two .hd-nav>a.navlink,.hd-row.two .hd-nav>a.hd-row.two .hd-nav>a.navlink.nav-wl{padding-inline:8px}}
   .kg-conds{grid-template-columns:repeat(auto-fill,minmax(min(15rem,100%),1fr))!important}
   .kg-conds>*{min-width:0;overflow-wrap:anywhere}
   @media (max-width:479px){#view-physiology .flex.justify-between{flex-wrap:wrap}#view-physiology .card{min-width:0;overflow-wrap:anywhere}}
@@ -665,6 +665,84 @@ tailwind.config = {
   @media (max-width:899px){.hd-row.two .hd-nav>a.navlink,.hd-row.two .hd-nav>a.navlink.active:not(.nav-wl){font-size:18.85px}}
   @media (max-width:479px){.hd-name{font-size:16.9px}.hd-logo{width:30px;height:30px}}
   @media (max-width:359px){.hd-name{font-size:15.6px}}
+
+  /* ===== Notice bar, header colour and emblem ===== */
+  .top-note{position:relative;background:#18221E;color:#f3ead8;text-align:center;padding:7px 48px;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;line-height:1.6}
+  .top-note[hidden]{display:none}.top-note i{font-style:normal;opacity:.5;margin-inline:4px}.top-note a{text-decoration:underline;text-underline-offset:3px}
+  .top-note button{position:absolute;inset-inline-end:2px;top:50%;transform:translateY(-50%);width:44px;height:44px;font-size:20px;color:#f3ead8}
+  .site-head{background:rgba(250,249,246,.95);border-bottom:1px solid #E6E2DA;box-shadow:none}
+  .dr-lang button{flex:1}.dr-lang button.on{background:#1f4a3e;color:#fff}
+  .hd-logo{background:none}.hd-logo svg{width:100%;height:100%}
+
+  /* ===== Daily Rhythm card (home) ===== */
+  .rt-card{background:#fff;border:1px solid #E6E2DA;border-radius:24px;padding:22px;box-shadow:0 18px 40px -24px rgba(20,48,38,.35)}
+  .rt-eyebrow{display:inline-block;padding:3px 10px;border-radius:99px;background:#EDF4EE;color:#1A3A2B;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .rt-h{font-size:1.5rem;font-weight:700;color:#1A3A2B;margin-top:6px}
+  .rt-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .rt-chips button{min-height:44px;padding:0 14px;border-radius:99px;border:1px solid #E6E2DA;font-size:14px;font-weight:600;color:#26312d}
+  .rt-chips button[aria-pressed="true"]{background:#EDF4EE;border-color:#1A3A2B;color:#1A3A2B}
+  .rt-alert{margin-top:12px;padding:10px 12px;border-radius:12px;border:1.5px solid #a33e30;background:#fbf0ee;color:#7a261b;font-size:14px;font-weight:600}
+  .rt-list{margin-top:12px;border-top:1px solid #E6E2DA;padding-top:6px}
+  .rt-list li{display:flex;gap:6px;align-items:flex-start;padding:8px 0}
+  .rt-check{display:flex;flex:none;width:44px;height:44px;align-items:center;justify-content:center;cursor:pointer}
+  .rt-check input[type=checkbox]{appearance:none;-webkit-appearance:none;width:26px!important;height:26px!important;min-height:0!important;min-width:0!important;border-radius:99px;border:2px solid #9cb3a6;background:#fff;display:grid;place-content:center;cursor:pointer}
+  .rt-check input:checked{background:#1A3A2B;border-color:#1A3A2B}.rt-check input:checked::after{content:'✓';color:#fff;font-size:14px;font-weight:700;line-height:1}
+  .rt-check input:disabled{opacity:.45;cursor:default}
+  .rt-txt{flex:1;min-width:0}.rt-txt b{display:block;font-size:14.5px;color:#18221E;line-height:1.4}.rt-txt span{display:block;font-size:13px;color:#57534e;line-height:1.5}
+  .rt-txt .rt-warn{color:#7a4a08;background:#FDF5E6;border-radius:8px;padding:4px 8px;margin-top:4px}
+  .rt-thumb{width:52px;height:52px;flex:none;border-radius:12px;object-fit:cover;background:#EDF4EE}
+  .rt-note{font-size:12.5px;color:#57534e;margin-top:4px}
+  .rt-prog{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;border-top:1px solid #E6E2DA;margin-top:10px;padding-top:10px;font-size:13px;color:#26312d}
+  .rt-prog i{display:inline-block;width:18px;height:18px;margin-inline-start:3px;border-radius:99px;background:#e7e5df;color:#a8a29e;font-style:normal;font-size:11px;text-align:center;line-height:18px}
+  .rt-prog i.on{background:#1A3A2B;color:#fff}
+  .rt-bar{height:7px;border-radius:99px;background:#e7e5df;overflow:hidden;margin-top:8px}.rt-bar i{display:block;height:100%;width:0;background:#1A3A2B;transition:width .4s}
+  .rt-open{width:100%;justify-content:center;margin-top:14px}
+
+  /* ===== Daily Rhythm timeline (Senior Wellness) ===== */
+  .rt-title{font-size:2rem;font-weight:700;color:#1A3A2B}
+  .rt-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.rt-tags>span:not([class]){padding:5px 12px;border-radius:99px;border:1px solid #E6E2DA;background:#fff;font-size:13px;color:#26312d}
+  .rt-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:14px}
+  .rt-meter{flex:1 1 16rem}.rt-meter p{font-weight:600;color:#18221E;font-size:15px}
+  .rt-actions{display:flex;flex-wrap:wrap;gap:6px}.rt-actions button{min-height:44px;padding:0 12px;border-radius:99px;font-size:14px;color:#26312d;border:1px solid #E6E2DA;background:#fff}
+  .tl{margin-top:18px}
+  .tl>li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;position:relative;padding-bottom:16px}
+  .tl>li::before{content:'';position:absolute;inset-inline-start:42px;top:6px;bottom:-6px;width:2px;background:#E6E2DA}
+  .tl>li:last-child::before{display:none}
+  .tl-axis{display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
+  .tl-time{background:#faf9f6;font-weight:700;font-size:13.5px;color:#1A3A2B;white-space:nowrap;padding:3px 0}
+  .tl-ico{background:#faf9f6;font-size:1.5rem;line-height:1.4}
+  .tl-card{background:#fff;border:1px solid #E6E2DA;border-radius:18px;padding:16px;min-width:0;container-type:inline-size}
+  .tl-head{display:flex;gap:14px;justify-content:space-between;align-items:flex-start}
+  .tl-head .rt-thumb{width:132px;height:92px}
+  .tl-eyebrow{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#78716c}
+  .tl-card h3{font-size:1.3rem;font-weight:700;color:#1A3A2B;line-height:1.3}
+  .tl-sub{font-size:13.5px;color:#57534e;margin-top:2px}
+  #view-wellness .tl-sub[lang="ur"]{font-family:'Noto Nastaliq Urdu',serif!important;line-height:2.1!important;text-align:right}
+  .tl-desc{margin-top:8px;font-size:15px;color:#18221E}
+  .tl-advice{display:grid;gap:10px;margin-top:12px}
+  @container (min-width:34rem){.tl-advice{grid-template-columns:1fr 1fr}.tl-advice.one{grid-template-columns:1fr}}
+  .tl-anchor,.tl-caution{border-radius:12px;padding:10px 12px;font-size:13.5px;min-width:0}
+  .tl-anchor{background:#EDF4EE;border:1px solid #cfe0d3;color:#1A3A2B}
+  .tl-caution{background:#FDF5E6;border:1px solid #efd9ae;color:#5f3d06}
+  .tl-anchor>b,.tl-caution>b{display:block;margin-bottom:3px}
+  .tl-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
+  .tl-listen{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #E6E2DA;font-size:14px;font-weight:600;color:#1A3A2B}
+  .tl-listen.on{background:#1A3A2B;color:#fff}
+  .tl-badge{padding:4px 10px;border-radius:99px;background:#FDF5E6;color:#7a4a08;font-size:12.5px;font-weight:600}
+  @media (max-width:639px){
+    .rt-card{padding:16px}
+    .rt-list .rt-thumb{width:42px;height:42px}
+    .tl>li{grid-template-columns:minmax(0,1fr);gap:4px}.tl>li::before{display:none}
+    .tl-axis{flex-direction:row;justify-content:flex-start;gap:10px}.tl-axis .rt-check{margin-inline-start:auto}
+    .tl-card{padding:14px}.tl-head .rt-thumb{width:76px;height:62px}
+  }
+  @media print{.tl-card{break-inside:avoid}}
+  html[lang="ur"] #rhythmCard .rt-txt b{line-height:2.2!important}
+  html[lang="ur"] #rhythmCard .rt-txt span{line-height:2.1!important}
+  .tl-moves{display:grid;grid-template-columns:repeat(auto-fill,minmax(7.5rem,1fr));gap:8px;margin-top:10px}
+  .tl-moves li{min-width:0;border:1px solid #E6E2DA;border-radius:12px;overflow:hidden;background:#faf9f6}
+  .tl-moves img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;display:block}
+  .tl-moves span{display:block;padding:6px 8px;font-size:12px;line-height:1.35;color:#26312d}
 </style>
 </head>
 <body data-lens="both">
@@ -672,16 +750,18 @@ tailwind.config = {
 <noscript><p style="padding:16px;text-align:center">This guide needs JavaScript to display its content.</p></noscript>
 
 <!-- TOP EDUCATIONAL BANNER -->
-<div class="bg-obsidian-950 text-alabaster-200 text-xs px-4 py-2 text-center leading-snug border-b border-white/10 no-print" role="note" data-i18nh="live.banner">
-  <span class="inline-block w-1.5 h-1.5 rounded-full bg-champagne-400 mr-1.5 align-middle"></span>
-  <strong class="text-white font-semibold">Free educational guide, not medical advice.</strong> Use natural options alongside your doctor’s care, never instead of it; none of these protocols is proven to cure disease. <a href="#safety" class="text-champagne-300 underline hover:text-white ml-1 font-medium">Safety &amp; evidence guidelines →</a>
+<div class="top-note no-print" role="note" id="topNote">
+  <p><span>Free educational guide</span> <i aria-hidden="true">•</i> <span>Not medical advice</span> <i aria-hidden="true">•</i> <span>Consult your doctor</span> <i aria-hidden="true">•</i> <a href="#safety"><span>Read safety &amp; evidence guidelines</span> <span aria-hidden="true">→</span></a></p>
+  <button type="button" id="noteClose" aria-label="Close this notice">×</button>
 </div>
+<script>try{if(sessionStorage.getItem('nha:note'))document.getElementById('topNote').hidden=true}catch(e){}
+document.getElementById('noteClose').onclick=function(){document.getElementById('topNote').hidden=true;try{sessionStorage.setItem('nha:note','1')}catch(e){}};</script>
 
 <!-- SINGLE-ROW STICKY HEADER -->
 <header class="site-head no-print" id="siteHead">
   <div class="hd-row" id="hdRow">
     <a href="#home" class="hd-brand">
-      <span class="hd-logo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 32 32" fill="none"><path d="M16 3c7 4 10 10 6 18-2 4-6 7-6 8 0-1-4-4-6-8C6 13 9 7 16 3Z" fill="#e4efe7"/><path d="M16 8v20" stroke="#1f4a3e" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      <span class="hd-logo" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 40 40" fill="none" stroke="#1A3A2B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="15" stroke-dasharray="19 4.6" /><path d="M20 1.5v5M20 33.500v5M1.500 20h5M33.500 20h5"/><path d="M13.500 26.500C13 17 19 12.500 27.500 12.500c0 8.500-4.500 14.500-14 14Z" fill="#dce8e3"/><path d="M13.500 26.500 23 17"/></svg></span>
       <span class="hd-name serif">Nature & Wellness</span>
     </a>
     <nav class="hd-nav" id="navD" aria-label="Main"></nav>
@@ -703,6 +783,7 @@ tailwind.config = {
   <div class="dr-top"><span class="serif hd-name">Nature & Wellness</span><button type="button" class="hd-btn" id="drClose" aria-label="Close menu">✕</button></div>
   <div class="dr-body">
     <nav id="navM" aria-label="Main"></nav>
+    <p class="hd-cap">Language</p><div class="seg nlang dr-lang" role="group" aria-label="Language"><button type="button" data-nlang="en" lang="en">EN</button><button type="button" data-nlang="hi" lang="hi">हिंदी</button><button type="button" data-nlang="ur" lang="ur">اردو</button></div>
     <p class="hd-cap">Filters</p><div class="seg" id="lensBarM" role="group" aria-label="Reasoning lens"><button type="button" data-l="trad">Traditional</button><button type="button" data-l="both">Both</button><button type="button" data-l="modern">Modern</button></div>
     <p class="hd-cap">Text size</p><div class="seg fsd" role="group" aria-label="Text size"><button type="button" data-fs="0" aria-label="Normal text size">A</button><button type="button" data-fs="1" aria-label="Large text size">A+</button><button type="button" data-fs="2" aria-label="Extra large text size">A++</button></div>
   </div>
@@ -714,52 +795,20 @@ tailwind.config = {
 <section id="view-home" class="view">
   <div class="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-10 items-center">
     <div class="min-w-0 md:col-span-6">
-      <p class="inline-block px-3.5 py-1 rounded-full bg-[#e4efe7] border border-[#d1e7da] text-[#143026] text-xs font-semibold tracking-wider uppercase mb-5">A free guide · no ads · no payment</p>
-      <h1 class="hero-h text-3xl sm:text-4xl lg:text-6xl font-bold text-[#143026]"><span class="block">Healthy food.</span> <span class="block">Gentle habits.</span> <span class="block">Honest evidence.</span></h1>
-      <p class="mt-4 text-stone-700 text-lg">Herbs, foods and daily routines, checked against modern science.</p>
+      <p class="inline-block px-3.5 py-1 rounded-full bg-[#e4efe7] border border-[#d1e7da] text-[#143026] text-xs font-semibold tracking-wider uppercase mb-5">A free evidence-based guide · no ads · no paywall</p>
+      <h1 class="hero-h text-3xl sm:text-4xl lg:text-6xl font-bold text-[#1A3A2B]"><span class="block">Healthy food.</span> <span class="block">Gentle habits.</span> <span class="block">Honest evidence.</span></h1>
+      <p class="mt-4 text-stone-700 text-lg">Herbs, foods, and daily routines — evaluated against modern clinical science.</p>
       <form class="hero-search mt-5 w-full" id="heroSearch" role="search">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="heroQ" type="search" enterkeyhint="search" autocomplete="off" aria-label="Search conditions, herbs or routines" placeholder="Search: Haldi, Adrak, Joint care…">
+        <input id="heroQ" type="search" enterkeyhint="search" autocomplete="off" aria-label="Search conditions, herbs or routines" placeholder="Search conditions, herbs or routines… e.g. Haldi">
       </form>
       <div class="flex flex-wrap gap-3 mt-4">
-        <a class="hx-cta grow sm:grow-0 justify-center gap-1.5" href="#guide"><span>Explore Conditions</span> <span class="arr" aria-hidden="true">→</span></a>
+        <a class="hx-cta grow sm:grow-0 justify-center gap-1.5" href="#conditions"><span>Explore Conditions</span> <span class="arr" aria-hidden="true">→</span></a>
         <a class="hx-cta alt grow sm:grow-0 justify-center" href="#plan">Build My Plan</a>
       </div>
     </div>
 
-    <div class="bg-white rounded-3xl shadow-lg border border-[#d1e7da] p-4 md:p-5 lg:p-6 min-w-0 md:col-span-6" id="hx" role="region" aria-roledescription="carousel" aria-label="Highlights of the guide">
-      <div class="hx-stage" id="hxStage">
-        <div class="hx-slide on" id="hx0" role="group" aria-roledescription="slide" aria-label="Senior Bone Care">
-          <span class="hx-badge">For parents &amp; older adults</span>
-          <h2 class="hx-h">Senior Bone Care</h2>
-          <div class="hx-photo"><img src="images/home/bone-foods.webp" alt="Milk, cheese, salmon, spinach and grains, foods for bones" width="1100" height="690"></div>
-          
-          <ul class="flex flex-wrap gap-2"><li class="hx-chip c-sun"><span aria-hidden="true">🌞</span> <span>7:00 Sun &amp; methi</span></li><li class="hx-chip c-sky"><span aria-hidden="true">🦴</span> <span>10:30 Exercise</span></li><li class="hx-chip c-leaf"><span aria-hidden="true">🍲</span> <span>1:30 Bone-friendly meals</span></li></ul>
-          <div class="mt-auto pt-4"><a class="hx-cta" href="#wellness">Open Senior Wellness Plan <span class="arr" aria-hidden="true">→</span></a></div>
-        </div>
-        <div class="hx-slide" id="hx1" role="group" aria-roledescription="slide" aria-label="Condition Guide">
-          <span class="hx-badge">Evidence + tradition</span>
-          <h2 class="hx-h">Condition Guide</h2>
-          <div class="hx-photo"><img src="images/home/superfoods.webp" alt="Greens, turmeric, seeds, berries and avocado in bowls" width="1100" height="690"></div>
-          
-          <ul class="flex flex-wrap gap-2"><li class="hx-chip c-sun"><span aria-hidden="true">🌿</span> <span>Turmeric</span></li><li class="hx-chip c-leaf"><span aria-hidden="true">🌱</span> <span>Methi</span></li><li class="hx-chip c-berry"><span aria-hidden="true">🌺</span> <span>Ragi</span></li></ul>
-          <div class="mt-auto pt-4"><a class="hx-cta" href="#guide">Open the Condition Guide <span class="arr" aria-hidden="true">→</span></a></div>
-        </div>
-        <div class="hx-slide" id="hx2" role="group" aria-roledescription="slide" aria-label="My Healing Plan">
-          <span class="hx-badge">Custom daily protocol</span>
-          <h2 class="hx-h">My Healing Plan</h2>
-          <div class="hx-photo"><img src="images/home/berry-chia.webp" alt="A glass of berry chia pudding topped with almonds" width="1100" height="690"></div>
-          
-          <ul class="flex flex-wrap gap-2"><li class="hx-chip c-sun"><span aria-hidden="true">🌅</span> <span>Morning routine</span></li><li class="hx-chip c-sky"><span aria-hidden="true">🛡️</span> <span>Safety check</span></li><li class="hx-chip c-leaf"><span aria-hidden="true">📈</span> <span>Daily tracker</span></li></ul>
-          <div class="mt-auto pt-4"><a class="hx-cta" href="#plan">Build or Open My Plan <span class="arr" aria-hidden="true">→</span></a></div>
-        </div>
-      </div>
-      <div class="flex items-center justify-between gap-1 mt-3">
-        <button type="button" class="hx-nav" id="hxPrev" aria-label="Previous slide"><span class="arr" aria-hidden="true">‹</span></button>
-        <div class="flex items-center"><button type="button" class="hx-dot" data-hx="0" aria-label="Show Senior Wellness" aria-controls="hx0"><span></span></button><button type="button" class="hx-dot" data-hx="1" aria-label="Show Conditions" aria-controls="hx1"><span></span></button><button type="button" class="hx-dot" data-hx="2" aria-label="Show My Plan" aria-controls="hx2"><span></span></button><button type="button" class="hx-nav !text-sm ml-1" id="hxPlay" aria-label="Pause slideshow">❚❚</button></div>
-        <button type="button" class="hx-nav" id="hxNext" aria-label="Next slide"><span class="arr" aria-hidden="true">›</span></button>
-      </div>
-    </div>
+    <div class="min-w-0 md:col-span-6" id="rhythmCard"></div>
   </div>
 
   <section class="mt-10" aria-labelledby="xtH">
@@ -1814,6 +1863,7 @@ $('#heroSearch').onsubmit=e=>{
   if(word){$('#cq').value=word;drawConds();location.hash='conditions'}else location.hash='guide';
 };
 function route(){
+  if((location.hash.slice(1)||'home').split('?')[0]==='home')queueMicrotask(drawHome);
   let h=location.hash.slice(1),sub=''; if(h.startsWith('wellness-')){sub=h;h='wellness'} if(h.startsWith('wellness?')){sub='wlResult';h='wellness'} if(h==='database')h='guide'; if(!VIEWS.some(v=>v[0]===h)&&h!=='terms') h='home';
   document.title=TITLES[h];
   $$('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+h));
@@ -3610,7 +3660,7 @@ function wlCheckinText(){
 const wlCheckinBtn=()=>`<a class="wl-wa wl-big" data-wlcheckin href="https://wa.me/" target="_blank" rel="noopener noreferrer">${wlT("Send Today's Progress on WhatsApp")}</a>`;
 
 /* ---------- How are you feeling today ---------- */
-const WL_FEEL=[['good','🌞','Energetic','चुस्त महसूस कर रहे हैं'],['stiff','🌤','Stiff / Tired','अकड़न / थकान'],['unwell','🌧','Dizzy / Unwell','चक्कर / तबीयत ठीक नहीं']];
+const WL_FEEL=[['good','☀️','Energetic','चुस्त महसूस कर रहे हैं'],['stiff','🛋️','Stiff / Tired','अकड़न / थकान'],['unwell','🤒','Dizzy / Unwell','चक्कर / तबीयत ठीक नहीं']];
 const wlFeel=()=>{const f=wlGet('nha:wl:feel',{});return f.date===ymd(new Date())&&f.v?f.v:'good'};
 const wlToday=list=>{const f=wlFeel();return f==='unwell'?[]:f==='stiff'?list.filter(x=>WL_GENTLE[x.id]):list};
 /* gentle choices for a stiff or tired day, with repetitions halved */
@@ -3727,6 +3777,60 @@ function wlDrawInstall(){
   box.innerHTML=`<div class="card p-4 mt-4 flex flex-wrap items-center gap-3 border-l-8 border-sage-700"><span class="text-3xl" aria-hidden="true">📲</span><div class="grow min-w-[12rem]"><p class="font-bold text-obsidian-900 text-base">${wlBi('इसे ऐप की तरह फ़ोन की होम स्क्रीन पर रखें','Keep this on your home screen like an app')}</p><p class="text-sm text-stone-700">${how}</p></div>${wlPrompt?`<button type="button" class="pill-btn on wl-big" id="wlInstallBtn">${wlH()?'इंस्टॉल करें':'Install'}</button>`:''}<button type="button" class="pill-btn wl-big" id="wlInstallNo">${wlH()?'बंद करें':'Dismiss'}</button></div>`;
 }
 
+/* ---------- Presentation only: local names, photos and labels for each schedule step ---------- */
+const uiLang=()=>['hi','ur'].includes(document.documentElement.lang)?document.documentElement.lang:'en';
+const WL_ICON={sun:'☀️',bf:'🥣',move:'🤸',fruit:'🥥',lunch:'🍽️',snack:'🍵',dinner:'🍲',milk:'🌙'};
+const WL_TAG={sun:[['Morning awakening','सुबह की शुरुआत'],['Core habit','रोज़ की बुनियादी आदत']],bf:[['Breakfast','नाश्ता'],['Dietary routine','खान-पान']],move:[['Mobility & strength','चलना-फिरना और ताक़त'],['Movement','कसरत']],fruit:[['Mid-morning','दोपहर से पहले'],['Dietary routine','खान-पान']],lunch:[['Midday meal','दोपहर का खाना'],['Dietary routine','खान-पान']],snack:[['Evening snack','शाम का नाश्ता'],['Dietary routine','खान-पान']],dinner:[['Dinner','रात का खाना'],['Dietary routine','खान-पान']],milk:[['Wind-down','सोने की तैयारी'],['Sleep routine','नींद की आदत']]};
+function wlSub(id,a,feel,l){
+  const soft=a.texture==='soft',nv=a.diet==='non-veg';
+  const T={
+   sun:[feel==='unwell'?'Rest':'Anulom Vilom (अनुलोम विलोम)',feel==='unwell'?'आराम (Aaram)':'अनुलोम विलोम (Anulom Vilom)',feel==='unwell'?'آرام (Aaram)':'انولوم ولوم (Anulom Vilom)',' • Soaked Methi, Badam & Akhrot (मेथी दाना, बादाम, अखरोट)',' • मेथी दाना, बादाम, अखरोट (Methi, Badam, Akhrot)',' • میتھی دانہ، بادام، اخروٹ (Methi, Badam, Akhrot)'],
+   bf:soft?['Ragi (finger millet) porridge with Til (रागी दलिया, तिल)','रागी दलिया, तिल (Ragi Porridge, Til)','راگی دلیہ، تل (Ragi Porridge, Til)']:['Ragi Porridge or Moong Dal Chilla (रागी दलिया या मूंग दाल चीला)','रागी दलिया या मूंग दाल चीला (Ragi Dalia, Moong Chilla)','راگی دلیہ یا مونگ دال چیلا (Ragi Dalia, Moong Chilla)'],
+   move:['Gentle supported movement (हल्का व्यायाम)','हल्का व्यायाम (Halka Vyayam)','ہلکی ورزش (Halki Warzish)'],
+   fruit:['Papita or Kela, Nariyal Pani (पपीता, केला, नारियल पानी)','पपीता या केला, नारियल पानी (Papita, Kela, Nariyal Pani)','پپیتا یا کیلا، ناریل پانی (Papita, Kela, Nariyal Pani)'],
+   lunch:nv?['Rohu or Bangda (mackerel), Chawal, Saag, Dahi','रोहू या मैकेरल, चावल, साग, दही (Rohu, Chawal, Saag, Dahi)','روہو یا بانگڑا، چاول، ساگ، دہی (Rohu, Chawal, Saag, Dahi)']:['Phulka, Dal, Palak or Methi, Dahi','फुलका, दाल, पालक या मेथी, दही (Phulka, Dal, Palak, Dahi)','پھلکا، دال، پالک یا میتھی، دہی (Phulka, Dal, Palak, Dahi)'],
+   snack:soft?['Sahjan (moringa) & Moong soup (सहजन)','सहजन और मूंग सूप (Sahjan, Moong)','سہانجنا اور مونگ سوپ (Sahjan, Moong)']:['Haldi Makhana, Tulsi-Adrak chai','हल्दी मखाना, तुलसी-अदरक चाय (Makhana, Tulsi, Adrak)','ہلدی مکھانا، تلسی ادرک چائے (Makhana, Tulsi, Adrak)'],
+   dinner:['Moong Dal Khichdi, Desi Ghee (मूंग दाल खिचड़ी)','मूंग दाल खिचड़ी, देसी घी (Khichdi, Ghee)','مونگ دال کھچڑی، دیسی گھی (Khichdi, Ghee)'],
+   milk:['Haldi (turmeric) & Jaiphal (nutmeg) milk','हल्दी-जायफल दूध (Haldi, Jaiphal Doodh)','ہلدی جائفل دودھ (Haldi, Jaiphal Doodh)']
+  }[id];
+  const i={en:0,hi:1,ur:2}[l]||0;return T[i]+(T.length>3?T[3+i]:'');
+}
+const WL_UR={'Print Plan':'پلان پرنٹ کریں','Save as PDF':'PDF محفوظ کریں','Choose Save as PDF in the print window':'پرنٹ ونڈو میں Save as PDF چنیں','Customize Routine':'معمول بدلیں','Clinical Safety Caution':'طبی احتیاط','Listen to audio guide':'آواز میں سنیں','Rest':'آرام','Food photos: Wikimedia Commons':'کھانے کی تصاویر: Wikimedia Commons',
+ 'Morning awakening':'صبح کا آغاز','Core habit':'بنیادی عادت','Breakfast':'ناشتہ','Dietary routine':'غذائی معمول','Mobility & strength':'حرکت اور طاقت','Movement':'ورزش','Mid-morning':'دوپہر سے پہلے','Midday meal':'دوپہر کا کھانا','Evening snack':'شام کا ناشتہ','Dinner':'رات کا کھانا','Wind-down':'سونے کی تیاری','Sleep routine':'نیند کا معمول'};
+const WL_PH={sun:['Liat Portal for Foodie Disorder - Raw almonds in a bowl.jpg','HaJunkiyada','CC BY-SA 4.0'],bf:['Ragi Porridge.jpg','DaCentaur','CC BY-SA 3.0'],fruit:['Sliced pawpaw.jpg','Halima Waziri','CC BY-SA 4.0'],lunch:['Indian Vegetarian Thali with Roti and Curries.jpg','Vanshiikaa','CC BY-SA 4.0'],lunchNv:['Rice and fish curry.jpg','Dolon Prova','CC BY-SA 4.0'],snack:['Phool Makhana (Roasted Fox Nuts).jpg','Sannidhishetty','CC BY-SA 4.0'],snackSoft:['Moringa oleifera drumstick pods.JPG','Erector','CC BY-SA 4.0'],dinner:['MoongDal Khichdi.jpg','Mrudit161187','CC BY-SA 4.0'],milk:['Golden turmeric latte - Hello My Moon 2024-04-07.jpg','Andy Li','CC0']};
+function wlThumb(id,a){
+  if(id==='move'){const x=wlToday(wlRoutine(a))[0];return x?`<img class="rt-thumb" src="images/wellness/${x.file}.webp" alt="" loading="lazy">`:''}
+  const p=WL_PH[id==='lunch'&&a.diet==='non-veg'?'lunchNv':id==='snack'&&a.texture==='soft'?'snackSoft':id];
+  return p?`<img class="rt-thumb" src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(p[0])}?width=360" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:'';
+}
+/* pictures of this person's own exercises, same filtering as the exercise list below */
+const wlMoves=(a,lang)=>`<ul class="tl-moves">${wlToday(wlRoutine(a)).map(x=>`<li><img src="images/wellness/${x.file}.webp" alt="${esc(x.alt)}" loading="lazy"><span>${wlExN(x,lang)}</span></li>`).join('')}</ul>`;
+const wlCredits=()=>Object.values(WL_PH).map(p=>`<a class="underline" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p[0])}">${p[1]}</a> (${p[2]})`).join(', ');
+
+/* ---------- Home shortcut card: same schedule, ticks and feeling as the Senior Wellness page ---------- */
+const WL_SAMPLE={mobility:'independent',focus:'bones',spine:'no',diet:'lacto-veg',texture:'normal'};
+const UR_TITLE={sun:'صبح کی دھوپ، انولوم ولوم اور بھیگے بیج',bf:'کیلشیم سے بھرپور ناشتہ',move:'ہڈیوں اور حرکت کی 15 منٹ کی ورزش',fruit:'پھل اور ناریل پانی',lunch:'دوپہر کا کھانا اور مختصر چہل قدمی'};
+function drawHome(){
+  const box=$('#rhythmCard');if(!box)return;
+  const l=uiLang(),L=(en,hi,ur)=>l==='hi'?hi:l==='ur'?ur:en,ok=wlValid(wlAns),a=ok?wlAns:WL_SAMPLE,feel=wlFeel();
+  const steps=wlRhythm(a,l==='hi'?'hi':'en',feel),done=ok?wlDay('nha:wl:done').ids:[],n=steps.filter(x=>done.includes(x.id)).length,pct=Math.round(n/steps.length*100);
+  const title=x=>{if(l!=='ur')return x.n;if(feel==='unwell'&&x.id==='sun')return 'آرام، پانی اور بھیگے بیج';if(feel==='stiff'&&x.id==='move')return 'مختصر اور ہلکی بیٹھ کر ورزش';if(feel!=='good'&&x.id==='lunch')return 'دوپہر کا کھانا اور آرام';return UR_TITLE[x.id]||x.n};
+  const chips=[['good','☀️',L('Energetic','चुस्त','چاق و چوبند')],['stiff','🛋️',L('Stiff','अकड़न','اکڑاؤ')],['unwell','🤒',L('Unwell','तबीयत ख़राब','طبیعت خراب')]];
+  box.innerHTML=`<div class="rt-card">
+   <span class="rt-eyebrow">${L('Today’s routine','आज की दिनचर्या','آج کا معمول')}</span>
+   <h2 class="serif rt-h">${L('Your Daily Rhythm','आपकी रोज़ की दिनचर्या','آپ کا روزانہ معمول')}</h2>
+   <div class="rt-chips" role="group" aria-label="${L('How are you feeling today?','आज आप कैसा महसूस कर रहे हैं?','آج آپ کیسا محسوس کر رہے ہیں؟')}">${chips.map(([k,i,t])=>`<button type="button" data-hfeel="${k}" aria-pressed="${feel===k}"><span aria-hidden="true">${i}</span> ${t}</button>`).join('')}</div>
+   ${feel==='unwell'?`<p class="rt-alert" role="alert">${L('Rest today. No exercises. Call emergency services for chest pain, breathlessness, fainting, a drooping face, a weak arm or leg, trouble speaking, a sudden severe headache or a fall.','आज आराम करें। कोई व्यायाम नहीं। सीने में दर्द, साँस फूलना, बेहोशी, चेहरा टेढ़ा होना, हाथ या पैर में कमज़ोरी, बोलने में दिक्कत, अचानक तेज़ सिरदर्द या गिरने पर तुरंत आपातकालीन सेवा को फ़ोन करें।','آج آرام کریں، کوئی ورزش نہیں۔ سینے میں درد، سانس پھولنا، بے ہوشی، چہرہ ٹیڑھا ہونا، بازو یا ٹانگ میں کمزوری، بولنے میں دشواری، اچانک شدید سر درد یا گرنے پر فوراً ایمرجنسی سروس کو فون کریں۔')}</p>`:''}
+   <ol class="rt-list">${steps.slice(0,3).map(x=>{const on=done.includes(x.id);return `<li class="${on?'on':''}"><label class="rt-check"><input type="checkbox" data-home="${x.id}" ${on?'checked':''} ${ok?'':'disabled'} aria-label="${esc(title(x))}"></label><div class="rt-txt"><b><bdi dir="ltr">${x.t}</bdi> • ${title(x)}</b><span>${wlSub(x.id,a,feel,l)}</span>${x.id==='fruit'&&x.c?`<span class="rt-warn">⚠ ${x.c.replace('*','')}</span>`:''}</div>${wlThumb(x.id,a)}</li>`}).join('')}</ol>
+   <p class="rt-note">${ok?L('Read each step’s safety caution on the full page before you try it.','हर क़दम अपनाने से पहले पूरे पेज पर उसकी सावधानी पढ़ें।','ہر قدم اپنانے سے پہلے پورے صفحے پر اس کی احتیاط پڑھیں۔'):L('This is a sample day. Answer five questions to make it yours and tick off steps.','यह एक नमूना दिन है। अपनी दिनचर्या बनाने और निशान लगाने के लिए पाँच सवालों के जवाब दें।','یہ ایک نمونے کا دن ہے۔ اپنا معمول بنانے اور نشان لگانے کے لیے پانچ سوالوں کے جواب دیں۔')}</p>
+   <div class="rt-prog"><span>${L(`${n} of ${steps.length} completed today • ${pct}%`,`आज ${steps.length} में से ${n} पूरे • ${pct}%`,`آج ${steps.length} میں سے ${n} مکمل • ${pct}%`)}</span><span aria-hidden="true">${steps.map(x=>`<i class="${done.includes(x.id)?'on':''}">✓</i>`).join('')}</span></div>
+   <div class="rt-bar" aria-hidden="true"><i style="width:${pct}%"></i></div>
+   <a class="hx-cta rt-open" href="#wellness">${L('Open Full Daily Rhythm','पूरी दिनचर्या खोलें','پورا معمول کھولیں')} <span aria-hidden="true">${l==='ur'?'←':'→'}</span></a>
+  </div>`;
+}
+$('#rhythmCard').addEventListener('click',e=>{const b=e.target.closest('[data-hfeel]');if(!b)return;wlSetFeel(b.dataset.hfeel);drawHome();$(`[data-hfeel="${b.dataset.hfeel}"]`).focus({preventScroll:true})});
+$('#rhythmCard').addEventListener('change',e=>{const c=e.target.closest('[data-home]');if(!c)return;wlTick('nha:wl:done',c.dataset.home,c.checked);wlLog();wlDrawResult();wlDrawWeek();drawHome();$(`[data-home="${c.dataset.home}"]`).focus({preventScroll:true})});
+
 /* ---------- Drawing ---------- */
 const wlDay=k=>{const d=wlGet(k,{}),today=ymd(new Date());return d.date===today?d:{date:today,ids:[]}};
 function wlTick(k,id,on){const d=wlDay(k);d.ids=d.ids.filter(i=>i!==id);if(on)d.ids.push(id);wlSet(k,d)}
@@ -3738,18 +3842,34 @@ const wlBadge=()=>wlAns.spine==='yes'?`<span class="inline-block px-3 py-1 round
 const wlListen=key=>`<button type="button" class="pill-btn wl-big" data-say="${key}">🔊 ${wlP('Listen')}</button>`;
 function wlDrawResult(){
   const box=$('#wlResult'), top=`<div class="flex flex-wrap gap-3 mt-4">${wlCheckinBtn()}</div>`;
+  /* returning visitors see today first; the five questions move below */
+  const plan=$('#wellness-planner'),feelBox=$('#wlFeel');
+  if(wlValid(wlAns))box.after(plan);else feelBox.before(plan);
   if(!wlValid(wlAns)){box.innerHTML='';$('#wlPrint').innerHTML='';return}
   const a=wlAns,hi=wlH(),feel=wlFeel(),en=wlRhythm(a,'en',feel),steps=wlRhythm(a,wlLang,feel),done=wlDay('nha:wl:done'),wEn=wlRhythm(a),wk=wlRhythm(a,wlLang);
   const label=WL_Q.map(([k,,o])=>{const l=o.find(x=>x[0]===a[k])[1];return k==='spine'?wlP('Back history')+': '+wlP(l):wlP(l)});
   const warn='Forward-bending poses (Paschimottanasana, Uttanasana, toe touches), sit-ups, deep twists and the Pelvic Bridge are left out. Please get your doctor or physiotherapist’s clearance before starting. New or sudden back pain needs prompt medical review.';
-  box.innerHTML=`<div class="card p-5 sm:p-8">
-   <h2 class="text-3xl font-bold text-obsidian-900" tabindex="-1" id="wlResultH">${wlT('Your daily rhythm')}</h2><p class="mt-2">${label.map(l=>`<span class="tag">${l}</span>`).join('')} ${wlBadge()}</p>
-   ${a.spine==='yes'?`<div class="mt-4 p-4 rounded-xl border-l-8 border-[#a33e30] bg-[#a33e30]/5 text-base">${wlT(warn)}</div>`:''}
+  const ul=uiLang(),T=(en,h)=>ul==='ur'?WL_UR[en]||en:hi?h:en;
+  box.innerHTML=`<div class="rt-page">
+   <h2 class="serif rt-title" tabindex="-1" id="wlResultH">${wlT('Your daily rhythm')}</h2>
+   <p class="rt-tags">${label.map(l=>`<span>✓ ${l}</span>`).join('')} ${wlBadge()}</p>
+   ${a.spine==='yes'?`<div class="mt-4 p-4 rounded-xl border-s-8 border-[#a33e30] bg-[#a33e30]/5 text-base">${wlT(warn)}</div>`:''}
    ${a.texture==='soft'?`<p class="mt-3 text-sm text-stone-700">${wlT('Coughing or choking when you swallow is not just a chewing problem: please see a doctor for a swallowing assessment.')}</p>`:''}
-   <p class="mt-4 text-base font-semibold text-obsidian-900" id="wlProg" aria-live="polite"></p>
-   <ol class="mt-3 space-y-3">${steps.map((s,i)=>{const on=done.ids.includes(s.id),e=en[i];return `<li class="p-4 rounded-2xl border-2 border-stone-200 bg-white ${on?'wl-done':''}" data-wlcard><label class="flex items-start gap-4 cursor-pointer"><input type="checkbox" class="mt-1 !w-7 !h-7" data-wl="${s.id}" ${on?'checked':''}><span class="block"><span class="block text-sm font-bold text-champagne-600">${s.t}</span><span class="serif block text-2xl font-semibold text-obsidian-900">${wlBi(s.n,e.n)}</span><span class="block text-base text-stone-800 mt-1">${wlBi(s.d,e.d)}</span><span class="wl-anchor"><b>🌿 ${wlP('Nature & Lifestyle Anchor')}:</b> ${wlBi(s.a,e.a)}</span>${s.c?`<span class="block text-sm text-[#8c2318] mt-2">⚠ ${wlBi(s.c,e.c)}</span>`:''}</span></label><div class="mt-3 sm:pl-11">${wlListen('meal:'+s.id)}<p class="wl-voice text-sm text-[#8c2318] mt-1" role="status"></p></div></li>`}).join('')}</ol>
+   <div class="rt-tools"><div class="rt-meter"><p id="wlProg" aria-live="polite"></p><div class="rt-bar" aria-hidden="true"><i id="wlBar"></i></div></div>
+     <div class="rt-actions wl-noprint"><button type="button" data-act="print">🖨️ ${T('Print Plan','प्लान छापें')}</button><button type="button" data-act="print" title="${T('Choose Save as PDF in the print window','प्रिंट विंडो में Save as PDF चुनें')}">↓ ${T('Save as PDF','PDF सेव करें')}</button><button type="button" data-act="custom">⚙️ ${T('Customize Routine','दिनचर्या बदलें')}</button></div></div>
+   <ol class="tl">${steps.map((s,i)=>{const on=done.ids.includes(s.id),e=en[i],tag=WL_TAG[s.id];return `<li>
+     <div class="tl-axis"><span class="tl-time">${s.t}</span><span class="tl-ico" aria-hidden="true">${WL_ICON[s.id]}</span><label class="rt-check"><input type="checkbox" data-wl="${s.id}" ${on?'checked':''} aria-label="${esc(s.n)}"></label></div>
+     <article class="tl-card ${on?'wl-done':''}" data-wlcard>
+       <div class="tl-head"><div class="min-w-0"><p class="tl-eyebrow">${T(tag[0][0],tag[0][1])}</p><h3 class="serif">${wlBi(s.n,e.n)}</h3><p class="tl-sub" ${ul==='ur'?'lang="ur" dir="rtl"':''}>${wlSub(s.id,a,feel,ul==='ur'?'ur':wlLang)}</p></div>${wlThumb(s.id,a)}</div>
+       <div class="tl-desc">${wlBi(s.d,e.d)}</div>
+       ${s.id==='move'?wlMoves(a,wlLang):''}
+       <div class="tl-advice ${s.c?'':'one'}"><div class="tl-anchor"><b>🌿 ${wlP('Nature & Lifestyle Anchor')}</b>${wlBi(s.a,e.a)}</div>${s.c?`<div class="tl-caution"><b>⚠️ ${T('Clinical Safety Caution','सेहत से जुड़ी सावधानी')}</b>${wlBi(s.c,e.c)}</div>`:''}</div>
+       <div class="tl-foot"><button type="button" class="tl-listen wl-noprint" data-say="meal:${s.id}">▶ ${T('Listen to audio guide','आवाज़ में सुनें')}</button><span class="tl-badge">★ ${feel==='unwell'&&s.id==='sun'?T('Rest','आराम'):T(tag[1][0],tag[1][1])}</span></div>
+       <p class="wl-voice text-sm text-[#8c2318] mt-1" role="status"></p>
+     </article></li>`}).join('')}</ol>
    ${top}
-   <p class="text-sm text-stone-600 mt-4">${wlT('Times are a guide. Calcium or vitamin D tablets, and any change to medicines, are decisions for your doctor.')}</p></div>`;
+   <p class="text-sm text-stone-600 mt-4">${wlT('Times are a guide. Calcium or vitamin D tablets, and any change to medicines, are decisions for your doctor.')}</p>
+   <p class="text-xs text-stone-500 mt-2 wl-noprint">${T('Food photos: Wikimedia Commons','खाने की तस्वीरें: Wikimedia Commons')} · ${wlCredits()}</p></div>`;
   wlProgress();
   const days=hi?['सोम','मंगल','बुध','गुरु','शुक्र','शनि','रवि']:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
   const P=(h,e)=>hi?h:e;
@@ -3759,7 +3879,7 @@ function wlDrawResult(){
   <p>${P('योजना से','From the plan')}: ${label.join(' · ')}</p>
   <div class="wl-sosgrid">${[['नाम और उम्र','Name & age'],['ब्लड ग्रुप','Blood group'],['बीमारियाँ','Medical conditions'],['एलर्जी','Allergies'],['दवाएँ और मात्रा','Medicines & doses'],['खून पतला करने की दवा / इंसुलिन','Blood thinner / insulin'],['परिवार का संपर्क और फ़ोन','Family contact & phone'],['डॉक्टर और फ़ोन','Doctor & phone'],['अस्पताल','Preferred hospital'],['एम्बुलेंस नंबर','Ambulance number']].map(([h,e])=>`<span>${hi?h+' / '+e:e}:</span>`).join('')}</div></div>`;
 }
-function wlProgress(){const el=$('#wlProg');if(el){const all=$$('#wlResult [data-wl]'),n=all.filter(c=>c.checked).length;el.textContent=wlH()?`आज ${all.length} में से ${n} पूरे`:`${n} of ${all.length} done today`}}
+function wlProgress(){const el=$('#wlProg');if(el){const all=$$('#wlResult [data-wl]'),n=all.filter(c=>c.checked).length,pct=all.length?Math.round(n/all.length*100):0;el.textContent=uiLang()==='ur'?`آج ${all.length} میں سے ${n} مکمل • ${pct}%`:wlH()?`आज ${all.length} में से ${n} पूरे • ${pct}%`:`${n} of ${all.length} completed today • ${pct}%`;$('#wlBar').style.width=pct+'%'}}
 function wlDrawEx(){
   const chips=(id,list,cur,attr)=>$(id).innerHTML=list.map(([k,l])=>`<button type="button" class="pill-btn wl-big ${cur===k?'on':''}" aria-pressed="${cur===k}" ${attr}="${k}">${wlT(l)}</button>`).join('');
   chips('#wlFilterLevel',WL_LEVELS,wlLv,'data-wllv');chips('#wlFilterArea',WL_AREAS,wlArea,'data-wlarea');
@@ -3789,7 +3909,7 @@ function wlDrawPage(){
   $('#view-wellness').lang=window.I18N&&I18N.lang==='ur'?'ur':wlLang;
   $$('.wl-lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===wlLang));
 }
-function wlAll(){wlStop();wlVoiceBar();wlDrawPage();wlDrawForm();wlDrawFeel();wlDrawResult();wlDrawEx();wlDrawWeek();wlDrawPrep();wlDrawInstall();wlDrawTeam();$('#wlShare').innerHTML='';$('#wlErr').textContent='';wlAttrs()}
+function wlAll(){wlStop();wlVoiceBar();wlDrawPage();wlDrawForm();wlDrawFeel();wlDrawResult();wlDrawEx();wlDrawWeek();wlDrawPrep();wlDrawInstall();wlDrawTeam();drawHome();$('#wlShare').innerHTML='';$('#wlErr').textContent='';wlAttrs()}
 function wlPickLang(l){window.I18N&&I18N.lang==='ur'?I18N.setLang(l):wlSetLang(l)} /* leaving Urdu switches the whole site */
 /* The five questions fold into a drop-down once there is a plan. */
 function wlFold(){$('#wellness-planner').open=!wlValid(wlAns)}
@@ -3806,8 +3926,9 @@ $('#wlForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormDa
   if(!wlValid(a)){$('#wlErr').textContent=wlP('Please answer all five questions.');return}
   wlStop();$('#wlErr').textContent='';$('#wlShare').innerHTML='';wlAns=a;wlSet('nha:wl:ans',a);wlSet('nha:wl:done',{date:ymd(new Date()),ids:[]});wlLv=a.mobility;wlArea='all';
   if(location.search||location.hash.startsWith('#wellness?'))history.replaceState(null,'',location.pathname+'#wellness');
-  wlLog();wlDrawResult();wlDrawEx();wlDrawWeek();wlDrawPrep();wlFold();$('#wlFeel').scrollIntoView({behavior:'smooth'});$('#wlResultH').focus({preventScroll:true})});
+  wlLog();wlDrawResult();wlDrawEx();wlDrawWeek();wlDrawPrep();drawHome();wlFold();$('#wlFeel').scrollIntoView({behavior:'smooth'});$('#wlResultH').focus({preventScroll:true})});
 $('#view-wellness').addEventListener('click',e=>{
+  const act=e.target.closest('[data-act]');if(act){if(act.dataset.act==='print')wlPrint();else{$('#wellness-planner').open=true;$('#wellness-planner').scrollIntoView({behavior:'smooth'});$('#wlForm input').focus({preventScroll:true})}return}
   const q=s=>e.target.closest(s);
   if(q('a[href="#wellness-planner"]'))$('#wellness-planner').open=true;
   const l=q('[data-wllv]'),r=q('[data-wlarea]'),f=q('.wl-fs [data-fs]'),say=q('[data-say]'),count=q('[data-count]'),wa=q('[data-wlcheckin]'),lang=q('[data-lang]');
@@ -3830,7 +3951,7 @@ $('#view-wellness').addEventListener('click',e=>{
 });
 $('#view-wellness').addEventListener('change',e=>{
   const c=e.target.closest('[data-wl]'),x=e.target.closest('[data-wlex]');
-  if(c){wlTick('nha:wl:done',c.dataset.wl,c.checked);c.closest('[data-wlcard]').classList.toggle('wl-done',c.checked);wlProgress();wlLog();wlDrawWeek()}
+  if(c){wlTick('nha:wl:done',c.dataset.wl,c.checked);c.closest('li').querySelector('.tl-card').classList.toggle('wl-done',c.checked);wlProgress();wlLog();wlDrawWeek()}
   if(x){wlTick('nha:wl:ex',x.dataset.wlex,x.checked);x.closest('article').classList.toggle('wl-done',x.checked);wlLog();wlDrawWeek()}
   const shop=e.target.closest('[data-shop]'),night=e.target.closest('[data-night]');
   if(shop){const g=wlGet('nha:wl:shop',[]).filter(i=>i!==shop.dataset.shop);if(shop.checked)g.push(shop.dataset.shop);wlSet('nha:wl:shop',g)}
@@ -3852,31 +3973,15 @@ function onLang(l){
   $('#heroQ').placeholder=({hi:'खोजें: हल्दी, अदरक, जोड़ों की देखभाल…',ur:'تلاش کریں: ہلدی، ادرک، جوڑوں کی دیکھ بھال…'})[l]||'Search: Haldi, Adrak, Joint care…';
   requestAnimationFrame(fitNav);
   try{wlSetLang(l)}catch(e){} /* Urdu renders the English page, which the translator then turns into Urdu */
+  try{drawHome()}catch(e){console.error(e)}
 }
+$('#view-sources').lastElementChild.querySelector('ul')?.insertAdjacentHTML('beforeend',`<li>Daily rhythm food photos (home card and Senior Wellness), Wikimedia Commons: ${wlCredits()}</li>`);
 $('#view-sources').lastElementChild.querySelector('ul')?.insertAdjacentHTML('beforeend','<li>Senior Wellness exercise pictures: AI-generated illustrations (Google Gemini), provided by the site author. They show the general idea; follow the written steps and safety notes.</li>');setLens('both');route();
-/* ---------- Home spotlight slideshow ---------- */
-(function(){
-  const box=$('#hx'),slides=$$('.hx-slide',box),dots=$$('.hx-dot',box),play=$('#hxPlay');
-  let n=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,hover=false,focus=false,timer=0,x0=null;
-  const running=()=>!paused&&!hover&&!focus&&!document.hidden&&$('#view-home').classList.contains('active');
-  function arm(){clearTimeout(timer);timer=setTimeout(()=>{if(running())show(n+1);else arm()},5000)}
-  function show(i){n=(i+slides.length)%slides.length;slides.forEach((e,k)=>e.classList.toggle('on',k===n));dots.forEach((d,k)=>d.setAttribute('aria-current',k===n));arm()}
-  function setPaused(v){paused=v;play.textContent=v?'▶':'❚❚';play.setAttribute('aria-label',v?'Play slideshow':'Pause slideshow');$('#hxStage').setAttribute('aria-live',v?'polite':'off');arm()}
-  box.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});
-  box.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hover=false;arm()}});
-  /* keyboard users: hold while something inside has visible focus */
-  box.addEventListener('focusin',e=>{focus=e.target.matches(':focus-visible')});
-  box.addEventListener('focusout',()=>{focus=false});
-  /* a tap on a touch screen pauses until the visitor presses play */
-  box.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&!e.target.closest('#hxPlay'))setPaused(true);x0=e.pointerType==='mouse'?null:e.clientX});
-  box.addEventListener('pointerup',e=>{if(x0!==null&&Math.abs(e.clientX-x0)>50)show(n+((e.clientX<x0)!==(document.documentElement.dir==='rtl')?1:-1));x0=null});
-  box.addEventListener('click',e=>{
-    if(e.target.closest('#hxPrev'))show(n-1);else if(e.target.closest('#hxNext'))show(n+1);else if(e.target.closest('#hxPlay'))setPaused(!paused);
-    const d=e.target.closest('[data-hx]');if(d)show(+d.dataset.hx);
-  });
-  show(0);setPaused(paused);
-})();
-
+/* Urdu: the timeline puts icons and labels in their own elements, so reuse the same translations without them */
+(function(){const U=window.P2X&&P2X.ur;if(!U)return;
+  Object.keys(U).forEach(k=>{if(k.startsWith('⚠ '))U[k.slice(2)]=U[k.slice(2)]||U[k].replace(/^⚠\s*/,'')});
+  const n=U['🌿 Nature & Lifestyle Anchor:'];if(n)U['Nature & Lifestyle Anchor']=n.replace(/^🌿\s*|\s*[:：]\s*$/g,'');
+  Object.entries({'7:00 AM':'صبح 7:00','8:30 AM':'صبح 8:30','10:30 AM':'صبح 10:30','11:00 AM':'صبح 11:00','1:30 PM':'دوپہر 1:30','4:30 PM':'شام 4:30','7:30 PM':'شام 7:30','9:00 PM':'رات 9:00'}).forEach(([k,v])=>U[k]=U[k]||v)})();
 I18N.boot({DB,PR,COND,RISKS,onLang});
 onLang();
 </script>

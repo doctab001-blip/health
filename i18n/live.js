@@ -1,5 +1,5 @@
-window.I18N_SKIP='#view-wellness,#wlPrint,#fsBar,#langBar';
-window.I18N_SKIP_UR='#fsBar,#langBar';
+window.I18N_SKIP='#view-wellness,#wlPrint,#fsBar,#langBar,#rhythmCard';
+window.I18N_SKIP_UR='#fsBar,#langBar,#rhythmCard';
 window.I18N_NOTES=[];
 (function(){
  var UI=window.UI=window.UI||{};
