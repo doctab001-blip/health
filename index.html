@@ -579,13 +579,13 @@ tailwind.config = {
   .kg-tab{flex:1 1 15rem;padding:.85rem 1rem;border-radius:9999px;border:2px solid #d5e5bd;background:#fff;font-weight:700;font-size:1.05rem;color:#3a471c}
   .kg-tab.on{background:#3a471c;border-color:#3a471c;color:#fff}
   .kg-conds{display:grid;gap:.9rem;margin-top:1rem;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr))}
-  .kg-cond{display:flex;flex-direction:column;text-align:left;background:#fff;border:3px solid transparent;border-radius:1.5rem;overflow:hidden;box-shadow:0 8px 22px rgba(58,71,28,.1);transition:transform .15s}
+  .kg-cond{display:flex;flex-direction:column;text-align:start;background:#fff;border:3px solid transparent;border-radius:1.5rem;overflow:hidden;box-shadow:0 8px 22px rgba(58,71,28,.1);transition:transform .15s}
   .kg-cond:hover{transform:translateY(-3px)}.kg-cond.on{border-color:#b48a4e;background:#fffaf0}
   .kg-ph{margin:0;background:linear-gradient(135deg,#e8f1da,#f6e9c9);position:relative;overflow:hidden}
   .kg-noph{display:flex;align-items:center;justify-content:center;font-size:3.5rem}
   .kg-ph img{width:100%;height:100%;object-fit:cover;display:block}
   .kg-ph figcaption{position:absolute;right:0;bottom:0;max-width:100%;background:rgba(0,0,0,.55);padding:1px 8px;border-radius:8px 0 0 0;font-size:11px;line-height:1.5}
-  .kg-ph figcaption a{color:#fff}
+  .kg-ph figcaption a,.kg-ph figcaption span{color:#fff}
   .kg-cph{display:block;height:7.5rem;width:100%}.kg-rph{height:11rem}
   .kg-ct{display:block;font-weight:800;font-size:1.12rem;color:#3a471c;padding:.7rem .9rem .2rem;line-height:1.3}
   .kg-cs{display:block;font-size:.92rem;color:#57534e;padding:0 .9rem .9rem;line-height:1.4}
@@ -598,14 +598,14 @@ tailwind.config = {
   .kg-card.kg-flag{border-color:#d9962f}.kg-card.kg-block{border-color:#a33e30}
   .kg-body{display:flex;flex-direction:column;gap:.65rem;padding:1rem 1.1rem 1.1rem;flex:1;font-size:.95rem;line-height:1.5}
   .kg-body h3{font-size:1.4rem;font-weight:700;color:#3a471c;line-height:1.25}.kg-body h3 span{color:#8a5d1f}
-  .kg-body ol{list-style:decimal;padding-left:1.25rem}
+  .kg-body ol{list-style:decimal;padding-inline-start:1.25rem}
   .kg-h{font-size:.82rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#5c7029}
   .kg-facts{display:grid;gap:.4rem}.kg-facts>div{background:#eef5e2;border-radius:.8rem;padding:.45rem .7rem}
   .kg-facts dt{font-size:.82rem;font-weight:700;color:#4a5230}.kg-facts dd{font-weight:700;color:#3a471c}
   .kg-safe{background:#fdf1ee;border:1px solid #efc7be;border-radius:1rem;padding:.7rem .8rem;color:#5f2018}
   .kg-safe .kg-h{color:#8c2318}.kg-safe ul{margin-top:.25rem}.kg-safe li{margin-top:.25rem}
   .kg-safe summary{cursor:pointer;font-weight:600;margin-top:.25rem}
-  .kg-mine li{background:#fff;border-left:4px solid #d9962f;padding:.3rem .5rem;border-radius:.4rem}
+  .kg-mine li{background:#fff;border-inline-start:4px solid #d9962f;padding:.3rem .5rem;border-radius:.4rem}
   .kg-mine li.kg-av{border-color:#a33e30;background:#a33e30;color:#fff}
   .kg-ok{color:#556b2f}
   .kg-add{margin-top:auto;width:100%;padding:.8rem;border-radius:9999px;font-weight:800;background:#3a471c;color:#fff}
@@ -1071,6 +1071,7 @@ tailwind.config = {
 <script src="i18n/phase2x.js"></script>
 <script src="i18n/live.js"></script>
 <script src="i18n/hero.js"></script>
+<script src="i18n/full-guide.js"></script>
 <script src="i18n/core.js"></script>
 <script>
 /* ============ DATA ============ */

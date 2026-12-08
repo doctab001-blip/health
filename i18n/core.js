@@ -97,6 +97,9 @@ function buildTables(){
 }
 function lookup(n){
   var r=rev[n];if(r!==undefined)return r;
+  /* composed sentences: [regex, hindi, urdu]; $1, $2 are translated in turn */
+  var dp=window.I18N_PATS||[];
+  for(var j=0;j<dp.length;j++){var dm=n.match(dp[j][0]);if(dm)return dp[j][lang==='hi'?1:2].replace(/\$(\d)/g,function(_,d){var s=dm[+d]||'';var t=s&&s!==n?lookup(norm(s)):null;return t==null?s:t})}
   for(var i=0;i<pats.length;i++){var m=n.match(pats[i][0]);if(m){var o=pats[i][1](m);if(o!=null)return o}}
   /* leading icon/emoji and optional trailing colon: "🥬 Alkaline plant diet:" */
   var e=n.match(/^([^\p{L}\p{N}]+?)\s+(.+?)(:?)$/u);
@@ -130,8 +133,21 @@ function applyText(n){
   if(lang==='ur')v=v.replace(/→(\s*)$/,'←$1'); /* trailing arrows point the reading way */
   if(n.nodeValue!==v)n.nodeValue=v;
 }
+/* words that live in attributes: placeholders, screen-reader labels, picture descriptions */
+var ATTRS=['placeholder','aria-label','title','alt'],origAttr=new WeakMap();
+function applyAttrsOf(el){
+  if(!el.getAttribute||(el.closest&&el.closest(NOTR)))return;
+  ATTRS.forEach(function(a){
+    var cur=el.getAttribute(a);if(cur==null)return;
+    var m=origAttr.get(el);if(!m){m={};origAttr.set(el,m)}
+    if(!m[a]||(cur!==m[a].o&&cur!==m[a].v))m[a]={o:cur};
+    var t=lang==='en'?null:lookup(norm(m[a].o)),v=t==null?m[a].o:t;
+    m[a].v=v;if(cur!==v)el.setAttribute(a,v);
+  });
+}
 function applyTree(root){
   if(root.nodeType===3){applyText(root);return}
+  if(root.nodeType===1&&root.querySelectorAll){applyAttrsOf(root);[].forEach.call(root.querySelectorAll('[placeholder],[aria-label],[title],[alt]'),applyAttrsOf)}
   if(root.nodeType!==1||SKIP[root.tagName]||(root.closest&&root.closest(NOTR)))return;
   var w=document.createTreeWalker(root,4),n,list=[];
   while((n=w.nextNode()))list.push(n);
@@ -222,7 +238,7 @@ function fmtDate(iso){
   catch(e){return new Date(iso+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}
 }
 function legal(c){var f=window.LEGAL&&window.LEGAL[lang];return lang!=='en'&&f?f(c):null}
-window.I18N={T:T,CL:CL,boot:boot,setLang:setLang,get lang(){return lang},get dir(){return META[lang].dir},
+window.I18N={has:function(s){return lang==='en'?null:lookup(norm(s))},T:T,CL:CL,boot:boot,setLang:setLang,get lang(){return lang},get dir(){return META[lang].dir},
   entryText:entryText,entryName:entryName,altHTML:altHTML,haystack:haystack,findEntryByName:findEntryByName,
   firstSentence:firstSentence,fmtDate:fmtDate,legal:legal,apply:function(el){busy=true;try{applyTree(el)}finally{busy=false}}};
 })();

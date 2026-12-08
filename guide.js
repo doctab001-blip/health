@@ -152,7 +152,7 @@ const COND=[
   amt:'1 medium roti, in place of 1 wheat roti or a katori of rice',slot:'With lunch',when:'With lunch',dur:'8–12 weeks',ev:'limited',
   w:{dia:care('Still a starch: swap, do not add. Check your after-meal sugar.'),kid:care('Millets carry phosphorus and potassium. Ask your kidney team.'),thy:care('Keep high-fibre meals 4 hours from your thyroid tablet.')}}
 ]},
-{id:'gut',tab:'adult',icon:'🔥',ph:'khichdi',n:'Acidity, Gas & Constipation',pick:'Ajwain + Black Salt · Jeera Chaas · Papaya · Moong Dal',
+{id:'gut',tab:'adult',icon:'🔥',ph:'ajwain',n:'Acidity, Gas & Constipation',pick:'Ajwain + Black Salt · Jeera Chaas · Papaya · Moong Dal',
  doctor:'See a doctor for black or bloody stool, weight loss, trouble swallowing, repeated vomiting, a new change in bowel habit after age 50, or symptoms lasting over 2 weeks. Chest pain is not always “gas”: get emergency care.',
  r:[
  {id:'g-ajwain',ing:'ajwain',ph:'ajwain',en:'Carom Seed + Black Salt Water',hi:'Ajwain + Kala Namak Pani',
@@ -235,7 +235,9 @@ const flags=r=>[...sel].filter(k=>r.w[k]);
 const blocked=r=>flags(r).some(k=>r.w[k][0]==='avoid');
 
 /* ---------- view ---------- */
-const photo=(key,cls,credit)=>{const p=PH[key];if(!p)return `<figure class="kg-ph kg-noph ${cls}" aria-hidden="true">🌿</figure>`;const file=encodeURIComponent(p[0]);
+const photo=(key,cls,credit)=>{
+ if(key==='ajwain')return `<figure class="kg-ph ${cls}"><img src="images/guide/ajwain.webp" alt="" loading="lazy" decoding="async">${credit?'<figcaption><span>Photo provided by the site author</span></figcaption>':''}</figure>`;
+ const p=PH[key];if(!p)return `<figure class="kg-ph kg-noph ${cls}" aria-hidden="true">🌿</figure>`;const file=encodeURIComponent(p[0]);
  return `<figure class="kg-ph ${cls}"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/${file}?width=500" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">${credit?`<figcaption><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p[0].replace(/ /g,'_'))}" target="_blank" rel="noopener">Photo: ${p[1]} · ${p[2]}</a></figcaption>`:''}</figure>`};
 
 function drawTabs(){
@@ -251,16 +253,16 @@ function addBtn(r){
  if(ids.includes(r.id))return `<button type="button" class="kg-add added" data-kgremove="${r.id}">✓ In My Plan · tap to remove</button>`;
  if(blocked(r))return `<button type="button" class="kg-add" disabled>Not advised with your selection</button>`;
  const same=ids.map(i=>ALL[i]).find(x=>x.ing===r.ing);
- if(same)return `<button type="button" class="kg-add" disabled>Similar food already in My Plan (${esc(same.hi)})</button>`;
+ if(same)return `<button type="button" class="kg-add" disabled><span>Similar food already in My Plan</span> (<span>${esc(same.hi)}</span>)</button>`;
  return `<button type="button" class="kg-add" data-kgadd="${r.id}">+ Add to My Plan</button>`;
 }
 function safety(r){
  const mine=flags(r),rest=Object.keys(CHECKS).filter(k=>r.w[k]&&!sel.has(k));
- const row=k=>`<li class="${r.w[k][0]==='avoid'?'kg-av':''}"><b>${r.w[k][0]==='avoid'?'⛔ Avoid · ':''}${CHECKS[k]}:</b> ${esc(r.w[k][1])}</li>`;
+ const row=k=>`<li class="${r.w[k][0]==='avoid'?'kg-av':''}"><b>${r.w[k][0]==='avoid'?'<span>⛔ Avoid</span> · ':''}<span>${CHECKS[k]}</span>:</b> <span>${esc(r.w[k][1])}</span></li>`;
  return `<div class="kg-safe"><div class="kg-h">Safety &amp; medicine check</div>
  ${mine.length?`<ul class="kg-mine">${mine.map(row).join('')}</ul>`:sel.size?'<p class="kg-ok">No listed caution for your selection. That is not a guarantee of safety.</p>':''}
  ${r.note?`<p>${esc(r.note)}</p>`:''}
- ${rest.length?`<details><summary>${mine.length?'Other cautions':'Check first if you have'}: ${rest.map(k=>CHECKS[k]).join(', ')}</summary><ul>${rest.map(row).join('')}</ul></details>`:''}</div>`;
+ ${rest.length?`<details><summary><span>${mine.length?'Other cautions':'Check first if you have'}</span>: ${rest.map(k=>`<span>${CHECKS[k]}</span>`).join(', ')}</summary><ul>${rest.map(row).join('')}</ul></details>`:''}</div>`;
 }
 function card(r){
  const f=flags(r);
@@ -281,9 +283,9 @@ function drawRemedies(){
  const c=COND.find(x=>x.id===cur);
  if(!c){box.innerHTML='<p class="kg-hint">👆 Tap a condition above to see its kitchen remedies.</p>';return}
  const list=hide?c.r.filter(r=>!flags(r).length):c.r,n=c.r.filter(r=>flags(r).length).length;
- box.innerHTML=`<h2 class="kg-title" tabindex="-1" id="kgTitle"><span aria-hidden="true">${c.icon}</span> Step 2: Kitchen protocol for ${esc(c.n)}</h2>
+ box.innerHTML=`<h2 class="kg-title" tabindex="-1" id="kgTitle"><span aria-hidden="true">${c.icon}</span> <span>Step 2: Kitchen protocol for</span> <span>${esc(c.n)}</span></h2>
  <p class="kg-doc"><b>🩺 See a doctor:</b> ${esc(c.doctor)}</p>
- <p class="kg-sum" aria-live="polite">${sel.size?`${n} of ${c.r.length} remedies carry a caution for your selection.${hide&&n?' They are hidden.':''}`:'Choose any that apply in the safety check above to highlight your warnings.'} You do not need all of them: start with one or two.</p>
+ <p class="kg-sum" aria-live="polite">${sel.size?`<span>${n} of ${c.r.length} remedies carry a caution for your selection.</span>${hide&&n?' <span>They are hidden.</span>':''}`:'<span>Choose any that apply in the safety check above to highlight your warnings.</span>'} <span>You do not need all of them: start with one or two.</span></p>
  <div class="kg-grid">${list.map(card).join('')||'<p class="kg-hint">Every remedy here carries a caution for your selection. Please speak to your doctor or dietitian.</p>'}</div>`;
 }
 
@@ -297,7 +299,7 @@ function drawPlan(){
  const groups=SLOTS.map(s=>[s,ids.map(i=>ALL[i]).filter(r=>r.slot===s)]).filter(g=>g[1].length);
  box.innerHTML=`<div class="card p-5 mb-6 kg-planbox"><div class="flex flex-wrap items-center justify-between gap-2"><h2 class="text-2xl font-bold text-obsidian-900">My Kitchen Remedies · today</h2><div class="flex gap-2 no-print"><a class="pill-btn" href="#guide">+ Add more</a><button type="button" class="pill-btn" data-kgprint>🖨 Print</button></div></div>
  <p class="text-xs text-stone-600 mt-1">Saved only in this browser. Ticks reset each day. Show this list to your doctor or pharmacist.</p>
- ${groups.map(([s,rs])=>`<h3 class="kg-slot">${s}</h3><ul>${rs.map(r=>`<li class="kg-item ${blocked(r)?'kg-block':''}"><label><input type="checkbox" data-kgtick="${r.id}" ${done[r.id]?'checked':''}><span><b>${esc(r.en)} / ${esc(r.hi)}</b><br>${esc(r.amt)}<br><span class="kg-for">For ${esc(r.c.n)} · ${esc(r.dur)}</span>${flags(r).map(k=>`<br><span class="kg-warn">⚠ ${CHECKS[k]}: ${esc(r.w[k][1])}</span>`).join('')}</span></label><button type="button" class="pill-btn no-print" data-kgremove="${r.id}" aria-label="Remove ${esc(r.en)}">Remove</button></li>`).join('')}</ul>`).join('')}</div>`;
+ ${groups.map(([s,rs])=>`<h3 class="kg-slot">${s}</h3><ul>${rs.map(r=>`<li class="kg-item ${blocked(r)?'kg-block':''}"><label><input type="checkbox" data-kgtick="${r.id}" ${done[r.id]?'checked':''}><span><b><span>${esc(r.en)}</span> <span>/ ${esc(r.hi)}</span></b><br><span>${esc(r.amt)}</span><br><span class="kg-for"><span>For</span> <span>${esc(r.c.n)}</span> · <span>${esc(r.dur)}</span></span>${flags(r).map(k=>`<br><span class="kg-warn">⚠ <span>${CHECKS[k]}</span>: <span>${esc(r.w[k][1])}</span></span>`).join('')}</span></label><button type="button" class="pill-btn no-print" data-kgremove="${r.id}" aria-label="Remove">Remove</button></li>`).join('')}</ul>`).join('')}</div>`;
 }
 
 function redraw(){drawTabs();drawChecks();drawRemedies();drawPlan()}
@@ -322,12 +324,16 @@ document.addEventListener('change',e=>{
 });
 window.addEventListener('hashchange',drawPlan);
 
+/* lets the translation checks reach every string the guide can show */
+window.kgData={COND,CHECKS,SLOTS,TABS};
+
 /* home search box: open the matching condition, if the guide has one */
 window.kgSearch=q=>{
  const words=[q,...q.split(/\s+/).filter(w=>w.length>2&&!['care','pain','for','and','the','high','low'].includes(w))];
- const text=[c=>c.n+' '+c.id,c=>c.pick,c=>c.r.map(r=>r.en+' '+r.hi).join(' ')];
+ const tr=s=>window.I18N&&I18N.has(s)||'';
+ const text=[c=>c.n+' '+c.id+' '+tr(c.n),c=>c.pick+' '+tr(c.pick),c=>c.r.map(r=>[r.en,r.hi,tr(r.en),tr('/ '+r.hi)].join(' ')).join(' ')];
  for(const w of words)for(const t of text){
-  const c=COND.find(x=>new RegExp('\\b'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i').test(t(x)));
+  const c=COND.find(x=>new RegExp((/^[a-z]/i.test(w)?'\\b':'')+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i').test(t(x)));
   if(c){tab=c.tab;cur=c.id;redraw();location.hash='guide';setTimeout(()=>{const h=$('#kgTitle');if(h)h.scrollIntoView()},80);return true}
  }
  return false;
