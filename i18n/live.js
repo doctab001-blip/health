@@ -1,5 +1,5 @@
-window.I18N_SKIP='#view-wellness,#wlPrint,#fsBar,#langBar,#planRoot';
-window.I18N_NOTES=[['plan','live.note'],['sources','src.note']];
+window.I18N_SKIP='#view-wellness,#wlPrint,#fsBar,#langBar';
+window.I18N_NOTES=[['sources','src.note']];
 (function(){
  var UI=window.UI=window.UI||{};
  UI.en=UI.en||{};UI.hi=UI.hi||{};UI.ur=UI.ur||{};
