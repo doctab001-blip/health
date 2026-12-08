@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <script>try{var _l=localStorage.getItem("nha.lang");if(_l==="hi"||_l==="ur"){document.documentElement.lang=_l;document.documentElement.dir=_l==="ur"?"rtl":"ltr"}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Natural Healing Atlas — A free guide to natural health options, read with modern evidence</title>
+<title>Nature & Wellness — A free guide to natural health options, read with modern evidence</title>
 <meta name="description" content="Free educational guide to natural health options by condition, with what Dr. Sebi, Gerson, Ehret, Morse, O'Neill and Jensen taught, what modern evidence says, and when to see a doctor.">
-<meta property="og:title" content="Natural Healing Atlas">
+<meta property="og:title" content="Nature & Wellness">
 <meta property="og:description" content="Natural options by condition, credited to the practitioners who taught them and graded against modern evidence. Free, no ads, optional on-device profile.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#1f4a3e">
@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Healing Atlas">
+<meta name="apple-mobile-web-app-title" content="Nature & Wellness">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23121715'/%3E%3Cpath d='M16 5c6 3.5 9 9 5.500 16-2 3.500-5.500 6-5.500 7 0-1-3.500-3.500-5.500-7C7 14 10 8.500 16 5Z' fill='%23cfa96e'/%3E%3C/svg%3E">
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -282,7 +282,7 @@ tailwind.config = {
   #planRoot .card,#planRoot li,#planRoot td,#planRoot label,#planRoot p{font-size:max(1em,.94rem)}
 
   /* ===== PRINT (A4): light, compact, never clipped, safe with "Background graphics" off ===== */
-  @page{size:A4;margin:13mm 11mm 15mm;@bottom-center{content:"Natural Healing Atlas · educational guide, not medical advice · page " counter(page);font:9pt sans-serif;color:#555}}
+  @page{size:A4;margin:13mm 11mm 15mm;@bottom-center{content:"Nature & Wellness · educational guide, not medical advice · page " counter(page);font:9pt sans-serif;color:#555}}
   @media print{
     html{font-size:12.6px!important}
     *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -671,7 +671,7 @@ tailwind.config = {
   <div class="hd-row" id="hdRow">
     <a href="#home" class="hd-brand">
       <span class="hd-logo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 32 32" fill="none"><path d="M16 3c7 4 10 10 6 18-2 4-6 7-6 8 0-1-4-4-6-8C6 13 9 7 16 3Z" fill="#e4efe7"/><path d="M16 8v20" stroke="#1f4a3e" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-      <span class="hd-name serif">Natural Healing Atlas</span>
+      <span class="hd-name serif">Nature & Wellness</span>
     </a>
     <nav class="hd-nav" id="navD" aria-label="Main"></nav>
     <div class="hd-tools">
@@ -689,7 +689,7 @@ tailwind.config = {
 
 <div class="dr-shade no-print" id="drShade" hidden></div>
 <aside class="drawer no-print" id="drawer" role="dialog" aria-modal="true" aria-label="Menu" inert>
-  <div class="dr-top"><span class="serif hd-name">Natural Healing Atlas</span><button type="button" class="hd-btn" id="drClose" aria-label="Close menu">✕</button></div>
+  <div class="dr-top"><span class="serif hd-name">Nature & Wellness</span><button type="button" class="hd-btn" id="drClose" aria-label="Close menu">✕</button></div>
   <div class="dr-body">
     <nav id="navM" aria-label="Main"></nav>
     <p class="hd-cap">Filters</p><div class="seg" id="lensBarM" role="group" aria-label="Reasoning lens"><button type="button" data-l="trad">Traditional</button><button type="button" data-l="both">Both</button><button type="button" data-l="modern">Modern</button></div>
@@ -716,7 +716,7 @@ tailwind.config = {
       </div>
     </div>
 
-    <div class="bg-white rounded-3xl shadow-lg border border-[#d1e7da] p-4 md:p-5 lg:p-6 min-w-0 md:col-span-6" id="hx" role="region" aria-roledescription="carousel" aria-label="Highlights of the atlas">
+    <div class="bg-white rounded-3xl shadow-lg border border-[#d1e7da] p-4 md:p-5 lg:p-6 min-w-0 md:col-span-6" id="hx" role="region" aria-roledescription="carousel" aria-label="Highlights of the guide">
       <div class="hx-stage" id="hxStage">
         <div class="hx-slide on" id="hx0" role="group" aria-roledescription="slide" aria-label="Senior Bone Care">
           <span class="hx-badge">For parents &amp; older adults</span>
@@ -752,7 +752,7 @@ tailwind.config = {
   </div>
 
   <section class="mt-10" aria-labelledby="xtH">
-    <h2 id="xtH" class="text-2xl sm:text-3xl font-bold text-[#143026] mb-4">Explore the Atlas</h2>
+    <h2 id="xtH" class="text-2xl sm:text-3xl font-bold text-[#143026] mb-4">Explore the Guide</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
       <a href="#guide" class="xt group flex flex-col items-start gap-3 min-w-0 bg-white/90 rounded-3xl p-6 border border-emerald-100 shadow-sm hover:shadow-md hover:border-teal-300 transition">
         <span class="xt-ico" aria-hidden="true">🍲</span>
@@ -805,7 +805,7 @@ tailwind.config = {
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-2 border-b border-black/5 pb-5">
       <div>
         <span class="text-xs font-semibold uppercase tracking-widest text-champagne-600">Methodology</span>
-        <h2 class="text-3xl sm:text-4xl font-bold text-obsidian-900 mt-1">How to read this atlas</h2>
+        <h2 class="text-3xl sm:text-4xl font-bold text-obsidian-900 mt-1">How to read this guide</h2>
       </div>
       <p class="text-xs text-stone-500">Use Filters in the header (or the menu on phones) to choose which explanations you see.</p>
     </div>
@@ -999,7 +999,7 @@ tailwind.config = {
   <div class="card p-7 mt-6 border-l-4 border-[#8c2318]">
     <h3 class="text-2xl font-bold text-[#8c2318]">Essential clinical &amp; historical context</h3>
     <ul class="mt-4 text-sm text-stone-700 space-y-2.5 list-disc pl-5 leading-relaxed">
-      <li>This atlas is compiled strictly for historical, educational, and research purposes. It is not medical advice and establishes no clinician–patient relationship.</li>
+      <li>This guide is compiled strictly for historical, educational, and research purposes. It is not medical advice and establishes no clinician–patient relationship.</li>
       <li>No diet, herbal formula, fast, or cleanse described here has been proven to cure cancer, autoimmune disease, diabetes, or neurodegenerative conditions.</li>
       <li>Patients who chose alternative therapies alone for curable cancers experienced roughly 2.5 times higher mortality in a large 2018 cohort study (<em>J Natl Cancer Inst</em>), driven by delaying or refusing evidence-based oncology care.</li>
       <li>Botanicals are pharmacologically active compounds that interact with prescription medications and can injure the liver, kidneys, or heart.</li>
@@ -1022,7 +1022,7 @@ tailwind.config = {
 <section id="view-sources" class="view">
   <span class="text-xs font-semibold uppercase tracking-widest text-champagne-600">Citations</span>
   <h2 class="text-4xl sm:text-5xl font-bold text-obsidian-900 mt-1">Primary Sources &amp; Evidence</h2>
-  <p class="mt-2 text-stone-700 max-w-3xl">The key references behind the claims in this atlas. Journal citations were written from my own knowledge, not retrieved live, so verify each in PubMed before relying on or citing it. Web links were found in a source check on 24 November 2026.</p>
+  <p class="mt-2 text-stone-700 max-w-3xl">The key references behind the claims in this guide. Journal citations were written from my own knowledge, not retrieved live, so verify each in PubMed before relying on or citing it. Web links were found in a source check on 24 November 2026.</p>
   <div id="srcBody" class="grid lg:grid-cols-2 gap-6 mt-6"></div>
   <div class="card p-6 mt-6"><h3 class="text-2xl font-semibold text-obsidian-900">How evidence grades were assigned</h3>
     <ul class="mt-3 text-sm space-y-2 list-disc pl-5">
@@ -1074,7 +1074,7 @@ tailwind.config = {
 <!-- ABOUT -->
 <section id="view-about" class="view">
   <span class="text-xs font-semibold uppercase tracking-widest text-champagne-600">About this guide</span>
-  <h1 class="text-4xl sm:text-5xl font-bold text-obsidian-900 mt-1">About the Natural Healing Atlas</h1>
+  <h1 class="text-4xl sm:text-5xl font-bold text-obsidian-900 mt-1">About Nature & Wellness</h1>
   <div class="grid lg:grid-cols-3 gap-6 mt-6">
     <div class="card p-6 lg:col-span-2 space-y-4 text-sm leading-relaxed text-stone-800">
       <h2 class="text-2xl font-semibold text-obsidian-900">Our aim</h2>
@@ -1107,7 +1107,7 @@ tailwind.config = {
   <h1 class="text-4xl sm:text-5xl font-bold text-obsidian-900 mt-1">Terms, Privacy &amp; Disclaimer</h1>
   <div class="card p-6 mt-6 space-y-4 text-sm leading-relaxed text-stone-800 max-w-4xl">
     <h2 class="text-2xl font-semibold text-obsidian-900">Medical disclaimer</h2>
-    <p>The Natural Healing Atlas is an educational resource. It is not medical advice, diagnosis or treatment, and it does not create a doctor–patient relationship. Nothing here is proven to cure any disease. Do not delay or stop medical care, and do not change or stop prescribed medicines, because of anything on this site. If you think you have an emergency, call your local emergency number.</p>
+    <p>Nature & Wellness is an educational resource. It is not medical advice, diagnosis or treatment, and it does not create a doctor–patient relationship. Nothing here is proven to cure any disease. Do not delay or stop medical care, and do not change or stop prescribed medicines, because of anything on this site. If you think you have an emergency, call your local emergency number.</p>
     <h2 class="text-2xl font-semibold text-obsidian-900">Statements by practitioners</h2>
     <p>Where a claim is credited to a named practitioner, it records what that person taught or published. Its inclusion is not an endorsement and is not a claim that it is true. Evidence grades show how far current science supports each claim.</p>
     <h2 class="text-2xl font-semibold text-obsidian-900">Use of the site</h2>
@@ -1129,7 +1129,7 @@ tailwind.config = {
 <footer class="bg-obsidian-950 text-alabaster-300 text-xs mt-16 border-t border-white/10 no-print">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid md:grid-cols-3 gap-8">
     <div class="space-y-2.5">
-      <p class="serif text-2xl text-white font-semibold">The Natural Healing Atlas</p>
+      <p class="serif text-2xl text-white font-semibold">Nature & Wellness</p>
       <p class="leading-relaxed">A free educational guide. Not medical advice; it does not replace diagnosis or treatment by a licensed clinician. Food portions shown are everyday kitchen amounts, not prescribed doses. If you think you have an emergency, call your local emergency number.</p>
       <p class="text-stone-500">Last reviewed 24 Nov 2026 · No ads · No tracking</p>
     </div>
@@ -1745,8 +1745,8 @@ const lens=(trad,mod)=>`<div class="trad lensL text-sm mb-2.5"><div class="text-
 
 /* ============ NAV & ROUTING ============ */
 const VIEWS=[['home','Home'],['guide','Condition Guide'],['wellness','Senior Wellness'],['plan','My Plan'],['terrain','Practitioners'],['conditions','Condition Library'],['protocols','Protocols'],['physiology','Physiology'],['safety','Safety'],['sources','Sources'],['learn','Glossary & FAQ'],['about','About']];
-const TITLES={home:'Natural Healing Atlas — A free guide to natural health options',terms:'Terms, Privacy & Disclaimer'};
-VIEWS.forEach(([k,l])=>TITLES[k]=TITLES[k]||l+' · Natural Healing Atlas');TITLES.terms+=' · Natural Healing Atlas';
+const TITLES={home:'Nature & Wellness — A free guide to natural health options',terms:'Terms, Privacy & Disclaimer'};
+VIEWS.forEach(([k,l])=>TITLES[k]=TITLES[k]||l+' · Nature & Wellness');TITLES.terms+=' · Nature & Wellness';
 const NAV=[
  ['home','Home',[['home','Home']]],
  ['guide','Condition Guide',[['guide','Kitchen Guide'],['conditions','Condition Library']]],
@@ -3004,12 +3004,12 @@ const Store={
  async getLog(planId){return (LS.get('nha:logs',{}))[planId]||{}},
  async setDay(planId,day,entry){const lg=LS.get('nha:logs',{});lg[planId]=lg[planId]||{};lg[planId][day]=entry;LS.set('nha:logs',lg);return entry},
  async exportAll(userId){const u=(LS.get('nha:users',[])).find(x=>x.id===userId);const plans=LS.get('nha:plans',[]).filter(p=>p.userId===userId);const lg=LS.get('nha:logs',{});const logs={};plans.forEach(p=>logs[p.id]=lg[p.id]||{});return {app:'natural-healing-atlas',schema:1,exportedAt:new Date().toISOString(),user:u,plans,logs}},
- async importAll(data,userId){if(!data||data.app!=='natural-healing-atlas'||!Array.isArray(data.plans))throw new Error('This is not a Natural Healing Atlas backup file.');const all=LS.get('nha:plans',[]);const lg=LS.get('nha:logs',{});let n=0;data.plans.forEach(p=>{if(!p.input||!p.id)return;const np={...p,userId};const i=all.findIndex(x=>x.id===np.id);if(i>=0)all[i]=np;else all.push(np);lg[np.id]=Object.assign({},lg[np.id]||{},(data.logs||{})[p.id]||{});n++});LS.set('nha:plans',all);LS.set('nha:logs',lg);return n}
+ async importAll(data,userId){if(!data||data.app!=='natural-healing-atlas'||!Array.isArray(data.plans))throw new Error('This is not a Nature & Wellness backup file.');const all=LS.get('nha:plans',[]);const lg=LS.get('nha:logs',{});let n=0;data.plans.forEach(p=>{if(!p.input||!p.id)return;const np={...p,userId};const i=all.findIndex(x=>x.id===np.id);if(i>=0)all[i]=np;else all.push(np);lg[np.id]=Object.assign({},lg[np.id]||{},(data.logs||{})[p.id]||{});n++});LS.set('nha:plans',all);LS.set('nha:logs',lg);return n}
 };
 /* ============ MARKDOWN EXPORT ============ */
 function planMarkdown(G,input,meta){
   const L=[];const H=(n,t)=>L.push('\n'+'#'.repeat(n)+' '+t+'\n');
-  L.push(`# ${G.title}`);L.push(`\n*Natural Healing Atlas: educational planner. Not medical advice. Review with your clinician before starting.*\n`);
+  L.push(`# ${G.title}`);L.push(`\n*Nature & Wellness: educational planner. Not medical advice. Review with your clinician before starting.*\n`);
   if(meta&&meta.name)L.push(`**Prepared for:** ${meta.name}  `);L.push(`**Start date:** ${input.start}  `);L.push(`**Horizon:** ${G.hzInfo.n} (${G.hzInfo.sub})  `);L.push(`**Conditions:** ${G.summary}  `);L.push(`**Medicines flagged:** ${(input.meds||[]).map(m=>MEDLAB[m]).join(', ')||'none'}  `);
   H(2,'Safety alerts');G.alerts.forEach(a=>L.push(`- **${a[1]}:** ${a[2]}`));
   H(2,'Roadmap');G.phases.forEach(p=>{H(3,`${p.n} (${p.w})`);L.push('Goals:');p.goals.forEach(x=>L.push('- '+x));L.push('\nActions:');p.acts.forEach(x=>L.push('- '+x));L.push(`\nCheckpoint: ${p.chk}`);L.push(`\nTraditional view: ${p.trad}`);L.push(`\nModern view: ${p.mod}`)});
@@ -3256,7 +3256,7 @@ async function plAct(el,type){const a=el.dataset.act;if(!a)return;const W=PL.W;
   if(a==='pref'){PL.me.prefs=Object.assign({},PL.me.prefs,{lens:el.dataset.id});await Store.updatePrefs(PL.me.id,PL.me.prefs);setLens(el.dataset.id);plRender();return}
   if(a==='open'){await openPlan(el.dataset.id);return}
   if(a==='delplan'){if(confirm('Delete this plan and its daily log? This cannot be undone.')){await Store.deletePlan(el.dataset.id);PL.plans=await Store.listPlans(PL.me.id);plRender()}return}
-  if(a==='backup'){const d=await Store.exportAll(PL.me.id);dl('natural-healing-atlas-backup-'+ymd(new Date())+'.json',JSON.stringify(d,null,1),'application/json');return}
+  if(a==='backup'){const d=await Store.exportAll(PL.me.id);dl('nature-and-wellness-backup-'+ymd(new Date())+'.json',JSON.stringify(d,null,1),'application/json');return}
   if(a==='phome'){PL.mode='home';plRender();return}
   if(a==='ptab'){PL.tab=el.dataset.id;plRender();return}
   if(a==='mealday'){PL.mday=+el.dataset.i;PL.tab='meals';plRender();window.scrollTo({top:0,behavior:'smooth'});return}
@@ -3695,7 +3695,7 @@ function wlIcs(){
   const text=s=>s.replace(/\\/g,'\\\\').replace(/([;,])/g,'\\$1');
   /* calendar lines may be at most 75 bytes; continuation lines start with a space */
   const fold=line=>{const enc=new TextEncoder();let out='',cur='';for(const ch of line){if(enc.encode(cur+ch).length>73){out+=cur+'\r\n ';cur=''}cur+=ch}return out+cur};
-  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Natural Healing Atlas//Senior Wellness//EN','CALSCALE:GREGORIAN'];
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Nature & Wellness//Senior Wellness//EN','CALSCALE:GREGORIAN'];
   ev.forEach(([id,t,title,desc])=>lines.push('BEGIN:VEVENT',`UID:nha-${id}@natural-healing-atlas.vercel.app`,`DTSTAMP:${stamp}`,`DTSTART:${day}T${t}`,'DURATION:PT15M','RRULE:FREQ=DAILY',`SUMMARY:${text(title)}`,`DESCRIPTION:${text(desc+' '+url)}`,'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${text(title)}`,'TRIGGER:PT0M','END:VALARM','END:VEVENT'));
   lines.push('END:VCALENDAR');
   return lines.map(fold).join('\r\n')+'\r\n';
