@@ -23,7 +23,7 @@ const PH={
  jamun:['Ripe jamun fruits.jpg','Rajesh dangi','CC BY 2.5'],
  jowar:['Zunka Bhakar.jpg','Satyajit Dhawale','CC BY-SA 4.0'],
  chaas:['Masala Buttermilk.JPG','Amarnujju','CC BY 3.0'],
- papaya:['Half a papaya showing the seeds 2016.jpg','Wikimedia Commons','CC BY 2.0'],
+ papaya:['Half a papaya showing the seeds 2016.jpg','AWOLish','CC BY-SA 4.0'],
  khichdi:['MoongDal Khichdi.jpg','Mrudit161187','CC BY-SA 4.0'],
  amla:['Gooseberries Amla Amalaki ZeePhyuTee.jpg','SarKaLay','CC BY-SA 4.0'],
  palak:['Liat Portal for Foodie Disorder - Fresh spinach leaves.jpg','HaJunkiyada','CC BY-SA 4.0'],
