@@ -328,6 +328,38 @@ tailwind.config = {
     .mcards{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;overflow:visible!important}
     .mcards>article{width:auto!important;min-width:0}
   }
+
+  /* ===== TEXT SIZE (A / A+ / A++): zoom also scales the px-based sizes ===== */
+  html[data-fs="1"] :is(main,footer,#navM,[role=note]){zoom:1.15}
+  html[data-fs="2"] :is(main,footer,#navM,[role=note]){zoom:1.3}
+  #fsBar button{min-width:2.1rem;min-height:2.1rem;border-radius:9999px;font-weight:700;color:#26312d;line-height:1}
+  #fsBar button[aria-pressed="true"]{background:#121715;color:#fff}
+
+  /* ===== SENIOR WELLNESS ===== */
+  .wl-big{font-size:1rem;min-height:48px;display:inline-flex;align-items:center;justify-content:center}
+  .wl-opt{display:flex;align-items:center;gap:.7rem;min-height:68px;padding:.8rem 1rem;border-radius:16px;border:2px solid rgba(20,25,23,.14);background:#fff;font-size:1.05rem;font-weight:600;color:#141917;cursor:pointer}
+  .wl-opt input{width:1.35rem!important;height:1.35rem!important}
+  .wl-opt:has(input:checked){border-color:#275c4d;background:#f1f6f4}
+  .wl-opt:focus-within{outline:3px solid #b48a4e;outline-offset:2px}
+  .wl-frame{position:relative;aspect-ratio:4/3;background:#f3f1ec;display:flex;align-items:center;justify-content:center}
+  .wl-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .wl-safe{display:block;margin-top:.8rem;padding:.65rem .8rem;border-radius:12px;background:#f6e3b4;border:1px solid #d9b45f;color:#4a3108;font-size:.9rem}
+  .wl-done{background:#f1f6f4!important;border-color:#275c4d!important}
+  #wlPrint{display:none}
+  @page wlfridge{size:A4 landscape;margin:8mm}
+  @media print{
+    html[data-fs] :is(main,footer,[role=note]){zoom:1}
+    .wl-noprint,#wlForm,#wellness-planner{display:none!important}
+    body.printing-fridge>*:not(#wlPrint){display:none!important}
+    body.printing-fridge #wlPrint{display:block;page:wlfridge;color:#111}
+    #wlPrint h1{font-size:22pt;margin:0 0 2pt}
+    #wlPrint p{font-size:11pt;margin:3pt 0}
+    #wlPrint table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:4pt}
+    #wlPrint th,#wlPrint td{border:1px solid #555;padding:3pt 4pt;font-size:11pt;line-height:1.25;vertical-align:top}
+    #wlPrint th:first-child{width:52%;text-align:left}
+    #wlPrint tr{break-inside:avoid}
+    #wlPrint td{text-align:center;vertical-align:middle;font-size:20pt;color:#777}
+  }
 </style>
 </head>
 <body data-lens="both">
@@ -342,28 +374,33 @@ tailwind.config = {
 
 <!-- FLOATING GLASSIFIED HEADER -->
 <div class="relative z-40 px-3 sm:px-6 pt-3 pointer-events-none">
-  <header class="glass-header max-w-7xl mx-auto rounded-full px-4 sm:px-6 py-2.5 pointer-events-auto transition-all">
-    <div class="flex items-center justify-between gap-3">
+  <header class="glass-header max-w-7xl mx-auto rounded-[28px] px-3 sm:px-6 py-2.5 pointer-events-auto transition-all">
+    <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 sm:gap-x-3">
       <!-- Brand -->
-      <a href="#home" class="flex items-center gap-2.5 group shrink-0">
-        <div class="w-8 h-8 rounded-full bg-obsidian-900 flex items-center justify-center shadow-sm group-hover:bg-sage-700 transition-colors">
+      <a href="#home" class="flex items-center gap-2 sm:gap-2.5 group min-w-0 flex-1">
+        <div class="hidden min-[430px]:flex w-8 h-8 shrink-0 rounded-full bg-obsidian-900 items-center justify-center shadow-sm group-hover:bg-sage-700 transition-colors">
           <svg width="16" height="16" viewBox="0 0 32 32" fill="none">
             <path d="M16 3c7 4 10 10 6 18-2 4-6 7-6 8 0-1-4-4-6-8C6 13 9 7 16 3Z" fill="#cfa96e"/>
             <path d="M16 8v20" stroke="#121715" stroke-width="1.8" stroke-linecap="round"/>
           </svg>
         </div>
-        <span class="serif text-lg 2xl:text-2xl font-bold text-obsidian-900 tracking-tight whitespace-nowrap">Natural Healing Atlas</span>
+        <span class="serif text-base leading-tight sm:text-lg 2xl:text-2xl font-bold text-obsidian-900 tracking-tight sm:whitespace-nowrap">Natural Healing Atlas</span>
       </a>
 
       <!-- Desktop Glass Pill Nav -->
-      <nav class="hidden xl:flex items-center gap-1 p-1 rounded-full glass-pill-bar" id="navD"></nav>
+      <nav class="hidden xl:flex order-last w-full justify-center items-center gap-1 p-1 rounded-full glass-pill-bar" id="navD"></nav>
 
       <!-- Right Controls: Lens Switcher Pill + Mobile Trigger -->
-      <div class="flex items-center gap-2.5 shrink-0">
-        <div class="hidden sm:flex items-center p-1 rounded-full glass-pill-bar text-xs" id="lensBar" aria-label="Reasoning lens">
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <div class="hidden md:flex items-center p-1 rounded-full glass-pill-bar text-xs" id="lensBar" aria-label="Reasoning lens">
           <button data-l="trad" class="px-3 py-1 rounded-full transition-all">Traditional</button>
           <button data-l="both" class="px-3 py-1 rounded-full transition-all">Both</button>
           <button data-l="modern" class="px-3 py-1 rounded-full transition-all">Modern</button>
+        </div>
+        <div class="flex items-center p-0.5 rounded-full glass-pill-bar" id="fsBar" role="group" aria-label="Text size">
+          <button type="button" data-fs="0" aria-label="Normal text size" style="font-size:13px">A</button>
+          <button type="button" data-fs="1" aria-label="Large text size" style="font-size:15px">A+</button>
+          <button type="button" data-fs="2" aria-label="Extra large text size" style="font-size:17px">A++</button>
         </div>
         <button id="burger" class="xl:hidden p-2 rounded-full hover:bg-black/5 text-obsidian-900 transition" aria-label="Menu">
           <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h14M4 12h14M4 17h14"/></svg>
@@ -377,7 +414,7 @@ tailwind.config = {
 </div>
 
 <!-- Mobile Lens Bar -->
-<div class="sm:hidden px-4 pt-3 flex justify-center">
+<div class="md:hidden px-4 pt-3 flex justify-center">
   <div class="inline-flex items-center p-1 rounded-full glass-pill-bar text-xs" id="lensBarM">
     <button data-l="trad" class="px-3.5 py-1 rounded-full transition-all">Traditional</button>
     <button data-l="both" class="px-3.5 py-1 rounded-full transition-all">Both</button>
@@ -413,6 +450,15 @@ tailwind.config = {
     </div>
   </div>
 
+  <a href="#wellness-planner" class="card card-hover mt-8 grid md:grid-cols-[1fr_auto] gap-5 items-center p-7 sm:p-9 border-l-8 !border-l-[#275c4d]">
+    <span class="block">
+      <span class="text-xs font-semibold uppercase tracking-widest text-champagne-600">New · for older adults and their families</span>
+      <span class="serif block text-3xl sm:text-4xl font-bold text-obsidian-900 mt-1">Senior Bone &amp; Mobility Wellness</span>
+      <span class="block text-sm text-stone-700 mt-2 max-w-2xl leading-relaxed">Five simple questions build a daily rhythm of morning sun, calcium-rich Indian meals, 15 minutes of supported exercise and a restful evening, with a chart for the fridge.</span>
+    </span>
+    <span class="justify-self-start px-6 py-3 rounded-full bg-obsidian-900 text-white font-semibold text-sm">Open the planner →</span>
+  </a>
+
   <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mt-8" id="homeCards"></div>
 
   <div class="card p-7 sm:p-9 mt-8">
@@ -445,6 +491,42 @@ tailwind.config = {
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- SENIOR WELLNESS -->
+<section id="view-wellness" class="view">
+  <span class="text-xs font-semibold uppercase tracking-widest text-champagne-600">Senior Bone &amp; Mobility Wellness</span>
+  <h1 class="text-4xl sm:text-5xl font-bold text-obsidian-900 mt-1">Stronger bones, steadier steps</h1>
+  <p class="mt-2 text-stone-700 max-w-3xl text-base">A gentle daily rhythm for older adults: food familiar from the Indian subcontinent, safe supported exercise and calm breathing. Answer five questions to shape it around you.</p>
+  <div class="flex flex-wrap gap-3 mt-4 wl-noprint">
+    <a class="pill-btn wl-big" href="#wellness-planner">Start the planner</a>
+    <a class="pill-btn wl-big" href="#wellness-exercises">See the exercises</a>
+    <a class="pill-btn wl-big" href="#wellness-team">Specialist roles</a>
+  </div>
+  <div class="card p-4 mt-5 border-l-8 border-[#a33e30] text-sm text-stone-800"><b>Before you start:</b> this is general education, not a prescription. Please ask your doctor or physiotherapist first if you have had a fracture or a fall in the past year, have heart or kidney disease, take insulin or blood thinners, or feel dizzy on standing. <b>Call emergency services</b> for chest pain, breathlessness, fainting, sudden severe back pain, new leg weakness or numbness, or if you cannot stand after a fall.</div>
+
+  <div id="wellness-planner" class="card p-5 sm:p-8 mt-8 scroll-mt-4">
+    <h2 class="text-3xl font-bold text-obsidian-900">Your five questions</h2>
+    <p class="text-sm text-stone-700 mt-1">A family member can fill this in with you. Answers stay in this browser only.</p>
+    <form id="wlForm" class="mt-5 space-y-6" novalidate></form>
+    <p id="wlErr" class="text-base font-semibold text-[#8c2318] mt-3" role="alert"></p>
+  </div>
+  <div id="wlResult" class="mt-8 scroll-mt-4"></div>
+
+  <div id="wellness-exercises" class="mt-12 scroll-mt-4">
+    <h2 class="text-3xl sm:text-4xl font-bold text-obsidian-900">Safe home bone &amp; mobility exercises</h2>
+    <p class="text-sm text-stone-700 mt-1 max-w-3xl">Move slowly, never hold your breath, and stop for pain, dizziness or breathlessness. Repetitions are gentle starting points, not targets you must reach.</p>
+    <div class="flex flex-wrap gap-2 mt-4" id="wlFilterLevel" role="group" aria-label="Filter by mobility level"></div>
+    <div class="flex flex-wrap gap-2 mt-2" id="wlFilterArea" role="group" aria-label="Filter by body area"></div>
+    <p id="wlExCount" class="text-sm font-semibold text-obsidian-900 mt-3" aria-live="polite"></p>
+    <div id="wlExGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-3"></div>
+  </div>
+
+  <div id="wellness-team" class="mt-12 scroll-mt-4">
+    <h2 class="text-3xl sm:text-4xl font-bold text-obsidian-900">Care &amp; wellness specialists</h2>
+    <p class="text-sm text-stone-700 mt-1 max-w-3xl">The four specialist roles this programme is designed around. Named advisors have not yet been listed, and this section has not been reviewed by an independent clinical panel.</p>
+    <div id="wlTeam" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4"></div>
   </div>
 </section>
 
@@ -678,6 +760,7 @@ tailwind.config = {
     <h2 class="text-2xl font-semibold text-obsidian-900">Privacy</h2>
     <ul class="list-disc pl-5 space-y-1.5">
       <li>There is no advertising, no analytics and no server-side account on this site, and it sets no cookies. If you use the optional My Plan profile, your name, email, plans and daily logs are stored only in your own browser’s local storage on this device. They are never sent to us or anyone else. Clearing browser data deletes them, so download a backup if you want to keep them. Your searches and filter choices also stay in your browser.</li>
+      <li>Senior Wellness answers, today’s ticked boxes and your text-size choice are also kept only in this browser’s local storage. Clearing your browser data removes them.</li>
       <li>The page loads fonts from Google Fonts and a styling library from the Tailwind CDN, so those providers can see your IP address and browser details under their own policies.</li>
       <li>The site is hosted on Vercel, which keeps standard server logs (such as IP address and requested page) for security and operation.</li>
     </ul>
@@ -701,6 +784,7 @@ tailwind.config = {
   </div>
 </footer>
 <button id="toTop" class="pill-btn no-print" aria-label="Back to top">↑ Top</button>
+<div id="wlPrint" aria-hidden="true"></div>
 
 <script>
 /* ============ DATA ============ */
@@ -1266,7 +1350,7 @@ const evBadge=e=>`<span class="ev ev-${e}">${EVL[e]}</span>`;
 const lens=(trad,mod)=>`<div class="trad lensL text-sm mb-2.5"><div class="text-[11.2px] uppercase tracking-widest text-champagne-600 font-bold mb-0.5">Traditional reasoning</div>${trad}</div><div class="modern lensM text-sm"><div class="text-[11.2px] uppercase tracking-widest text-sage-700 font-bold mb-0.5">Modern biochemical parallel</div>${mod}</div>`;
 
 /* ============ NAV & ROUTING ============ */
-const VIEWS=[['home','Home'],['conditions','Conditions'],['plan','My Plan'],['terrain','Practitioners'],['database','Database'],['protocols','Protocols'],['physiology','Physiology'],['safety','Safety'],['sources','Sources'],['learn','Glossary & FAQ'],['about','About']];
+const VIEWS=[['home','Home'],['conditions','Conditions'],['wellness','Senior Wellness'],['plan','My Plan'],['terrain','Practitioners'],['database','Database'],['protocols','Protocols'],['physiology','Physiology'],['safety','Safety'],['sources','Sources'],['learn','Glossary & FAQ'],['about','About']];
 const MORE=['protocols','physiology','safety','sources','learn','about'];
 const DLAB={terrain:'Compare'};
 const TITLES={home:'Natural Healing Atlas — A free guide to natural health options',terms:'Terms, Privacy & Disclaimer'};
@@ -1279,14 +1363,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMore()});
 $('#navM').innerHTML=VIEWS.map(([k,l])=>`<a class="navlink" data-v="${k}" href="#${k}">${l}</a>`).join('');
 $('#burger').onclick=()=>{const m=$('#navM');m.classList.toggle('hidden');m.classList.toggle('flex')};
 function route(){
-  let h=location.hash.slice(1); if(!VIEWS.some(v=>v[0]===h)&&h!=='terms') h='home';
+  let h=location.hash.slice(1),sub=''; if(h.startsWith('wellness-')){sub=h;h='wellness'} if(!VIEWS.some(v=>v[0]===h)&&h!=='terms') h='home';
   document.title=TITLES[h];
   $$('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+h));
   $$('.navlink').forEach(a=>a.classList.toggle('active',a.dataset.v===h));
   $('#moreBtn').classList.toggle('active',MORE.includes(h));closeMore();
   $('#navM').classList.add('hidden');$('#navM').classList.remove('flex');
   if(h==='plan'&&typeof plRender==='function'&&PL.mode==='home')plRender();
-  window.scrollTo({top:0,behavior:'smooth'});
+  const t=sub&&document.getElementById(sub);if(t)requestAnimationFrame(()=>t.scrollIntoView());else window.scrollTo({top:0,behavior:'smooth'});
   const m=$('#main');if(m&&document.activeElement&&document.activeElement.tagName==='A')m.focus({preventScroll:true});
 }
 window.addEventListener('hashchange',route);
@@ -2854,6 +2938,114 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-tx]');if(t
 (function(){const hv=document.getElementById('view-home');if(hv){const keys=['salmon','olive','kale','berries','lentils','oats','walnuts','ginger'];const d=document.createElement('section');d.className='mt-12';d.innerHTML='<span class="text-xs font-semibold uppercase tracking-widest text-champagne-600">Food, plants and movement</span><h2 class="text-3xl sm:text-4xl font-bold text-obsidian-900 mt-1">What this looks like on the plate</h2><p class="mt-2 text-stone-700 max-w-3xl">Most natural-health advice, in practice, is food, plants, movement and sleep. A few of the staples that appear throughout the guide.</p><div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-5">'+keys.map(k=>fig(imgBy(k),'h-44')).join('')+'</div>';hv.appendChild(d)}
 const sv=document.getElementById('view-sources');if(sv){const c=document.createElement('div');c.className='card p-6 mt-6';c.innerHTML='<h3 class="text-2xl font-semibold text-obsidian-900">Image credits</h3><p class="text-sm text-stone-700 mt-1">Photographs are from Wikimedia Commons under the licences shown (CC0 and public domain need no credit; others are credited as required). Click a title for the original file page. Pictures in the Food &amp; Botanical Database and in your plan\'s herb cards are each item\'s lead image from its Wikipedia article, loaded live (free licences; follow the article to the file page for author and licence).</p><ul class="mt-3 text-sm space-y-1.5 list-disc pl-5">'+IMGS.concat(Object.values(ANAT)).map(m=>`<li><a class="underline" href="${imgPage(m)}" target="_blank" rel="noopener noreferrer">${m.n}</a>: ${m.a}, ${m.l}</li>`).join('')+'</ul>';sv.appendChild(c)}})();
 drawTaxo();plInit();
+/* ============ SENIOR WELLNESS ============ */
+/* Images: drop <file>.webp (4:3) into images/wellness/ and it appears on its card; until then the placeholder shows. */
+const WL_EX=[
+ {id:'sit',n:'Chair Sit-to-Stand',file:'chair-sit-to-stand',area:'hip',target:'Hip & femur strength',lv:['support','indep'],reps:'5 slow stands, rest, then 5 more. Build towards 10.',breath:'Breathe out as you stand, in as you sit.',how:'Sit near the front of the chair, feet apart. Keep your back straight, lean forward from the hips and stand.',safe:'Sturdy chair without wheels, back against a wall. Use armrests or a helper if needed.',alt:'Older South Asian woman rising from a wooden chair with a straight back'},
+ {id:'heel',n:'Counter-Supported Heel Raises',file:'counter-heel-raises',area:'ankle',target:'Shin bone, ankle strength & balance',lv:['support','indep'],reps:'8–10 slow raises.',breath:'Breathe out as you rise, in as you lower.',how:'Hold the counter, stand tall, lift your heels and lower them gently.',safe:'Hold a fixed counter, never a towel rail or wheeled chair. Wear non-slip footwear.',alt:'Older South Asian man holding a kitchen counter and rising onto his toes'},
+ {id:'wall',n:'Wall Push-Ups',file:'wall-push-ups',area:'arm',target:'Wrist, forearm & shoulder',lv:['support','indep'],reps:'8–10 gentle pushes.',breath:'Breathe in as elbows bend, out as you press away.',how:'Stand an arm’s length from the wall, palms at shoulder height, body in one straight line.',safe:'Dry, non-slip floor. Ask first after a wrist fracture or with shoulder pain.',alt:'Older South Asian woman doing a push-up against a wall with a straight body'},
+ {id:'row',n:'Seated Towel Rows',file:'seated-towel-rows',area:'spine',target:'Upper spine & posture',lv:['chair','support','indep'],reps:'8–10 squeezes, hold each for 3 seconds.',breath:'Breathe out as you squeeze. Keep breathing during the hold.',how:'Sit tall, hold a towel at chest height, pull it taut and draw your elbows back.',safe:'Do not round or arch your back. Stop for any sharp back or shoulder pain.',alt:'Older South Asian man seated upright, drawing his elbows back with a towel'},
+ {id:'tree',n:'Wall-Supported Tree Pose (Vrikshasana)',file:'supported-tree-pose',area:'ankle',target:'Hip stability & fall-prevention balance',lv:['support','indep'],reps:'Up to 10–20 seconds each side, twice.',breath:'Slow, easy breaths through the nose.',how:'One hand on the wall, rest the other foot against the ankle with toes on the floor if you wish.',safe:'One hand stays on the wall. Foot at the ankle, never pressing on the knee.',alt:'Older South Asian woman in a low tree pose with one hand on the wall'},
+ {id:'bridge',n:'Pelvic Bridge (Setu Bandhasana)',file:'pelvic-bridge',area:'hip',target:'Lower back, hips & glutes',lv:['indep'],spine:true,reps:'6–8 small lifts, hold each for 3 seconds.',breath:'Breathe out as you lift, in as you lower.',how:'Lie on your back, knees bent. Lift your hips only a few inches.',safe:'Only if you can get down and up safely. Skip after a spinal fracture unless your physiotherapist clears it.',alt:'Older South Asian man on a mat lifting his hips slightly with knees bent'},
+ {id:'march',n:'Seated Marching',file:'seated-marching',area:'hip',target:'Hip muscles & circulation',lv:['chair','support','indep'],reps:'20 gentle steps, rest, repeat once.',breath:'Breathe steadily; count aloud to avoid holding your breath.',how:'Sit tall and lift one knee a little, then the other.',safe:'Chair without wheels, or lock the wheelchair brakes.',alt:'Older adult seated on a chair lifting one knee in a marching motion'},
+ {id:'heeltoe',n:'Seated Heel & Toe Raises',file:'seated-heel-toe-raises',area:'ankle',target:'Ankles, shins & circulation',lv:['chair','support','indep'],reps:'10 heel lifts, then 10 toe lifts.',breath:'One easy breath for each lift.',how:'Feet flat. Lift your heels, lower, then lift your toes.',safe:'Sit well back in a stable chair. Stop if a calf is painful or swollen and see a doctor.',alt:'Older adult seated with feet on the floor lifting heels'}
+];
+const WL_AREAS=[['all','All areas'],['hip','Hips & legs'],['spine','Spine & posture'],['arm','Wrists & arms'],['ankle','Ankles & balance']];
+const WL_LEVELS=[['all','All levels'],['chair','Chair-bound'],['support','Wall / counter support'],['indep','Independent']];
+const WL_Q=[
+ ['mob','1. How do you move around?',[['chair','Chair-bound'],['support','Wall or counter supported'],['indep','Independent']]],
+ ['focus','2. What matters most to you?',[['bone','Weak bones / osteoporosis'],['joint','Joint stiffness'],['bpdm','Blood pressure / diabetes']]],
+ ['spine','3. Any spinal fracture or severe back pain, now or before?',[['yes','Yes'],['no','No']]],
+ ['diet','4. What do you eat?',[['veg','Lacto-vegetarian'],['egg','Eggetarian'],['nv','Non-vegetarian']]],
+ ['chew','5. Chewing and digestion?',[['normal','Normal food'],['soft','I need soft food']]]
+];
+const WL_TEAM=[
+ ['🩺','Internal Medicine & Bone Health Lead',['Osteoporosis prevention','Vitamin D and calcium balance','Safety alongside other illnesses and medicines']],
+ ['🦽','Geriatric Mobility & Rehab Specialist',['Fall prevention','Chair and counter-supported strengthening','Pacing and progression']],
+ ['🥣','Subcontinent Clinical & Naturopathic Nutritionist',['DASH eating in Indian meals','Vegetable-rich “alkaline” plates (food does not change blood pH)','Soft-food adaptations']],
+ ['🧘','Therapeutic Yoga & Breathwork Guide',['Spine-safe pranayama without breath-holding','Wall-supported balance postures','No forced forward bends']]
+];
+const wlGet=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const wlSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let wlAns=wlGet('nha:wl:ans',{}), wlLv='all', wlArea='all';
+const wlValid=a=>WL_Q.every(([k,,o])=>o.some(x=>x[0]===a[k]));
+
+function wlRoutine(a){
+  const ids={chair:['march','row','heeltoe'],support:['march','sit','heel','wall','row','tree'],indep:['march','sit','heel','wall','row','tree','bridge']}[a.mob];
+  return ids.map(i=>WL_EX.find(x=>x.id===i)).filter(x=>!(a.spine==='yes'&&(x.spine||x.forwardBend)));
+}
+function wlRhythm(a){
+  const soft=a.chew==='soft', bp=a.focus==='bpdm', pick=(n,s)=>soft?s:n;
+  const breakfast={
+    veg:pick('Ragi cheela or dosa stuffed with paneer, a bowl of curd and a sprinkle of ground sesame.','Soft ragi porridge cooked in milk, with mashed paneer and ground sesame.'),
+    egg:pick('Ragi cheela with paneer, one well-cooked egg and curd.','Soft ragi porridge in milk with soft scrambled egg or mashed paneer.'),
+    nv:pick('Ragi dosa with paneer or a well-cooked egg, and curd.','Soft ragi porridge in milk with soft scrambled egg or mashed paneer.')}[a.diet];
+  const lunch={
+    veg:pick('Roti or brown rice, dal or rajma, greens such as methi, mustard or amaranth, curd, salad and a fruit.','Soft rice, thin dal, well-cooked mashed greens and lauki, curd and ripe banana or papaya.'),
+    egg:pick('Roti or brown rice, dal or egg curry, greens such as methi, mustard or amaranth, curd, salad and a fruit.','Soft rice, dal or soft egg curry, mashed greens and lauki, curd and ripe banana or papaya.'),
+    nv:pick('Roti or brown rice, fish or skinless chicken curry (or dal), greens, curd, salad and a fruit.','Soft rice, boneless fish or finely minced chicken stew (or dal), mashed greens, curd and ripe fruit.')}[a.diet];
+  const moves=wlRoutine(a).map(x=>x.n);
+  const focusMove={bone:'Aim for steady, unhurried effort: bones and muscles respond to regular gentle loading.',joint:'Warm stiff joints first with a warm towel or shower, and move only in a comfortable range.',bpdm:'Do not hold your breath or strain. If you take insulin or sugar-lowering tablets, check your sugar and keep a snack nearby.'}[a.focus];
+  return [
+   {id:'sun',t:'7:00',n:'Morning sun & soaked methi',d:`10–15 minutes of gentle early sun on face and arms, seated if you need to be, with a glass of water. ${pick('A small spoon of methi seeds soaked overnight.','Soaked methi seeds ground to a smooth paste (no whole seeds).')}`,c:'Ask first if you take diabetes medicines or blood thinners. Sun alone may not give enough vitamin D, so ask for a blood test.'},
+   {id:'bf',t:'8:30',n:'High-calcium ragi & paneer breakfast',d:breakfast+(bp?' No sugar or jaggery, no pickle.':''),c:'If you take thyroid tablets, ask how far apart to keep them from calcium-rich food.'},
+   {id:'move',t:'10:30',n:'15-minute bone routine',d:`${moves.join(', ')}. Finish with 3 minutes of alternate-nostril (Anulom Vilom) or humming (Bhramari) breathing, with no breath-holding.`,c:focusMove+(a.mob==='chair'?' Lock wheelchair brakes.':'')},
+   {id:'lunch',t:'13:00',n:'DASH-style Indian lunch',d:lunch+(bp?' Very little salt, no papad or pickle, and half the plate vegetables.':' Go light on salt, pickle and papad.'),c:'With kidney disease, ask before increasing greens, dal, fruit or protein (potassium and protein limits).'},
+   {id:'snack',t:'16:30',n:'Makhana & herbal tea',d:pick('A small bowl of dry-roasted makhana with tulsi or ginger tea.','Makhana simmered soft in milk and mashed, with tulsi or ginger tea.')+(bp?' Unsalted and unsweetened.':''),c:''},
+   {id:'dinner',t:'19:30',n:'Light khichdi dinner',d:pick('Moong dal khichdi with vegetables and a little curd.','Thin, well-mashed moong dal khichdi with soft vegetables and curd.'),c:'Finish two to three hours before bed if you have reflux.'},
+   {id:'milk',t:'21:30',n:'Bedtime turmeric & nutmeg milk',d:'Warm milk with a pinch of turmeric and only a tiny pinch of nutmeg.'+(bp?' No sugar.':''),c:'Never more than a tiny pinch of nutmeg: large amounts are poisonous. Ask first if on blood thinners. Use lactose-free or calcium-fortified soya milk if milk upsets you.'}
+  ];
+}
+function wlDone(){const d=wlGet('nha:wl:done',{});const today=ymd(new Date());return d.date===today?d:{date:today,ids:[]}}
+function wlDrawForm(){
+  $('#wlForm').innerHTML=WL_Q.map(([k,q,o])=>`<fieldset><legend class="serif text-2xl font-semibold text-obsidian-900 mb-2">${q}</legend><div class="grid gap-3 ${o.length===3?'sm:grid-cols-3':'sm:grid-cols-2'}">${o.map(([v,l])=>`<label class="wl-opt"><input type="radio" name="wl_${k}" value="${v}" ${wlAns[k]===v?'checked':''}>${l}</label>`).join('')}</div></fieldset>`).join('')+'<button type="submit" class="pill-btn on wl-big w-full sm:w-auto !px-10">Make my daily rhythm</button>';
+}
+function wlDrawResult(){
+  const box=$('#wlResult');if(!wlValid(wlAns)){box.innerHTML='';return}
+  const a=wlAns,steps=wlRhythm(a),done=wlDone();
+  const label=WL_Q.map(([k,,o])=>(k==='spine'?'Back history: ':'')+o.find(x=>x[0]===a[k])[1]);
+  box.innerHTML=`<div class="card p-5 sm:p-8">
+   <div class="flex flex-wrap items-end justify-between gap-3"><div><h2 class="text-3xl font-bold text-obsidian-900" tabindex="-1" id="wlResultH">Your daily rhythm</h2><p class="mt-2">${label.map(l=>`<span class="tag">${l}</span>`).join('')}</p></div><button type="button" class="pill-btn on wl-big wl-noprint" id="wlPrintBtn">🖨 Print Weekly Fridge Chart</button></div>
+   ${a.spine==='yes'?'<div class="mt-4 p-4 rounded-xl border-l-8 border-[#a33e30] bg-[#a33e30]/5 text-base"><b>Back safety is on.</b> Forward-bending poses (Paschimottanasana, Uttanasana, toe touches), sit-ups, deep twists and the Pelvic Bridge are left out. Please get your doctor or physiotherapist’s clearance before starting. New or sudden back pain needs prompt medical review.</div>':''}
+   ${a.chew==='soft'?'<p class="mt-3 text-sm text-stone-700">Coughing or choking when you swallow is not just a chewing problem: please see a doctor for a swallowing assessment.</p>':''}
+   <p class="mt-4 text-base font-semibold text-obsidian-900" id="wlProg" aria-live="polite"></p>
+   <ol class="mt-3 space-y-3">${steps.map(s=>{const on=done.ids.includes(s.id);return `<li><label class="flex items-start gap-4 p-4 rounded-2xl border-2 border-stone-200 bg-white cursor-pointer ${on?'wl-done':''}"><input type="checkbox" class="mt-1 !w-7 !h-7" data-wl="${s.id}" ${on?'checked':''}><span class="block"><span class="block text-sm font-bold text-champagne-600">${s.t}</span><span class="serif block text-2xl font-semibold text-obsidian-900">${s.n}</span><span class="block text-base text-stone-800 mt-1">${s.d}</span>${s.c?`<span class="block text-sm text-[#8c2318] mt-1">⚠ ${s.c}</span>`:''}</span></label></li>`}).join('')}</ol>
+   <p class="text-sm text-stone-600 mt-4">Times are a guide. Calcium or vitamin D tablets, and any change to medicines, are decisions for your doctor.</p></div>`;
+  wlProgress();
+  const short=s=>s.id==='move'?wlRoutine(a).map(x=>x.n.replace(/ \(.*\)/,'')).join(', ')+'; gentle breathing':s.d;
+  $('#wlPrint').innerHTML=`<h1>My Weekly Wellness Chart</h1><p>Name: ______________________ &nbsp; Week starting: ______________ &nbsp; Doctor’s phone: ______________________</p><table><thead><tr><th>Time and activity</th>${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<th>${d}</th>`).join('')}</tr></thead><tbody>${steps.map(s=>`<tr><th><b>${s.t} · ${s.n}</b><br><span style="font-weight:400">${short(s)}</span></th>${'<td>☐</td>'.repeat(7)}</tr>`).join('')}</tbody></table><p><b>Stop and call for help:</b> chest pain, breathlessness, fainting, sudden severe back pain, new leg weakness, or a fall you cannot get up from.${a.spine==='yes'?' <b>No forward bending, sit-ups or bridge.</b>':''}</p><p>Check with your doctor about medicines, kidney disease and blood thinners before changing what you eat. Natural Healing Atlas · education, not medical advice.</p>`;
+}
+function wlProgress(){const el=$('#wlProg');if(el){const all=$$('#wlResult [data-wl]');el.textContent=`${all.filter(c=>c.checked).length} of ${all.length} done today`}}
+function wlDrawEx(){
+  const chips=(id,list,cur,attr)=>$(id).innerHTML=list.map(([k,l])=>`<button type="button" class="pill-btn wl-big ${cur===k?'on':''}" aria-pressed="${cur===k}" ${attr}="${k}">${l}</button>`).join('');
+  chips('#wlFilterLevel',WL_LEVELS,wlLv,'data-wllv');chips('#wlFilterArea',WL_AREAS,wlArea,'data-wlarea');
+  const hide=wlAns.spine==='yes';
+  const list=WL_EX.filter(x=>(wlLv==='all'||x.lv.includes(wlLv))&&(wlArea==='all'||x.area===wlArea)&&!(hide&&(x.spine||x.forwardBend)));
+  $('#wlExCount').textContent=`${list.length} exercise${list.length===1?'':'s'}${hide?' (Pelvic Bridge hidden because of your back history)':''}`;
+  $('#wlExGrid').innerHTML=list.map(x=>`<article class="card overflow-hidden flex flex-col">
+   <div class="wl-frame"><svg viewBox="0 0 64 64" width="72" height="72" fill="none" stroke="#275c4d" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="32" cy="14" r="6"/><path d="M32 22v18M18 30l14-5 14 5M32 40l-10 16M32 40l10 16"/></svg><img src="images/wellness/${x.file}.webp" alt="${x.alt}" width="800" height="600" loading="lazy" decoding="async" onerror="this.remove()"></div>
+   <div class="p-5 flex flex-col grow"><h3 class="text-2xl font-bold text-obsidian-900">${x.n}</h3><p class="mt-1"><span class="tag">${x.target}</span></p>
+    <p class="text-base mt-2">${x.how}</p><p class="text-sm mt-2"><b>Reps:</b> ${x.reps}</p><p class="text-sm mt-1"><b>Breathing:</b> ${x.breath}</p>
+    <div class="mt-auto"><span class="wl-safe"><b>🛡 Safety tip:</b> ${x.safe}</span></div></div></article>`).join('')||'<p class="text-base text-stone-600">No exercises match these filters.</p>';
+}
+$('#wlTeam').innerHTML=WL_TEAM.map(([i,t,l])=>`<article class="card p-5"><div class="w-14 h-14 rounded-full bg-sage-100 flex items-center justify-center text-2xl" aria-hidden="true">${i}</div><h3 class="text-xl font-bold text-obsidian-900 mt-3">${t}</h3><ul class="list-disc pl-5 mt-2 text-sm text-stone-700 space-y-1">${l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+$('#wlForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),a={};WL_Q.forEach(([k])=>a[k]=f.get('wl_'+k));
+  if(!wlValid(a)){$('#wlErr').textContent='Please answer all five questions.';return}
+  $('#wlErr').textContent='';wlAns=a;wlSet('nha:wl:ans',a);wlSet('nha:wl:done',{date:ymd(new Date()),ids:[]});wlLv=a.mob;wlArea='all';wlDrawResult();wlDrawEx();
+  $('#wlResult').scrollIntoView({behavior:'smooth'});$('#wlResultH').focus({preventScroll:true})});
+$('#view-wellness').addEventListener('click',e=>{
+  const l=e.target.closest('[data-wllv]'),r=e.target.closest('[data-wlarea]');
+  if(l){wlLv=l.dataset.wllv;wlDrawEx();$(`[data-wllv="${wlLv}"]`).focus()}
+  if(r){wlArea=r.dataset.wlarea;wlDrawEx();$(`[data-wlarea="${wlArea}"]`).focus()}
+  if(e.target.closest('#wlPrintBtn')){document.body.classList.add('printing-fridge');window.print()}
+});
+$('#view-wellness').addEventListener('change',e=>{const c=e.target.closest('[data-wl]');if(!c)return;const d=wlDone();d.ids=d.ids.filter(i=>i!==c.dataset.wl);if(c.checked)d.ids.push(c.dataset.wl);wlSet('nha:wl:done',d);c.closest('label').classList.toggle('wl-done',c.checked);wlProgress()});
+window.addEventListener('afterprint',()=>document.body.classList.remove('printing-fridge'));
+function setFS(n){document.documentElement.dataset.fs=n;$$('#fsBar button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fs===String(n)));wlSet('nha:fs',n)}
+$$('#fsBar button').forEach(b=>b.onclick=()=>setFS(+b.dataset.fs));
+setFS([0,1,2].includes(wlGet('nha:fs',0))?wlGet('nha:fs',0):0);
+
+wlDrawForm();wlDrawResult();wlDrawEx();
 drawApo();initSim();drawSources();setLens('both');route();
 </script>
 </body>
