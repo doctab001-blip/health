@@ -18,7 +18,7 @@ const PH={
  coconut:['Young Coconut Drink.jpg','Shameelnurani313','CC BY-SA 4.0'],
  garlic:['Garlic bulbs and cloves.jpg','Ivar Leidus','CC BY-SA 4.0'],
  hibiscus:['Roselle Calyces.jpg','SarKaLay','CC0'],
- banana:['A bunch of ripe banana.jpg','NiferO','CC BY-SA 4.0'],
+ banana:['Ripe bananas.jpg','Kellychard kariuki','CC BY-SA 4.0'],
  cinnamon:['Cinnamomum verum spices.jpg','Simon A. Eugster','CC BY-SA 3.0'],
  jamun:['Ripe jamun fruits.jpg','Rajesh dangi','CC BY 2.5'],
  jowar:['Zunka Bhakar.jpg','Satyajit Dhawale','CC BY-SA 4.0'],
