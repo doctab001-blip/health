@@ -396,7 +396,18 @@ tailwind.config = {
   .wl-opt:has(input:checked){border-color:#275c4d;background:#f1f6f4}
   .wl-opt:focus-within{outline:3px solid #b48a4e;outline-offset:2px}
   .wl-frame{position:relative;aspect-ratio:4/3;background:#f3f1ec;display:flex;align-items:center;justify-content:center}
-  .wl-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .wl-frame img,.wl-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .wl-frame.is-still video{display:none}
+  .wl-vmode,.wl-vplay{position:absolute;z-index:1;background:rgba(255,255,255,.94);border:1px solid rgba(20,25,23,.2);box-shadow:0 2px 8px rgba(0,0,0,.15);color:#141917;font-size:.82rem;font-weight:700;line-height:1.2}
+  .wl-vmode{top:.5rem;left:.5rem;display:flex;flex-direction:column;gap:2px;padding:3px;border-radius:22px}
+  .wl-vplay{right:.5rem;bottom:.5rem;min-height:44px;min-width:88px;padding:0 .8rem;border-radius:999px;cursor:pointer}
+  .wl-vmode button{min-height:40px;padding:0 .75rem;border-radius:999px;cursor:pointer}
+  .wl-vmode button[aria-pressed=true]{background:#275c4d;color:#fff}
+  .wl-vmode button:focus-visible,.wl-vplay:focus-visible{outline:3px solid #b48a4e;outline-offset:1px}
+  .wl-vplay .v-play,.wl-vplay.paused .v-pause{display:none}
+  .wl-vplay.paused .v-play{display:inline}
+  .wl-vmode[hidden],.wl-vplay[hidden],.wl-frame.is-still .wl-vplay{display:none}
+  @media print{.wl-frame video,.wl-vmode,.wl-vplay{display:none!important}}
   .wl-anchor{display:block;margin-top:.5rem;padding:.5rem .75rem;border-radius:12px;background:#e4efe7;border:1px solid #b7d1bf;color:#143026;font-size:.9rem}
   .wl-safe{display:block;margin-top:.8rem;padding:.65rem .8rem;border-radius:12px;background:#f6e3b4;border:1px solid #d9b45f;color:#4a3108;font-size:.9rem}
   .wl-done{background:#f1f6f4!important;border-color:#275c4d!important}
@@ -3381,13 +3392,14 @@ const sv=document.getElementById('view-sources');if(sv){const c=document.createE
 drawTaxo();plInit();
 /* ============ SENIOR WELLNESS ============ */
 /* Images: images/wellness/<file>.webp (4:3). Replace a file to change a picture; */
+/* Videos (optional): videoPath, a silent 4:3 MP4. A missing or broken file leaves the picture. */
 const WL_EX=[
- {id:'sit',n:'Chair Sit-to-Stand',hi:'Kursi Uthak-Baithak',file:'chair-sit-to-stand',area:'hip',pills:['Hip','Femur'],lv:['chair','supported','independent'],reps:'5 slow stands, rest, then 5 more. Build towards 10.',steps:['Sit near the front of a firm chair, feet hip-width apart.','Keep your back straight and lean forward from the hips.','Push through your feet and stand up slowly.','Touch the chair with the back of your legs, then sit down with control.'],breath:'Breathe out as you stand, in as you sit.',safe:'Sturdy chair without wheels, back against a wall. If you use a walker or mostly sit, use armrests with a helper beside you, and skip this if you cannot stand even with help.',alt:'Illustration of an older woman rising from a wooden chair with her arms forward'},
- {id:'heel',n:'Counter-Supported Heel Raises',hi:'Aedi Uthana',file:'counter-heel-raises',area:'ankle',pills:['Tibia','Ankles'],lv:['supported','independent'],reps:'8–10 slow raises.',steps:['Stand facing a fixed counter and rest both hands on it.','Stand tall with feet hip-width apart.','Lift your heels as high as is comfortable.','Lower slowly until your heels touch the floor.'],breath:'Breathe out as you rise, in as you lower.',safe:'Hold a fixed counter, never a towel rail or wheeled chair. Wear non-slip footwear.',alt:'Illustration of an older man holding a counter and rising onto his toes'},
- {id:'wall',n:'Wall Push-Ups',hi:'Deewar Push-Up',file:'wall-push-ups',area:'arm',pills:['Wrists','Forearms','Shoulders'],lv:['supported','independent'],reps:'8–10 gentle pushes.',steps:['Stand about an arm’s length from a clear wall.','Place palms flat at shoulder height.','Keeping your body straight, bend your elbows towards the wall.','Press back to the start.'],breath:'Breathe in as elbows bend, out as you press away.',safe:'Dry, non-slip floor. Ask first after a wrist fracture or with shoulder pain.',alt:'Illustration of an older woman with both hands on a wall doing a push-up'},
- {id:'row',n:'Seated Towel Posture Rows',hi:'Baithkar Tauliya Khinchav',file:'seated-towel-rows',area:'spine',pills:['Thoracic spine','Posture'],lv:['chair','supported','independent'],reps:'8–10 squeezes, hold each for 3 seconds.',steps:['Sit tall with feet flat on the floor.','Hold a rolled towel at chest height and pull it gently taut.','Draw your elbows back and squeeze your shoulder blades.','Release slowly.'],breath:'Breathe out as you squeeze. Keep breathing during the hold.',safe:'Do not round or arch your back. Stop for any sharp back or shoulder pain.',alt:'Illustration of an older man seated upright, pulling a towel taut'},
- {id:'tree',n:'Wall-Supported Tree Pose (Vrikshasana)',hi:'Deewar Sahit Vrikshasana',file:'supported-tree-pose',area:'ankle',pills:['Hip stability','Balance'],lv:['supported','independent'],reps:'Up to 10–20 seconds each side, twice.',steps:['Stand side-on to a wall with one hand resting on it.','Shift your weight to the leg nearer the wall.','Rest the other foot low on the inner ankle, toes on the floor if you wish.','Bring your free hand to your chest, then change sides.'],breath:'Slow, easy breaths through the nose.',safe:'One hand stays on the wall. Foot low on the inner ankle, never on the knee.',alt:'Illustration of an older woman with one hand on the wall and one foot resting low on the other leg'},
- {id:'bridge',n:'Gentle Pelvic Bridge (Setu Bandhasana)',hi:'Halka Bridge',file:'pelvic-bridge',area:'spine',pills:['Lower spine','Glutes'],lv:['chair','supported','independent'],spine:true,reps:'6–8 small lifts, hold each for 3 seconds.',steps:['Lie on your back on a firm bed or mat, knees bent, feet flat.','Rest your arms by your sides.','Gently tighten your buttocks and lift your hips a few inches.','Lower slowly.'],breath:'Breathe out as you lift, in as you lower.',safe:'If getting up from the floor is hard, use a firm bed, with help. Skip with neck pain, or after a spinal fracture unless your physiotherapist clears it.',alt:'Illustration of an older man lying on a mat with knees bent and hips lifted'}
+ {id:'sit',n:'Chair Sit-to-Stand',hi:'Kursi Uthak-Baithak',file:'chair-sit-to-stand',videoPath:'/videos/wellness/chair-sit-to-stand.mp4',area:'hip',pills:['Hip','Femur'],lv:['chair','supported','independent'],reps:'5 slow stands, rest, then 5 more. Build towards 10.',steps:['Sit near the front of a firm chair, feet hip-width apart.','Keep your back straight and lean forward from the hips.','Push through your feet and stand up slowly.','Touch the chair with the back of your legs, then sit down with control.'],breath:'Breathe out as you stand, in as you sit.',safe:'Sturdy chair without wheels, back against a wall. If you use a walker or mostly sit, use armrests with a helper beside you, and skip this if you cannot stand even with help.',alt:'Illustration of an older woman rising from a wooden chair with her arms forward'},
+ {id:'heel',n:'Counter-Supported Heel Raises',hi:'Aedi Uthana',file:'counter-heel-raises',videoPath:'/videos/wellness/counter-heel-raises.mp4',area:'ankle',pills:['Tibia','Ankles'],lv:['supported','independent'],reps:'8–10 slow raises.',steps:['Stand facing a fixed counter and rest both hands on it.','Stand tall with feet hip-width apart.','Lift your heels as high as is comfortable.','Lower slowly until your heels touch the floor.'],breath:'Breathe out as you rise, in as you lower.',safe:'Hold a fixed counter, never a towel rail or wheeled chair. Wear non-slip footwear.',alt:'Illustration of an older man holding a counter and rising onto his toes'},
+ {id:'wall',n:'Wall Push-Ups',hi:'Deewar Push-Up',file:'wall-push-ups',videoPath:'/videos/wellness/wall-push-ups.mp4',area:'arm',pills:['Wrists','Forearms','Shoulders'],lv:['supported','independent'],reps:'8–10 gentle pushes.',steps:['Stand about an arm’s length from a clear wall.','Place palms flat at shoulder height.','Keeping your body straight, bend your elbows towards the wall.','Press back to the start.'],breath:'Breathe in as elbows bend, out as you press away.',safe:'Dry, non-slip floor. Ask first after a wrist fracture or with shoulder pain.',alt:'Illustration of an older woman with both hands on a wall doing a push-up'},
+ {id:'row',n:'Seated Towel Posture Rows',hi:'Baithkar Tauliya Khinchav',file:'seated-towel-rows',videoPath:'/videos/wellness/seated-towel-rows.mp4',area:'spine',pills:['Thoracic spine','Posture'],lv:['chair','supported','independent'],reps:'8–10 squeezes, hold each for 3 seconds.',steps:['Sit tall with feet flat on the floor.','Hold a rolled towel at chest height and pull it gently taut.','Draw your elbows back and squeeze your shoulder blades.','Release slowly.'],breath:'Breathe out as you squeeze. Keep breathing during the hold.',safe:'Do not round or arch your back. Stop for any sharp back or shoulder pain.',alt:'Illustration of an older man seated upright, pulling a towel taut'},
+ {id:'tree',n:'Wall-Supported Tree Pose (Vrikshasana)',hi:'Deewar Sahit Vrikshasana',file:'supported-tree-pose',videoPath:'/videos/wellness/supported-tree-pose.mp4',area:'ankle',pills:['Hip stability','Balance'],lv:['supported','independent'],reps:'Up to 10–20 seconds each side, twice.',steps:['Stand side-on to a wall with one hand resting on it.','Shift your weight to the leg nearer the wall.','Rest the other foot low on the inner ankle, toes on the floor if you wish.','Bring your free hand to your chest, then change sides.'],breath:'Slow, easy breaths through the nose.',safe:'One hand stays on the wall. Foot low on the inner ankle, never on the knee.',alt:'Illustration of an older woman with one hand on the wall and one foot resting low on the other leg'},
+ {id:'bridge',n:'Gentle Pelvic Bridge (Setu Bandhasana)',hi:'Halka Bridge',file:'pelvic-bridge',videoPath:'/videos/wellness/pelvic-bridge.mp4',area:'spine',pills:['Lower spine','Glutes'],lv:['chair','supported','independent'],spine:true,reps:'6–8 small lifts, hold each for 3 seconds.',steps:['Lie on your back on a firm bed or mat, knees bent, feet flat.','Rest your arms by your sides.','Gently tighten your buttocks and lift your hips a few inches.','Lower slowly.'],breath:'Breathe out as you lift, in as you lower.',safe:'If getting up from the floor is hard, use a firm bed, with help. Skip with neck pain, or after a spinal fracture unless your physiotherapist clears it.',alt:'Illustration of an older man lying on a mat with knees bent and hips lifted'}
 ];
 const WL_AREAS=[['all','All areas'],['hip','Hips & legs'],['spine','Spine & posture'],['arm','Wrists & arms'],['ankle','Ankles & balance']];
 const WL_LEVELS=[['all','All levels'],['chair','Mostly seated / walker'],['supported','Counter / wall support'],['independent','Independent']];
@@ -3446,7 +3458,7 @@ const WL_HI={
  'Coughing or choking when you swallow is not just a chewing problem: please see a doctor for a swallowing assessment.':'निगलते समय खाँसी या फंदा लगना सिर्फ़ चबाने की दिक्कत नहीं है: कृपया निगलने की जाँच के लिए डॉक्टर को दिखाएँ।',
  'Times are a guide. Calcium or vitamin D tablets, and any change to medicines, are decisions for your doctor.':'समय केवल अंदाज़े के लिए हैं। कैल्शियम या विटामिन D की गोलियाँ और दवाओं में कोई भी बदलाव आपके डॉक्टर ही तय करें।',
  'Answer the five questions first, then share.':'पहले पाँच सवालों के जवाब दें, फिर भेजें।','Answer the five questions first, then print.':'पहले पाँच सवालों के जवाब दें, फिर प्रिंट करें।','Link copied.':'लिंक कॉपी हो गया।','Copy this link:':'यह लिंक कॉपी करें:','It contains the five answers, including health details, so send it only to family.':'इसमें सेहत की जानकारी सहित पाँचों जवाब हैं, इसलिए केवल परिवार को भेजें।','Send on WhatsApp':'WhatsApp पर भेजें','Your daily wellness plan':'आपकी रोज़ की सेहत योजना',
- 'Listen':'हिंदी में सुनें','Stop':'रोकें','Slow count':'धीमी गिनती',"Send Today's Progress on WhatsApp":'आज की प्रगति WhatsApp पर भेजें'
+ 'Listen':'हिंदी में सुनें','Stop':'रोकें','Slow count':'धीमी गिनती','Motion Video':'चलता वीडियो','Still Diagram':'रुकी तस्वीर','Pause':'ठहराएँ','Play':'चलाएँ',"Send Today's Progress on WhatsApp":'आज की प्रगति WhatsApp पर भेजें'
 };
 const WL_TEAM_HI=[
  ['आंतरिक चिकित्सा और अस्थि स्वास्थ्य प्रमुख',['ऑस्टियोपोरोसिस से बचाव','विटामिन D और कैल्शियम का संतुलन','दूसरी बीमारियों और दवाओं के साथ सुरक्षा']],
@@ -3880,6 +3892,47 @@ function wlDrawResult(){
   <div class="wl-sosgrid">${[['नाम और उम्र','Name & age'],['ब्लड ग्रुप','Blood group'],['बीमारियाँ','Medical conditions'],['एलर्जी','Allergies'],['दवाएँ और मात्रा','Medicines & doses'],['खून पतला करने की दवा / इंसुलिन','Blood thinner / insulin'],['परिवार का संपर्क और फ़ोन','Family contact & phone'],['डॉक्टर और फ़ोन','Doctor & phone'],['अस्पताल','Preferred hospital'],['एम्बुलेंस नंबर','Ambulance number']].map(([h,e])=>`<span>${hi?h+' / '+e:e}:</span>`).join('')}</div></div>`;
 }
 function wlProgress(){const el=$('#wlProg');if(el){const all=$$('#wlResult [data-wl]'),n=all.filter(c=>c.checked).length,pct=all.length?Math.round(n/all.length*100):0;el.textContent=uiLang()==='ur'?`آج ${all.length} میں سے ${n} مکمل • ${pct}%`:wlH()?`आज ${all.length} में से ${n} पूरे • ${pct}%`:`${n} of ${all.length} completed today • ${pct}%`;$('#wlBar').style.width=pct+'%'}}
+/* Exercise media: the still picture is always underneath; a silent video sits on top when it loads. */
+const wlVid={},wlVidBad=new Set(),wlCalm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const wlVidState=id=>wlVid[id]??={still:wlCalm,paused:false};
+function wlMedia(x){
+  const img=`<img src="images/wellness/${x.file}.webp" alt="${x.alt}" width="800" height="600" loading="lazy" decoding="async" onerror="this.remove()">`;
+  if(!x.videoPath||wlVidBad.has(x.videoPath))return `<div class="wl-frame">${img}</div>`;
+  const v=wlVidState(x.id);
+  return `<div class="wl-frame ${v.still?'is-still':''}" data-vid="${x.id}">${img}<video data-src="${x.videoPath}" poster="images/wellness/${x.file}.webp" autoplay loop muted playsinline preload="none" disableremoteplayback aria-hidden="true"></video>
+   <div class="wl-vmode" role="group" aria-label="Choose video or picture" hidden><button type="button" data-vmode="video" aria-pressed="${!v.still}">${wlP('Motion Video')}</button><button type="button" data-vmode="still" aria-pressed="${v.still}">${wlP('Still Diagram')}</button></div>
+   <button type="button" class="wl-vplay ${v.paused?'paused':''}" data-vplay hidden><span class="v-pause">⏸ <span>${wlP('Pause')}</span></span><span class="v-play">▶ <span>${wlP('Play')}</span></span></button></div>`;
+}
+let wlSeen;
+/* Play only what is on screen and wanted. */
+function wlSync(f){
+  const el=f.querySelector('video');if(!el)return;
+  const v=wlVidState(f.dataset.vid),btn=f.querySelector('[data-vplay]');
+  f.classList.toggle('is-still',v.still);btn.classList.toggle('paused',v.paused);
+  f.querySelectorAll('[data-vmode]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.vmode==='still')===v.still));
+  if(v.still||v.paused||!f.dataset.on){el.autoplay=false;el.pause();return}
+  el.muted=true;
+  el.play()?.catch(e=>{if(e.name==='NotAllowedError'){v.paused=true;btn.classList.add('paused')}}); /* e.g. iPhone Low Power Mode */
+}
+function wlVideos(){
+  wlSeen?.disconnect();
+  const frames=$$('#wlExGrid [data-vid]');
+  const load=f=>{const el=f.querySelector('video');if(el&&!el.src){el.preload='auto';el.src=el.dataset.src}};
+  frames.forEach(f=>{const el=f.querySelector('video');
+    el.muted=true;
+    el.addEventListener('loadedmetadata',()=>f.querySelectorAll('.wl-vmode,.wl-vplay').forEach(c=>c.hidden=false));
+    el.addEventListener('error',()=>{if(!el.isConnected)return;wlVidBad.add(el.dataset.src);f.classList.remove('is-still');f.querySelectorAll('video,.wl-vmode,.wl-vplay').forEach(c=>c.remove())});
+  });
+  if(!('IntersectionObserver' in window)){frames.forEach(f=>{f.dataset.on='1';load(f);wlSync(f)});return}
+  wlSeen=new IntersectionObserver(list=>list.forEach(e=>{const f=e.target;if(e.isIntersecting){f.dataset.on='1';load(f)}else delete f.dataset.on;wlSync(f)}),{rootMargin:'100px'});
+  frames.forEach(f=>wlSeen.observe(f));
+}
+$('#wlExGrid').addEventListener('click',e=>{
+  const m=e.target.closest('[data-vmode]'),p=e.target.closest('[data-vplay]');if(!m&&!p)return;
+  const f=e.target.closest('[data-vid]'),v=wlVidState(f.dataset.vid);
+  if(m){v.still=m.dataset.vmode==='still';if(!v.still)v.paused=false}else v.paused=!v.paused;
+  wlSync(f);
+});
 function wlDrawEx(){
   const chips=(id,list,cur,attr)=>$(id).innerHTML=list.map(([k,l])=>`<button type="button" class="pill-btn wl-big ${cur===k?'on':''}" aria-pressed="${cur===k}" ${attr}="${k}">${wlT(l)}</button>`).join('');
   chips('#wlFilterLevel',WL_LEVELS,wlLv,'data-wllv');chips('#wlFilterArea',WL_AREAS,wlArea,'data-wlarea');
@@ -3888,7 +3941,7 @@ function wlDrawEx(){
   ['#wlFilterLevel','#wlFilterArea','#wlExCount'].forEach(i=>$(i).classList.toggle('hidden',feel==='unwell'));
   $('#wlExCount').innerHTML=`${hi?`${list.length} व्यायाम`:`${list.length} exercise${list.length===1?'':'s'}`} ${wlBadge()}`;
   $('#wlExGrid').innerHTML=list.map(x=>{const on=done.ids.includes(x.id),s={...(hi?WL_EX_HI[x.id]:x)},reps=feel==='stiff'?WL_GENTLE[x.id]:null,repEn=reps?reps[0]:x.reps;if(reps)s.reps=reps[hi?1:0];return `<article class="card overflow-hidden flex flex-col ${on?'wl-done':''}" data-wlcard>
-   <div class="wl-frame"><img src="images/wellness/${x.file}.webp" alt="${x.alt}" width="800" height="600" loading="lazy" decoding="async" onerror="this.remove()"></div>
+   ${wlMedia(x)}
    <div class="p-5 flex flex-col grow"><h3 class="text-2xl font-bold text-obsidian-900">${wlBi(s.n,x.n)}</h3>${hi?'':`<p class="text-base font-semibold text-sage-700" lang="hi-Latn">${x.hi}</p>`}<p class="mt-1">${s.pills.map(t=>`<span class="tag">${t}</span>`).join('')}</p>
     <div class="flex flex-wrap gap-2 mt-3">${wlListen('ex:'+x.id)}<button type="button" class="pill-btn wl-big" data-count="${x.id}">▶ ${wlP('Slow count')}</button></div>
     <p class="wl-voice text-sm text-[#8c2318] mt-1" role="status"></p>
@@ -3896,12 +3949,13 @@ function wlDrawEx(){
     <ol class="list-decimal pl-5 mt-3 text-base space-y-2">${s.steps.map((t,i)=>`<li>${wlBi(t,x.steps[i])}</li>`).join('')}</ol><p class="text-sm mt-2"><b>${wlP('Reps')}:</b> ${wlBi(s.reps,repEn)}</p><p class="text-sm mt-1"><b>${wlP('Breathing')}:</b> ${wlBi(s.breath,x.breath)}</p>
     <div class="mt-auto"><span class="wl-safe"><b>⚠ ${wlP('Safety warning')}:</b> ${wlBi(s.safe,x.safe)}</span><label class="wl-opt mt-3"><input type="checkbox" data-wlex="${x.id}" ${on?'checked':''}>${wlT('Mark Done')}</label></div></div></article>`}).join('')||`<p class="text-base text-stone-600 sm:col-span-2">${feel==='unwell'?wlBi('आज व्यायाम छिपाए गए हैं। आराम करें; कल फिर देखेंगे।','Exercises are hidden today. Rest, and we will try again another day.'):wlT('No exercises match these filters.')}</p>`;
   $('#wlCheckin').innerHTML=wlCheckinBtn();
+  wlVideos();
 }
 function wlDrawTeam(){
   $('#wlTeam').innerHTML=WL_TEAM.map(([i,t,l],n)=>{const h=WL_TEAM_HI[n];return `<article class="card p-5"><div class="w-14 h-14 rounded-full bg-sage-100 flex items-center justify-center text-2xl" aria-hidden="true">${i}</div><h3 class="text-xl font-bold text-obsidian-900 mt-3">${wlBi(h[0],t)}</h3><ul class="list-disc pl-5 mt-2 text-sm text-stone-700 space-y-1">${l.map((x,j)=>`<li>${wlBi(h[1][j],x)}</li>`).join('')}</ul></article>`}).join('');
 }
 /* Hidden labels (screen readers) on areas the translator skips in Hindi. */
-const WL_ATTR_HI={'Text size':'अक्षर का आकार','Normal text size':'सामान्य अक्षर','Large text size':'बड़े अक्षर','Extra large text size':'बहुत बड़े अक्षर','Text size on this page':'इस पन्ने के अक्षर का आकार','Language':'भाषा','Hindi voice':'हिंदी आवाज़','Filter by mobility level':'चलने-फिरने के स्तर से छाँटें','Filter by body area':'शरीर के हिस्से से छाँटें',
+const WL_ATTR_HI={'Choose video or picture':'वीडियो या तस्वीर चुनें','Text size':'अक्षर का आकार','Normal text size':'सामान्य अक्षर','Large text size':'बड़े अक्षर','Extra large text size':'बहुत बड़े अक्षर','Text size on this page':'इस पन्ने के अक्षर का आकार','Language':'भाषा','Hindi voice':'हिंदी आवाज़','Filter by mobility level':'चलने-फिरने के स्तर से छाँटें','Filter by body area':'शरीर के हिस्से से छाँटें',
 'Illustration of an older woman rising from a wooden chair with her arms forward':'चित्र: बुज़ुर्ग महिला बाँहें आगे करके लकड़ी की कुर्सी से उठ रही हैं','Illustration of an older man holding a counter and rising onto his toes':'चित्र: बुज़ुर्ग पुरुष काउंटर पकड़कर पंजों पर उठ रहे हैं','Illustration of an older woman with both hands on a wall doing a push-up':'चित्र: बुज़ुर्ग महिला दोनों हाथ दीवार पर रखकर पुश-अप कर रही हैं','Illustration of an older man seated upright, pulling a towel taut':'चित्र: बुज़ुर्ग पुरुष सीधे बैठकर तौलिया तान रहे हैं','Illustration of an older woman with one hand on the wall and one foot resting low on the other leg':'चित्र: बुज़ुर्ग महिला एक हाथ दीवार पर और एक पैर दूसरी टाँग पर नीचे टिकाए हुए','Illustration of an older man lying on a mat with knees bent and hips lifted':'चित्र: बुज़ुर्ग पुरुष चटाई पर लेटे, घुटने मोड़े और कूल्हे उठाए हुए'};
 function wlAttrs(){const ur=window.I18N&&I18N.lang==='ur';$$('#view-wellness [alt],#view-wellness [aria-label],#fsBar,#fsBar [aria-label]').forEach(el=>['alt','aria-label'].forEach(k=>{const v=el.getAttribute(k);if(v==null)return;const key='en'+(k==='alt'?'Alt':'Aria'),en=el.dataset[key]??=v;el.setAttribute(k,ur?I18N.has(en)||en:wlH()?WL_ATTR_HI[en]||en:en)}))}
 function wlDrawPage(){
@@ -3976,7 +4030,7 @@ function onLang(l){
   try{drawHome()}catch(e){console.error(e)}
 }
 $('#view-sources').lastElementChild.querySelector('ul')?.insertAdjacentHTML('beforeend',`<li>Daily rhythm food photos (home card and Senior Wellness), Wikimedia Commons: ${wlCredits()}</li>`);
-$('#view-sources').lastElementChild.querySelector('ul')?.insertAdjacentHTML('beforeend','<li>Senior Wellness exercise pictures: AI-generated illustrations (Google Gemini), provided by the site author. They show the general idea; follow the written steps and safety notes.</li>');setLens('both');route();
+$('#view-sources').lastElementChild.querySelector('ul')?.insertAdjacentHTML('beforeend','<li>Senior Wellness exercise pictures: AI-generated illustrations (Google Gemini), provided by the site author. They show the general idea; follow the written steps and safety notes.</li><li>Senior Wellness exercise videos: AI-generated (Google Gemini), provided by the site author. They show the general idea; follow the written steps and safety notes.</li>');setLens('both');route();
 /* Urdu: the timeline puts icons and labels in their own elements, so reuse the same translations without them */
 (function(){const U=window.P2X&&P2X.ur;if(!U)return;
   Object.keys(U).forEach(k=>{if(k.startsWith('⚠ '))U[k.slice(2)]=U[k.slice(2)]||U[k].replace(/^⚠\s*/,'')});

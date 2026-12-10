@@ -106,3 +106,5 @@ U={
 "Back to top": "اوپر جائیں"
 };
 for(var k in H)P.hi[k]=H[k];for(var j in U)P.ur[j]=U[j]})();
+
+(function(){var U={"Motion Video": "چلتی ویڈیو", "Still Diagram": "ساکن تصویر", "Pause": "ٹھہرائیں", "Play": "چلائیں", "Choose video or picture": "ویڈیو یا تصویر چنیں", "Senior Wellness exercise videos: AI-generated (Google Gemini), provided by the site author. They show the general idea; follow the written steps and safety notes.": "بزرگوں کی ورزش والی ویڈیوز: AI سے بنی (Google Gemini)، سائٹ کے مصنف کی فراہم کردہ۔ یہ صرف عمومی طریقہ دکھاتی ہیں؛ لکھے ہوئے مراحل اور احتیاط پر عمل کریں۔"};for(var k in U)window.P2X.ur[k]=U[k];window.P2X.hi=window.P2X.hi||{};window.P2X.hi["Senior Wellness exercise videos: AI-generated (Google Gemini), provided by the site author. They show the general idea; follow the written steps and safety notes."]="बुज़ुर्ग सेहत की कसरत वाले वीडियो: AI से बने (Google Gemini), साइट के लेखक के दिए हुए। ये बस मोटा तरीक़ा दिखाते हैं; लिखे हुए कदम और सावधानी मानें।";})();
