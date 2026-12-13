@@ -49,13 +49,7 @@ var X=R.x={
  local:t('Saved only in this browser on this device.','सिर्फ़ इसी डिवाइस के इसी ब्राउज़र में सेव।','صرف اسی ڈیوائس کے اسی براؤزر میں محفوظ۔')
 };
 
-/* soft, borderless spot drawings (our own artwork) */
-var wash=function(c){return '<g fill="'+c+'"><ellipse cx="104" cy="78" rx="88" ry="60" opacity=".16"/><ellipse cx="84" cy="68" rx="62" ry="48" opacity=".14"/><ellipse cx="128" cy="90" rx="52" ry="38" opacity=".12"/></g>'};
-var svg=function(body){return '<svg class="rv-art" viewBox="0 0 200 150" aria-hidden="true" focusable="false">'+body+'</svg>'};
-R.art={
- pancreas:svg(wash('#e9a23b')+'<path d="M34 58c14-14 34-8 46 0 22 12 40 2 62-4 14-4 30-4 34 6 4 11-10 17-24 20-24 6-42 20-70 22-14 1-18 16-32 18-16 2-27-12-26-28 0-14 2-27 10-34z" fill="#f0b45a"/><path d="M42 82c24-4 40 4 62-6 20-9 40-14 64-12" fill="none" stroke="#c97b2a" stroke-width="4" stroke-linecap="round"/><g fill="#fbd995"><circle cx="52" cy="66" r="6"/><circle cx="72" cy="76" r="5"/><circle cx="58" cy="100" r="7"/><circle cx="92" cy="90" r="6"/><circle cx="112" cy="76" r="5"/><circle cx="134" cy="68" r="6"/><circle cx="156" cy="62" r="4"/></g>'),
- insulin:svg(wash('#4f8fc0')+'<rect x="120" y="32" width="48" height="86" rx="22" fill="#9cc4e0"/><rect x="128" y="42" width="32" height="66" rx="15" fill="#cfe4f2"/><circle cx="144" cy="70" r="8" fill="#2f6b8f"/><path d="M141 74h6l3 18h-12z" fill="#2f6b8f"/><g fill="#e3a21a"><circle cx="50" cy="76" r="26"/><rect x="70" y="70" width="52" height="12" rx="6"/><rect x="98" y="78" width="9" height="18" rx="3"/><rect x="112" y="78" width="9" height="13" rx="3"/></g><circle cx="44" cy="76" r="10" fill="#fdf3d8"/><g fill="#fff"><circle cx="30" cy="30" r="7" opacity=".9"/><circle cx="72" cy="124" r="6" opacity=".9"/><circle cx="96" cy="34" r="5" opacity=".9"/></g>'),
- muscle:svg(wash('#d9604c')+'<path d="M22 112c8-6 16-12 24-22" fill="none" stroke="#e8dcc4" stroke-width="13" stroke-linecap="round"/><path d="M154 48c10-8 16-16 24-20" fill="none" stroke="#e8dcc4" stroke-width="13" stroke-linecap="round"/><path d="M40 96C46 56 92 24 130 30c18 3 30 10 32 22-6 34-52 62-90 62-18 0-28-6-32-18z" fill="#d9604c"/><g fill="none" stroke="#f4a594" stroke-width="3.5" stroke-linecap="round"><path d="M50 94c20-34 60-58 104-48"/><path d="M58 102c24-24 58-42 98-44"/><path d="M48 84c14-30 46-50 82-50"/><path d="M74 106c22-12 48-24 72-36"/></g>'),
- fattyliver:svg(wash('#a0522d')+'<path d="M22 54c10-22 52-28 90-22 30 5 62 8 68 20 6 13-20 20-40 24-20 4-30 16-48 30-22 18-52 22-64 4-10-15-12-39-6-56z" fill="#a8563a"/><path d="M118 34c-8 18-8 34-2 44" fill="none" stroke="#e7b9a2" stroke-width="4" stroke-linecap="round"/><g fill="#f6cf6a"><circle cx="50" cy="60" r="7"/><circle cx="72" cy="80" r="5"/><circle cx="88" cy="52" r="6"/><circle cx="44" cy="90" r="5"/><circle cx="66" cy="102" r="4"/><circle cx="142" cy="52" r="5"/></g><path d="M92 96c10-6 20-2 20 9s-10 18-19 15c-9-3-10-17-1-24z" fill="#5f8f4e"/>')
-};
+/* player card pictures */
+var pic=function(n){return '<img class="rv-art" src="images/diabetes/player-'+n+'.webp" alt="" width="400" height="300" loading="lazy" decoding="async">'};
+R.art={pancreas:pic('pancreas'),insulin:pic('insulin'),muscle:pic('muscle'),fattyliver:pic('fattyliver')};
 })();
