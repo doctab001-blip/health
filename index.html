@@ -788,6 +788,7 @@ tailwind.config = {
 .rv-plan{padding:22px;border-radius:28px;background:#fbf6ea;border:2px solid #d8b56a}
 .rv-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}.rv-segs{display:flex;flex-wrap:wrap;gap:6px}
 .rv-seg{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid #143026;background:#fff;font-weight:700;font-size:.9rem}.rv-seg.on{background:#143026;color:#fff}
+.rv-seg[aria-pressed="true"]{background:#143026;color:#fff}.rv-meal .rv-calc{margin-top:10px}
 .rv-calc{display:grid;gap:10px;margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.rv-calc>*{background:#fff;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:.8rem;font-weight:600}
 .rv-calc input{border:1px solid #b9c7bd;border-radius:10px;padding:6px 10px;font-size:1.1rem;width:100%}.rv-calc b{font-size:1.5rem;color:#2f6b3b}
 .rv-prog{margin-top:14px}.rv-prog>div{height:10px;border-radius:99px;background:#e7dfca;overflow:hidden}.rv-prog i{display:block;height:100%;width:0;background:#2f6b3b}.rv-prog p{font-size:.8rem;font-weight:700;margin-top:4px}
@@ -820,6 +821,13 @@ tailwind.config = {
 .rv-ex{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.rv-ex li{background:#e4efdc;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px;font-size:.86rem}.rv-ex li.s{background:#fbe8d3}.rv-ex li.e{background:#e3eef6}
 .rv-checker{margin-top:14px;background:#eef5e4;border-radius:22px;padding:16px}.rv-checker h3{font-weight:700;font-size:1.2rem}.rv-calc em{font-style:normal;font-weight:700;font-size:.9rem;padding:4px 8px;border-radius:10px;align-self:flex-start}.rv-calc em:empty{display:none}.rv-calc em.z0{background:#e4efdc;color:#1f5a2a}.rv-calc em.z1{background:#fdeec2;color:#6b4a00}.rv-calc em.z2{background:#fbded9;color:#7a261b}
 .rv-words{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.rv-words>div{background:#fff;border-radius:14px;padding:12px;border:1px solid #d7e4d2}.rv-words dt{font-weight:700;color:#143026}.rv-words dd{font-size:.88rem}
+.rv-meal{padding:22px;border-radius:28px;background:#fdf8ec;border:2px solid #d8a23a}.rv-warn{padding:14px 16px;border-radius:14px;background:#fdf1ef;border-inline-start:6px solid #a33e30;color:#6d241a;font-size:.92rem;margin-top:10px}.rv-wait{padding:16px;border-radius:14px;background:#fff;border:2px dashed #d8a23a;font-weight:700;margin-top:16px}
+.rv-pick{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.rv-pick button{background:#fff;border:3px solid #e6dcc0;border-radius:18px;padding:14px;min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.rv-pick span{font-size:38px}.rv-pick button[aria-pressed="true"]{border-color:#143026;background:#e4efdc}
+.rv-meal .rv-calc select{width:100%;min-height:44px;border:1px solid #b9cfa8;border-radius:10px;padding:6px;background:#fff;font:inherit}
+.rv-kcal{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:18px 0 8px}.rv-kcal>div{background:#143026;color:#fff;border-radius:20px;padding:16px;text-align:center}.rv-kcal>div+div{background:#fff;color:#143026;border:2px solid #143026}.rv-kcal span{display:block;font-size:.85rem}.rv-kcal b{font-size:2.6rem;display:block}
+.rv-days{flex-wrap:wrap;margin-top:14px}.rv-dayplan{display:none}.rv-dayplan.on{display:block}
+.rv-meals{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.rv-meals article{background:#fff;border-radius:18px;padding:14px;border:1px solid #e6dcc0;display:flex;flex-direction:column}.rv-meals h4{font-weight:700;color:#b45309}.rv-meals ul{flex:1}.rv-meals li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #f0ead8;font-size:.9rem}.rv-meals em{font-style:normal;font-weight:700;white-space:nowrap}.rv-mk{margin-top:8px;font-size:.82rem;color:#5b6b5f}.rv-total{margin-top:10px;font-weight:700;font-size:1.05rem}
+@media print{.rv-dayplan{display:block!important}.rv-meals article{break-inside:avoid}.rv-kcal>div{background:#fff;color:#000;border:1px solid #000}}
 @media print{.rv-jump,.rv-checker{display:none!important}.rv-flow li,.rv-time li,.rv-lights article,.rv-week article{break-inside:avoid}.rv-idea{background:#fff;color:#000}}
 @media print{.rv-tabs,.rv-calc input{border:0}.rv-tabs,.rv-banner{display:none!important}.rv-panel{display:block!important;break-inside:auto}.rv-month,.rv-block{break-inside:avoid}.rv-hero{background:#fff;color:#000}}
 </style>
@@ -1329,6 +1337,7 @@ document.getElementById('noteClose').onclick=function(){document.getElementById(
 <script src="i18n/full-srcx.js"></script>
 <script src="i18n/full-rev.js"></script>
 <script src="i18n/full-rev2.js"></script>
+<script src="i18n/full-rev3.js"></script>
 <script src="i18n/core.js"></script>
 <script>
 /* ============ DATA ============ */

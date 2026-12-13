@@ -11,6 +11,7 @@ if(!S.ticks||typeof S.ticks!=='object')S.ticks={};
 if(!R.mods[S.mod])S.mod=0;
 if(S.len!==12)S.len=6;
 if(S.who!=='dm')S.who='pre';
+if(!S.meal||typeof S.meal!=='object')S.meal={};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const h=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const el=(tag,s,cls)=>`<${tag}${cls?` class="${cls}"`:''}>${h(s)}</${tag}>`;
@@ -103,11 +104,11 @@ function foodHTML(){
   <div class="rv-lights">${F.cols.map(([c,k,title,items])=>`<article class="rv-l-${c}">${el('h3',title)}${pic(k)}<ul>${items.map(x=>el('li',x)).join('')}</ul></article>`).join('')}</div>
   <div class="rv-figs">${['drinks','thali','khichdi'].map(pic).join('')}</div>
   <h3 class="rv-h3">${h(F.hand)}</h3><div class="rv-big rv-hands">${F.hands.map(([i,x])=>`<div><span aria-hidden="true">${i}</span>${el('p',x)}</div>`).join('')}</div>
-  <details class="rv-det"><summary>${h(F.weekT)}</summary><div class="rv-week">${F.week.map(([d,...meals])=>`<article>${el('h4',d)}<dl>${meals.map((m,i)=>`${el('dt',F.cols3[i])}${el('dd',m)}`).join('')}</dl></article>`).join('')}</div>${el('p',F.weekN,'rv-small')}</details>
+  <button type="button" class="rv-go no-print" data-rvjump="rvMeal">${h(R.meal.go)}</button>
   </section>`;
 }
 function dayHTML(){
-  const D=R.day,F=R.food,week=[D.walk,D.str,D.walk,D.str,D.walk,D.walk,D.easy];
+  const D=R.day,F=R.food,week=[D.str,D.walk,D.str,D.hiit,D.str,D.walk,D.easy];
   return `<section id="rvDay">${head('rvDay',D.h)}
   <ol class="rv-slots">${D.slots.map(([i,n,d])=>`<li><span aria-hidden="true">${i}</span>${el('h4',n)}${el('p',d)}</li>`).join('')}</ol>
   <h3 class="rv-h3">${h(D.weekT)}</h3><ul class="rv-ex">${week.map((x,i)=>`<li class="${x===D.str?'s':x===D.easy?'e':''}">${el('b',F.week[i][0])}${el('span',x)}</li>`).join('')}</ul>${el('p',D.weekN,'rv-small')}
@@ -140,6 +141,66 @@ function checkNumbers(){
   const okF=f>=20&&f<=600,zf=f>=126?2:f>=100?1:0;
   set('#rvFpgZ',okF?(f<70?'z2':'z'+zf):'',okF?(f<70?T.low:T.z[zf]):'');
 }
+
+/* ---------- meal planner ---------- */
+function mealTarget(){
+  const m=S.meal,w=+S.wt,ht=+S.ht,age=+m.age;
+  if(age&&age<18)return {msg:R.meal.young};
+  if(!(m.cui&&m.diet&&m.sex&&age>=18&&age<=90&&w>=35&&w<=250&&ht>=130&&ht<=220))return {msg:R.meal.wait,wait:1};
+  const bmi=w/Math.pow(ht/100,2);if(bmi<18.5)return {msg:R.meal.thin};
+  const use=(10*w+6.25*ht-5*age+(m.sex==='m'?5:-161))*(+m.act||1.2),lose=bmi>=23,floor=m.sex==='m'?1500:1200;
+  const kcal=Math.round((lose?Math.max(floor,Math.min(use-500,2600)):Math.min(use,3000))/50)*50;
+  return {kcal,use:Math.round(use/50)*50,lose};
+}
+const parseMeal=str=>str.split(', ').map(x=>{const [k,q]=x.split(' ');return [k,+q]});
+function mealDays(kcal){
+  const M=R.meal,set=M.menu[S.meal.cui][S.meal.diet];
+  return [0,1,2,3,4,5,6].map(i=>{
+    const day=[set.b[i%4],set.l[(i+1)%4],M.snack[i%4],set.d[(i+2)%4]].map(parseMeal);
+    let fixed=0,flex=0;day.forEach(meal=>meal.forEach(([k,q])=>{const f=M.F[k];if(f[3])flex+=f[2]*q;else fixed+=f[2]*q}));
+    const factor=Math.max(.5,Math.min(2.2,(kcal-fixed)/flex));
+    const out=day.map(meal=>meal.map(([k,q])=>{const f=M.F[k],step=M.units[f[1]][1];
+      const n=f[3]?Math.max(step,Math.round(q*factor/step)*step):q;return [f,n,n*f[2],q]}));
+    /* rounding can drift: nudge single portions until the day is close to the target */
+    const all=out.flat().filter(x=>x[0][3]);
+    for(let t=0;t<20;t++){
+      const gap=kcal-out.reduce((a,m)=>a+sum(m),0);if(Math.abs(gap)<=40)break;
+      let best=null,left=Math.abs(gap);
+      all.forEach(x=>{const step=M.units[x[0][1]][1],n=x[1]+Math.sign(gap)*step;
+        if(n<step||n>x[3]*2.6)return;const l=Math.abs(gap-Math.sign(gap)*step*x[0][2]);if(l<left){left=l;best=[x,n]}});
+      if(!best)break;best[0][1]=best[1];best[0][2]=best[1]*best[0][0][2];
+    }
+    return out;
+  });
+}
+const sum=list=>list.reduce((a,x)=>a+x[2],0),r10=n=>Math.round(n/10)*10;
+function mealOut(){
+  const M=R.meal,T=mealTarget();
+  if(T.msg)return el('p',T.msg,T.wait?'rv-wait':'rv-warn');
+  const days=mealDays(T.kcal),d=S.meal.day||0,names=R.food.week.map(x=>x[0]);
+  return `<div class="rv-kcal"><div>${el('span',M.rec)}<b dir="ltr">${T.kcal}</b></div><div>${el('span',M.use)}<b dir="ltr">${T.use}</b></div></div>
+  ${el('p',T.lose?M.lose:M.keep)}
+  <div class="rv-segs rv-days no-print">${names.map((n,i)=>`<button type="button" class="rv-seg" data-rvday="${i}" aria-pressed="${i===d}">${h(n)}</button>`).join('')}</div>
+  ${days.map((day,i)=>`<div class="rv-dayplan${i===d?' on':''}"><h3 class="rv-h3">${h(names[i])}</h3><div class="rv-meals">${day.map((meal,j)=>`<article>${el('h4',M.meals[j])}<ul>${meal.map(([f,q])=>`<li>${el('span',f[0])}<em><b dir="ltr">${+q.toFixed(2)}</b> ${el('span',M.units[f[1]][0])}</em></li>`).join('')}</ul><p class="rv-mk"><b dir="ltr">≈ ${r10(sum(meal))}</b> ${el('span',M.kcal)}</p></article>`).join('')}</div>
+    <p class="rv-total">${el('span',M.total)} <b dir="ltr">≈ ${r10(day.reduce((a,m)=>a+sum(m),0))}</b> ${el('span',M.kcal)}</p></div>`).join('')}
+  ${el('p',M.note,'rv-small')}`;
+}
+function mealHTML(){
+  const M=R.meal,m=S.meal;
+  const pick=(attr,list,cur)=>`<div class="rv-pick">${list.map(([v,i,l])=>`<button type="button" data-${attr}="${v}" aria-pressed="${v===cur}"><span aria-hidden="true">${i}</span>${el('b',l)}</button>`).join('')}</div>`;
+  return `<section id="rvMeal" class="rv-meal">${head('rvMeal',M.h)}${el('p',M.sub)}${el('p',M.stop,'rv-warn')}
+  <div class="no-print"><h3 class="rv-h3">${h(M.q1)}</h3>${pick('rvcui',M.cui,m.cui)}
+  <h3 class="rv-h3">${h(M.q2)}</h3>${pick('rvdiet',M.diet,m.diet)}
+  <h3 class="rv-h3">${h(M.q3)}</h3>
+  <div class="rv-segs">${M.sex.map(([v,l])=>`<button type="button" class="rv-seg" data-rvsex="${v}" aria-pressed="${v===m.sex}">${h(l)}</button>`).join('')}</div>
+  <div class="rv-calc">
+    <label>${el('span',M.age)}<input type="number" inputmode="numeric" data-rvm="age" value="${h(m.age||'')}" min="18" max="90"></label>
+    <label>${el('span',M.wt)}<input type="number" inputmode="decimal" data-rvm="wt" value="${h(S.wt||'')}" min="35" max="250"></label>
+    <label>${el('span',M.ht)}<input type="number" inputmode="numeric" data-rvm="ht" value="${h(S.ht||'')}" min="130" max="220"></label>
+    <label>${el('span',M.actL)}<select data-rvm="act">${M.act.map(([v,l])=>`<option value="${v}"${+m.act===v?' selected':''}>${h(l)}</option>`).join('')}</select></label>
+  </div></div>
+  <div id="rvMealOut" aria-live="polite">${mealOut()}</div></section>`;
+}
 function draw(){
   root.innerHTML=`
   <header class="rv-hero"><p class="rv-kick">${h(U.kick)}</p>${el('h1',U.h1)}${el('p',U.intro,'rv-lead')}${el('p',U.word,'rv-word')}</header>
@@ -154,6 +215,7 @@ function draw(){
     ${R.mods.map(modPanel).join('')}
   </section>
   ${foodHTML()}
+  ${mealHTML()}
   ${dayHTML()}
   ${testsHTML()}
   <section class="rv-plan" id="rvPlan">${el('h2',U.planT,'rv-h2')}
@@ -177,6 +239,9 @@ function draw(){
 root.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.rvjump){const x=root.querySelector('#'+d.rvjump);x.scrollIntoView({behavior:'smooth'});return}
+  if(d.rvday!==undefined){S.meal.day=+d.rvday;save();root.querySelectorAll('[data-rvday]').forEach((x,i)=>x.setAttribute('aria-pressed',i===S.meal.day));root.querySelectorAll('.rv-dayplan').forEach((x,i)=>x.classList.toggle('on',i===S.meal.day));return}
+  const mk=d.rvcui?'cui':d.rvdiet?'diet':d.rvsex?'sex':'';
+  if(mk){S.meal[mk]=d.rvcui||d.rvdiet||d.rvsex;save();b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));root.querySelector('#rvMealOut').innerHTML=mealOut();return}
   if(d.rvmod!==undefined){S.mod=+d.rvmod;save();
     root.querySelectorAll('.rv-tab').forEach((x,i)=>{x.classList.toggle('on',i===S.mod);x.setAttribute('aria-selected',i===S.mod)});
     root.querySelectorAll('.rv-panel').forEach((x,i)=>x.classList.toggle('on',i===S.mod))}
@@ -185,7 +250,7 @@ root.addEventListener('click',e=>{
   else if(d.rvprint!==undefined)window.print();
   else if(d.rvreset!==undefined){S.ticks={};save();planBody()}
 });
-root.addEventListener('input',e=>{if(e.target.id==='rvA1c'||e.target.id==='rvFpg'){checkNumbers();return}if(e.target.id==='rvWt')S.wt=e.target.value;else if(e.target.id==='rvHt')S.ht=e.target.value;else return;save();calc()});
+root.addEventListener('input',e=>{const k=e.target.dataset.rvm;if(k){if(k==='wt'||k==='ht'){S[k]=e.target.value;const o=root.querySelector(k==='wt'?'#rvWt':'#rvHt');if(o){o.value=S[k];calc()}}else S.meal[k]=e.target.value;save();root.querySelector('#rvMealOut').innerHTML=mealOut();return}if(e.target.id==='rvA1c'||e.target.id==='rvFpg'){checkNumbers();return}if(e.target.id==='rvWt')S.wt=e.target.value;else if(e.target.id==='rvHt')S.ht=e.target.value;else return;save();root.querySelectorAll('[data-rvm="wt"]').forEach(x=>x.value=S.wt);root.querySelectorAll('[data-rvm="ht"]').forEach(x=>x.value=S.ht);root.querySelector('#rvMealOut').innerHTML=mealOut();calc()});
 root.addEventListener('change',e=>{const k=e.target.dataset.rvtick;if(k===undefined)return;if(e.target.checked)S.ticks[k]=1;else delete S.ticks[k];save();progress()});
 
 /* the large "how to reverse" column shown on Home, Condition Guide and Condition Library */
