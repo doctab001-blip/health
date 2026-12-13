@@ -17,10 +17,9 @@ const el=(tag,s,cls)=>`<${tag}${cls?` class="${cls}"`:''}>${h(s)}</${tag}>`;
 
 function pic(key){
   const p=R.img[key];if(!p)return '';
-  const [f,cap,credit,fit]=p,local=f.startsWith('images/');
-  const src=local?f:'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width=600';
+  const [f,cap,credit,fit]=p,src=f.startsWith('images/')?f:'images/diabetes/'+key+'.webp';
   const cred=!credit?'':`<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.replace(/ /g,'_'))}" target="_blank" rel="noopener" dir="ltr">${h(credit)}</a>`;
-  return `<figure class="rv-fig"><div class="rv-img ${fit==='contain'?'rv-contain':''}"><img src="${src}" alt="${h(cap)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></div><figcaption>${el('span',cap)}${cred}</figcaption></figure>`;
+  return `<figure class="rv-fig"><div class="rv-img ${fit==='contain'?'rv-contain':''}"><img src="${src}" alt="${h(cap)}" loading="lazy" decoding="async"></div><figcaption>${el('span',cap)}${cred}</figcaption></figure>`;
 }
 
 function howHTML(){
@@ -73,16 +72,90 @@ function planBody(){
   root.querySelector('#rvMonths').innerHTML=monthsHTML();
   calc();progress();
 }
+
+const head=(id,title)=>`<h2 class="rv-h2" id="${id}H">${h(title)}</h2>`;
+const flow=(list,cls)=>`<ol class="rv-flow ${cls||''}">${list.map(([i,x])=>`<li><span class="rv-emo" aria-hidden="true">${i}</span>${el('span',x)}</li>`).join('')}</ol>`;
+function jumpHTML(){return `<nav class="rv-jump no-print" aria-label="Reverse Diabetes">${R.jump.map(([id,l])=>`<button type="button" data-rvjump="${id}">${h(l)}</button>`).join('')}</nav>`}
+function understandHTML(){
+  const D=R.und;
+  return `<section id="rvUnd" class="rv-und">${head('rvUnd',D.h)}
+  <h3 class="rv-h3">${h(D.oneT)}</h3><div class="rv-big">${D.one.map(([i,x])=>`<div><span aria-hidden="true">${i}</span>${el('p',x)}</div>`).join('')}</div>
+  <h3 class="rv-h3">${h(D.whoT)}</h3><div class="rv-players">${D.who.map(([k,n,d])=>`<article>${pic(k)}${el('h4',n)}${el('p',d)}</article>`).join('')}</div>
+  <div class="rv-two"><div class="rv-good"><h3 class="rv-h3">${h(D.okT)}</h3>${flow(D.ok,'num')}</div><div class="rv-bad"><h3 class="rv-h3">${h(D.badT)}</h3>${flow(D.bad,'num')}</div></div>
+  <div class="rv-case"><span aria-hidden="true">🧳</span><div>${el('h3',D.caseT)}${el('p',D.caseD)}</div></div>
+  <h3 class="rv-h3">${h(D.stT)}</h3><ol class="rv-stages">${D.st.map(([n,d,tag])=>`<li>${el('h4',n)}${el('p',d)}${el('b',tag)}</li>`).join('')}</ol>
+  <h3 class="rv-h3">${h(D.hurtT)}</h3><div class="rv-hurt">${pic('complications')}<ul>${D.hurt.map(([i,x])=>`<li><span aria-hidden="true">${i}</span>${el('span',x)}</li>`).join('')}</ul></div>
+  <h3 class="rv-h3">${h(D.signT)}</h3><div class="rv-chips">${D.signs.map(x=>el('span',x)).join('')}</div>${el('p',D.signN,'rv-small')}
+  </section>`;
+}
+function workHTML(){
+  const W=R.work;
+  return `<section id="rvWork" class="rv-work">${head('rvWork',W.h)}${el('p',W.idea,'rv-idea')}
+  ${flow(W.chain,'chain')}
+  <h3 class="rv-h3">${h(W.tlT)}</h3><ol class="rv-time">${W.tl.map(([w,d])=>`<li>${el('b',w)}${el('p',d)}</li>`).join('')}</ol>
+  ${el('p',W.tlN,'rv-small')}<p class="rv-small"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8247294" target="_blank" rel="noopener">${h(R.more.study)}</a></p>
+  <div class="rv-move">${pic('muscle')}<div>${el('h3',W.movT)}${el('p',W.movD)}</div></div>
+  </section>`;
+}
+function foodHTML(){
+  const F=R.food;
+  return `<section id="rvFood">${head('rvFood',F.h)}${el('p',F.sub)}
+  <div class="rv-lights">${F.cols.map(([c,k,title,items])=>`<article class="rv-l-${c}">${el('h3',title)}${pic(k)}<ul>${items.map(x=>el('li',x)).join('')}</ul></article>`).join('')}</div>
+  <div class="rv-figs">${['drinks','thali','khichdi'].map(pic).join('')}</div>
+  <h3 class="rv-h3">${h(F.hand)}</h3><div class="rv-big rv-hands">${F.hands.map(([i,x])=>`<div><span aria-hidden="true">${i}</span>${el('p',x)}</div>`).join('')}</div>
+  <details class="rv-det"><summary>${h(F.weekT)}</summary><div class="rv-week">${F.week.map(([d,...meals])=>`<article>${el('h4',d)}<dl>${meals.map((m,i)=>`${el('dt',F.cols3[i])}${el('dd',m)}`).join('')}</dl></article>`).join('')}</div>${el('p',F.weekN,'rv-small')}</details>
+  </section>`;
+}
+function dayHTML(){
+  const D=R.day,F=R.food,week=[D.walk,D.str,D.walk,D.str,D.walk,D.walk,D.easy];
+  return `<section id="rvDay">${head('rvDay',D.h)}
+  <ol class="rv-slots">${D.slots.map(([i,n,d])=>`<li><span aria-hidden="true">${i}</span>${el('h4',n)}${el('p',d)}</li>`).join('')}</ol>
+  <h3 class="rv-h3">${h(D.weekT)}</h3><ul class="rv-ex">${week.map((x,i)=>`<li class="${x===D.str?'s':x===D.easy?'e':''}">${el('b',F.week[i][0])}${el('span',x)}</li>`).join('')}</ul>${el('p',D.weekN,'rv-small')}
+  </section>`;
+}
+function testsHTML(){
+  const T=R.tests;
+  return `<section id="rvLab">${head('rvLab',T.h)}
+  <div class="rv-move">${pic('meter')}<div>${el('h3',T.a1cT)}${el('p',T.a1cD)}</div></div>
+  <div class="rv-checker no-print"><h3>${h(T.chk)}</h3><div class="rv-calc">
+    <label>${el('span',T.a1c)}<input type="number" inputmode="decimal" step="0.1" id="rvA1c" min="3" max="20"></label>
+    <div>${el('span',T.avg)}<b id="rvAvg" dir="ltr">—</b><em id="rvA1cZ" aria-live="polite"></em></div>
+    <label>${el('span',T.fpg)}<input type="number" inputmode="numeric" id="rvFpg" min="20" max="600"></label>
+    <div><em id="rvFpgZ" aria-live="polite"></em></div>
+  </div>${el('p',T.chkN,'rv-small')}</div>
+  <h3 class="rv-h3">${h(T.calT)}</h3><div class="rv-tablewrap"><table class="rv-table"><thead><tr>${T.head.map(x=>el('th',x)).join('')}</tr></thead><tbody>${T.cal.map(([a,b])=>`<tr>${el('th',a)}${el('td',b)}</tr>`).join('')}</tbody></table></div>
+  </section>`;
+}
+function faqHTML(){
+  const F=R.faq;
+  return `<section id="rvFaq">${head('rvFaq',F.h)}${F.q.map(([q,a])=>`<details class="rv-det"><summary>${h(q)}</summary>${el('p',a)}</details>`).join('')}
+  <h3 class="rv-h3">${h(F.wT)}</h3><dl class="rv-words">${F.words.map(([w,d])=>`<div>${el('dt',w)}${el('dd',d)}</div>`).join('')}</dl></section>`;
+}
+function checkNumbers(){
+  const a=+root.querySelector('#rvA1c').value,f=+root.querySelector('#rvFpg').value,T=R.tests;
+  const set=(id,zone,text)=>{const n=root.querySelector(id);if(n.dataset.k===text)return;n.dataset.k=text;n.textContent=text;n.className=zone};
+  const okA=a>=3&&a<=20,za=a>=6.5?2:a>=5.7?1:0;
+  root.querySelector('#rvAvg').textContent=okA?Math.round(28.7*a-46.7):'—';
+  set('#rvA1cZ',okA?'z'+za:'',okA?T.z[za]:'');
+  const okF=f>=20&&f<=600,zf=f>=126?2:f>=100?1:0;
+  set('#rvFpgZ',okF?(f<70?'z2':'z'+zf):'',okF?(f<70?T.low:T.z[zf]):'');
+}
 function draw(){
   root.innerHTML=`
   <header class="rv-hero"><p class="rv-kick">${h(U.kick)}</p>${el('h1',U.h1)}${el('p',U.intro,'rv-lead')}${el('p',U.word,'rv-word')}</header>
+  ${jumpHTML()}
   <section class="rv-stop">${el('h2',U.stopT)}<ul>${U.stop.map(x=>el('li',x)).join('')}</ul></section>
+  ${understandHTML()}
+  ${workHTML()}
   ${howHTML()}
   <section>${el('h2',U.evT,'rv-h2')}<div class="rv-ev">${U.ev.map(([n,d,u])=>`<div><b dir="ltr">${n}</b>${el('p',d)}<a href="${u}" target="_blank" rel="noopener">${h(U.src)}</a></div>`).join('')}</div></section>
-  <section>${el('h2',U.modT,'rv-h2')}
+  <section id="rvMods">${el('h2',U.modT,'rv-h2')}
     <div class="rv-tabs" role="tablist">${R.mods.map((m,i)=>`<button type="button" role="tab" id="rvTab${i}" aria-controls="rvPanel${i}" aria-selected="${i===S.mod}" class="rv-tab ${i===S.mod?'on':''}" data-rvmod="${i}"><span class="rv-n">${i+1}</span><span aria-hidden="true">${m.icon}</span>${el('span',m.n)}</button>`).join('')}</div>
     ${R.mods.map(modPanel).join('')}
   </section>
+  ${foodHTML()}
+  ${dayHTML()}
+  ${testsHTML()}
   <section class="rv-plan" id="rvPlan">${el('h2',U.planT,'rv-h2')}
     <div class="rv-row">${el('b',U.who)}<div id="rvWho" class="rv-segs"></div><div id="rvLen" class="rv-segs"></div></div>
     <div class="rv-calc">
@@ -97,11 +170,13 @@ function draw(){
     <div class="rv-row no-print"><button type="button" class="pill-btn" data-rvprint>${h(U.print)}</button><button type="button" class="pill-btn" data-rvreset>${h(U.reset)}</button></div>
     ${el('p',U.saved,'rv-small')}
   </section>
+  ${faqHTML()}
   ${el('p',U.foot,'rv-foot')}`;
   planBody();
 }
 root.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.rvjump){const x=root.querySelector('#'+d.rvjump);x.scrollIntoView({behavior:'smooth'});return}
   if(d.rvmod!==undefined){S.mod=+d.rvmod;save();
     root.querySelectorAll('.rv-tab').forEach((x,i)=>{x.classList.toggle('on',i===S.mod);x.setAttribute('aria-selected',i===S.mod)});
     root.querySelectorAll('.rv-panel').forEach((x,i)=>x.classList.toggle('on',i===S.mod))}
@@ -110,11 +185,13 @@ root.addEventListener('click',e=>{
   else if(d.rvprint!==undefined)window.print();
   else if(d.rvreset!==undefined){S.ticks={};save();planBody()}
 });
-root.addEventListener('input',e=>{if(e.target.id==='rvWt')S.wt=e.target.value;else if(e.target.id==='rvHt')S.ht=e.target.value;else return;save();calc()});
+root.addEventListener('input',e=>{if(e.target.id==='rvA1c'||e.target.id==='rvFpg'){checkNumbers();return}if(e.target.id==='rvWt')S.wt=e.target.value;else if(e.target.id==='rvHt')S.ht=e.target.value;else return;save();calc()});
 root.addEventListener('change',e=>{const k=e.target.dataset.rvtick;if(k===undefined)return;if(e.target.checked)S.ticks[k]=1;else delete S.ticks[k];save();progress()});
 
 /* the large "how to reverse" column shown on Home, Condition Guide and Condition Library */
 const banner=`<a class="rv-banner" href="#reversal"><span class="rv-bic" aria-hidden="true">🔁</span><span class="rv-btx">${el('strong',U.bannerT)}${el('span',U.bannerD)}</span><span class="rv-go">${h(U.go)}</span></a>`;
 document.querySelectorAll('[data-rvbanner]').forEach(x=>x.innerHTML=banner);
 draw();
+/* open every fold-out on paper */
+addEventListener('beforeprint',()=>root.querySelectorAll('details').forEach(x=>x.open=true));
 })();
