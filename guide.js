@@ -217,6 +217,11 @@ const COND=[
 ]}
 ];
 
+/* Pre-diabetes uses the same kitchen foods as blood sugar, listed first under Everyday & Adult Health. */
+(()=>{const src=COND.find(c=>c.id==='sugar');COND.splice(COND.findIndex(c=>c.tab==='adult'),0,{id:'prediab',tab:'adult',icon:'🔁',ph:'jowar',n:'Pre-diabetes',pick:'Methi · Dalchini · Jamun/Amla · Millets',
+ doctor:'Confirm with HbA1c or fasting sugar and recheck every 6–12 months. Food helps most alongside weight loss and daily activity: see the Diabetes Reversal Programme.',
+ r:src.r.map(r=>Object.assign({},r,{id:'p'+r.id}))})})();
+
 const TABS=[['senior','👵 For Parents & Seniors'],['adult','🧑 Everyday & Adult Health']];
 const ALL={};COND.forEach(c=>c.r.forEach(r=>{r.c=c;ALL[r.id]=r}));
 
