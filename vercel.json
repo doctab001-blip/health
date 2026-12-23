@@ -1,11 +1,52 @@
 {
   "cleanUrls": true,
-  "redirects": [{"source": "/reverse-diabetes", "destination": "/#reversal", "permanent": false}, {"source": "/wellness", "destination": "/#wellness", "permanent": false}, {"source": "/conditions", "destination": "/#conditions", "permanent": false}, {"source": "/my-plan", "destination": "/#plan", "permanent": false}, {"source": "/compare", "destination": "/#terrain", "permanent": false}],
   "headers": [
-    {"source": "/(.*)", "headers": [
-      {"key": "X-Content-Type-Options", "value": "nosniff"},
-      {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"},
-      {"key": "X-Frame-Options", "value": "SAMEORIGIN"}
-    ]}
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/reverse-diabetes",
+      "destination": "/"
+    },
+    {
+      "source": "/wellness",
+      "destination": "/"
+    },
+    {
+      "source": "/conditions",
+      "destination": "/"
+    },
+    {
+      "source": "/my-plan",
+      "destination": "/"
+    },
+    {
+      "source": "/compare",
+      "destination": "/"
+    },
+    {
+      "source": "/kitchen-guide",
+      "destination": "/"
+    },
+    {
+      "source": "/safety",
+      "destination": "/"
+    }
   ]
 }

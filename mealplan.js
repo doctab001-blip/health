@@ -10,6 +10,7 @@ function target(S){
   if(age&&age<18)return {msg:M.young};
   const need=[[!m.track,M.needTrack],[!m.cui,M.needCui],[!m.diet,M.needDiet],[!m.sex,M.needSex],[!(age>=18&&age<=90),M.age],[!(w>=35&&w<=250),M.wt],[!(ht>=130&&ht<=220),M.ht],[!m.meds,M.needMeds],[m.track==='b'&&!m.ok,M.needOk]].filter(x=>x[0]).map(x=>x[1]);
   if(need.length)return {need};
+  if(m.track==='b'&&(age<20||age>65))return {msg:M.ageB};
   const bmi=w/Math.pow(ht/100,2);
   if(bmi<18.5)return {msg:M.thin};
   if(m.track==='b'&&bmi<21)return {msg:M.thinB};

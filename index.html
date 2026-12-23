@@ -5,10 +5,16 @@
 <script>try{var _l=localStorage.getItem("nha.lang");if(_l==="hi"||_l==="ur"){document.documentElement.lang=_l;document.documentElement.dir=_l==="ur"?"rtl":"ltr"}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nature & Wellness — A free guide to natural health options, read with modern evidence</title>
-<meta name="description" content="Free educational guide to natural health options by condition, with what Dr. Sebi, Gerson, Ehret, Morse, O'Neill and Jensen taught, what modern evidence says, and when to see a doctor.">
+<meta name="description" content="Free educational guide to natural health options by condition, with what Sebi, Gerson, Ehret, Morse, O'Neill and Jensen taught, what modern evidence says, and when to see a doctor.">
 <meta property="og:title" content="Nature & Wellness">
 <meta property="og:description" content="Natural options by condition, credited to the practitioners who taught them and graded against modern evidence. Free, no ads, optional on-device profile.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://natural-healing-atlas.vercel.app/">
+<meta property="og:image" content="https://natural-healing-atlas.vercel.app/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://natural-healing-atlas.vercel.app/">
 <meta name="theme-color" content="#1f4a3e">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -16,29 +22,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Nature & Wellness">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23121715'/%3E%3Cpath d='M16 5c6 3.5 9 9 5.500 16-2 3.500-5.500 6-5.500 7 0-1-3.500-3.500-5.500-7C7 14 10 8.500 16 5Z' fill='%23cfa96e'/%3E%3C/svg%3E">
-<script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Serif+Devanagari:wght@600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>
-tailwind.config = {
-  theme: {
-    extend: {
-      colors: {
-        obsidian: { 950: '#0b0e0d', 900: '#121715', 800: '#1a221f', 700: '#26312d' },
-        alabaster: { 50: '#ffffff', 100: '#faf9f6', 200: '#f3f1ec', 300: '#e6e2d8' },
-        sage: { 50: '#f1f6f4', 100: '#dce8e3', 200: '#b8d1c7', 600: '#275c4d', 700: '#1d473b', 800: '#143026' },
-        champagne: { 300: '#e5cfa8', 400: '#cfa96e', 500: '#b48a4e', 600: '#936d38' }
-      },
-      fontFamily: {
-        serif: ['"Playfair Display"', 'Georgia', 'serif'],
-        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
-      }
-    }
-  }
-}
-</script>
 <style>
   :root {
     --bg-canvas: #faf9f6;
@@ -858,6 +845,21 @@ tailwind.config = {
 @media print{.rv-jump,.rv-checker{display:none!important}.rv-flow li,.rv-time li,.rv-lights article,.rv-week article{break-inside:avoid}.rv-idea{background:#fff;color:#000}}
 @media print{.rv-tabs,.rv-calc input{border:0}.rv-tabs,.rv-banner{display:none!important}.rv-panel{display:block!important;break-inside:auto}.rv-month,.rv-block{break-inside:avoid}.rv-hero{background:#fff;color:#000}}
 </style>
+<style>
+@media screen and (max-width:640px){
+  .top-note{padding:5px 44px;font-size:10.5px;letter-spacing:.04em}
+  .top-note p>span:first-child,.top-note p>i:first-of-type{display:none}
+  .rv-fold>.rv-h2{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;margin-bottom:0}
+  .rv-fold>.rv-h2::after{content:"+";font-size:1.6rem;flex:none}
+  .rv-fold.open>.rv-h2::after{content:"–"}
+  .rv-fold:not(.open)>:not(.rv-h2){display:none!important}
+  .rv-fold:not(.open){padding-top:8px!important;padding-bottom:8px!important;margin-top:10px!important}
+  #wlExGrid:not(.all)>:nth-child(n+5){display:none}
+}
+@media (min-width:641px){.m-more{display:none!important}}
+@media print{.m-more{display:none!important}}
+</style>
+<link rel="stylesheet" href="/tw.css">
 </head>
 <body data-lens="both">
 <a href="#main" class="skip" id="skipLink">Skip to content</a>
@@ -1025,7 +1027,7 @@ document.getElementById('noteClose').onclick=function(){document.getElementById(
     <span class="flex items-center gap-1 p-1 rounded-full glass-pill-bar wl-fs" role="group" aria-label="Text size on this page">
       <button type="button" data-fs="0" aria-label="Normal text size">A</button><button type="button" data-fs="1" aria-label="Large text size">A+</button><button type="button" data-fs="2" aria-label="Extra large text size">A++</button>
     </span>
-    <span class="flex items-center gap-1 p-1 rounded-full glass-pill-bar wl-lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="hi" lang="hi">हिंदी (Hindi)</button></span>
+    
     <button type="button" class="pill-btn wl-big" id="wlShareBtn" data-t="share">🔗 Share Plan Link</button>
     <button type="button" class="pill-btn wl-big" id="wlPrintTop" data-t="print">🖨 Print Fridge Chart</button>
     <button type="button" class="pill-btn wl-big" id="wlIcsBtn" data-t="remind">⏰ Set Daily Phone Reminders</button>
@@ -1185,7 +1187,7 @@ document.getElementById('noteClose').onclick=function(){document.getElementById(
       <li>No diet, herbal formula, fast, or cleanse described here has been proven to cure cancer, autoimmune disease, diabetes, or neurodegenerative conditions.</li>
       <li>Patients who chose alternative therapies alone for curable cancers experienced roughly 2.5 times higher mortality in a large 2018 cohort study (<em>J Natl Cancer Inst</em>), driven by delaying or refusing evidence-based oncology care.</li>
       <li>Botanicals are pharmacologically active compounds that interact with prescription medications and can injure the liver, kidneys, or heart.</li>
-      <li>Dr. Sebi (Alfredo Bowman) held no medical degree. In 1987 New York charged him with practising medicine without a licence after advertising an AIDS cure; he was acquitted in 1988 on grounds that the state had not proved he made a medical diagnosis, and a subsequent civil consent agreement barred therapeutic cure claims for his products.</li>
+      <li>Sebi (Alfredo Bowman) held no medical degree. In 1987 New York charged him with practising medicine without a licence after advertising an AIDS cure; he was acquitted in 1988 on grounds that the state had not proved he made a medical diagnosis, and a subsequent civil consent agreement barred therapeutic cure claims for his products.</li>
     </ul>
   </div>
 
@@ -1264,12 +1266,12 @@ document.getElementById('noteClose').onclick=function(){document.getElementById(
       <h2 class="text-2xl font-semibold text-obsidian-900">Our aim</h2>
       <p>This is a free guide for people who want to understand natural approaches to health. It lets you look up a condition or a food or herb, see what well-known natural-health teachers claimed about it, and see what science says today. Nothing is sold here: no supplements, no ads, no sponsors. An optional local profile lets you save personalised plans on your own device.</p>
       <h2 class="text-2xl font-semibold text-obsidian-900 pt-2">Who the statements come from</h2>
-      <p>The guide does not invent new treatments. Traditional statements are credited by name to the practitioner who taught them: Dr. Sebi, Arnold Ehret, Dr. Robert Morse, Dr. Max Gerson, Barbara O’Neill and Dr. Bernard Jensen. “Modern” statements summarise mainstream clinical and physiological literature and are labelled as such. The two are kept apart so you can always tell a belief from a finding.</p>
+      <p>The guide does not invent new treatments. Traditional statements are credited by name to the practitioner who taught them: Sebi, Arnold Ehret, Dr. Robert Morse, Dr. Max Gerson, Barbara O’Neill and Dr. Bernard Jensen. “Modern” statements summarise mainstream clinical and physiological literature and are labelled as such. The two are kept apart so you can always tell a belief from a finding.</p>
       <h2 class="text-2xl font-semibold text-obsidian-900 pt-2">How evidence is graded</h2>
       <p>Each entry and doctrine carries one of four grades: some support, limited, unsupported, or safety concern. The grade judges the specific health claim, not whether a food is nutritious. The method is explained on the <a class="underline" href="#sources">Sources</a> page.</p>
       <h2 class="text-2xl font-semibold text-obsidian-900 pt-2">Editorial standards</h2>
       <ul class="list-disc pl-5 space-y-1.5">
-        <li>No doses and no treatment schedules. Dosing needs a clinician who knows you.</li>
+        <li>No medicine or herb doses. The diabetes programme includes calorie targets and timed plans: agree them with your clinician before you start.</li>
         <li>Every condition page lists red-flag symptoms and the medicines it can clash with.</li>
         <li>Statements about real people (credentials, court and regulatory history) cite a record and are corrected when a better source appears.</li>
         <li>Journal citations are listed for checking; verify any you plan to rely on in PubMed.</li>
@@ -1278,7 +1280,7 @@ document.getElementById('noteClose').onclick=function(){document.getElementById(
     </div>
     <aside class="space-y-4">
       <div class="card p-5"><h2 class="text-xl font-semibold text-obsidian-900">At a glance</h2>
-        <dl class="text-sm mt-2 space-y-1.5"><div class="flex justify-between"><dt class="text-stone-600">Practitioners</dt><dd class="font-semibold">6</dd></div><div class="flex justify-between"><dt class="text-stone-600">Foods &amp; herbs</dt><dd class="font-semibold" id="aDB"></dd></div><div class="flex justify-between"><dt class="text-stone-600">Conditions</dt><dd class="font-semibold" id="aCond"></dd></div><div class="flex justify-between"><dt class="text-stone-600">Last reviewed</dt><dd class="font-semibold">24 Nov 2026</dd></div><div class="flex justify-between"><dt class="text-stone-600">Cost</dt><dd class="font-semibold">Free</dd></div></dl></div>
+        <dl class="text-sm mt-2 space-y-1.5"><div class="flex justify-between"><dt class="text-stone-600">Practitioners</dt><dd class="font-semibold">6</dd></div><div class="flex justify-between"><dt class="text-stone-600">Foods &amp; herbs</dt><dd class="font-semibold" id="aDB"></dd></div><div class="flex justify-between"><dt class="text-stone-600">Conditions</dt><dd class="font-semibold" id="aCond"></dd></div><div class="flex justify-between"><dt class="text-stone-600">Last reviewed</dt><dd class="font-semibold">24 Nov 2026</dd></div><div class="flex justify-between"><dt class="text-stone-600">Last updated</dt><dd class="font-semibold">23 Dec 2026</dd></div><div class="flex justify-between"><dt class="text-stone-600">Cost</dt><dd class="font-semibold">Free</dd></div></dl></div>
       <div class="card p-5 text-sm"><h2 class="text-xl font-semibold text-obsidian-900">Found a mistake?</h2><p class="mt-1.5 text-stone-700">Please tell the person who shared this site with you, with the page name and the source you are relying on. Evidence-backed corrections are applied and the review date above is updated.</p></div>
       <div class="card p-5 text-sm"><h2 class="text-xl font-semibold text-obsidian-900">Legal</h2><p class="mt-1.5"><a class="underline" href="#terms">Terms, privacy &amp; disclaimer</a></p></div>
     </aside>
@@ -1315,7 +1317,7 @@ document.getElementById('noteClose').onclick=function(){document.getElementById(
     <div class="space-y-2.5">
       <p class="serif text-2xl text-white font-semibold">Nature & Wellness</p>
       <p class="leading-relaxed">A free educational guide. Not medical advice; it does not replace diagnosis or treatment by a licensed clinician. Food portions shown are everyday kitchen amounts, not prescribed doses. If you think you have an emergency, call your local emergency number.</p>
-      <p class="text-stone-500">Last reviewed 24 Nov 2026 · No ads · No tracking</p>
+      <p class="text-stone-500">Last updated 23 Dec 2026 · Last reviewed 24 Nov 2026 · No ads · No tracking</p>
     </div>
     <nav aria-label="Footer" class="grid grid-cols-2 gap-x-6 gap-y-1.5 content-start" id="footNav"></nav>
     <div class="space-y-3"><button class="pill-btn" onclick="window.print()">Print this page</button>
@@ -1491,7 +1493,7 @@ const fig=(m,h)=>m?`<figure class="imgwrap rounded-2xl overflow-hidden relative 
 const figStrip=(keys,h)=>`<div class="grid grid-cols-2 ${keys.length>2?'sm:grid-cols-3':''} gap-3 mb-4">${keys.map(k=>fig(imgBy(k),h)).join('')}</div>`;
 
 const PR = {
-  Sebi:{name:'Dr. Sebi',full:'Alfredo Bowman ("Dr. Sebi")',
+  Sebi:{name:'Sebi',full:'Alfredo Bowman ("Sebi")',
     era:'1933–2016 · Honduras / USA. No medical degree. Ran the Usha Research Institute (court records also name the Ogun Herbal Research Institute) and a treatment centre in Honduras.',
     theory:'All disease is mucus accumulating in an organ (bronchitis in the lungs, "pancreatic" diabetes, and so on). Mucus plus acidity is the root cause. The "African Bio-Mineral Balance" holds that the body needs a set of 102 minerals, and that "hybrid" or acidic foods lead to mineral loss and mucus.',
     diet:'Approved Nutritional Guide: "electric" (alkaline, non-hybrid) foods only, such as burro bananas, key limes, Seville oranges, amaranth greens, nopales, kale, spelt, kamut, teff and walnuts. No animal products, dairy, seedless or hybridised fruit, canned, or microwaved food. About 1 gallon of spring water daily.',
@@ -1547,7 +1549,7 @@ const PREPS=['Decoction','Infusion','Tincture','Raw','Juice','Cooked','Poultice'
 
 const DB=[
 {n:'Sea moss',lat:'Chondrus crispus',k:'Herb',p:['Sebi'],o:['Lymphatic','Digestive','Respiratory'],m:['Iodine','Magnesium','Potassium','Calcium'],pr:['Raw','Infusion'],ev:'limited',
- t:'Dr. Sebi taught sea moss as a "mineral-dense" food that feeds the cells and supports the lymph and mucous membranes. It is made into a gel from the soaked raw plant.',
+ t:'Sebi taught sea moss as a "mineral-dense" food that feeds the cells and supports the lymph and mucous membranes. It is made into a gel from the soaked raw plant.',
  mo:'Contains carrageenan, a gelling polysaccharide, plus very variable iodine. There are no clinical trials for disease. Iodine content can exceed safe limits.',
  c:'Excess iodine can cause hyper- or hypothyroidism and thyroiditis; may accumulate heavy metals; avoid with thyroid disease and in pregnancy without guidance.'},
 {n:'Bladderwrack',lat:'Fucus vesiculosus',k:'Herb',p:['Sebi'],o:['Endocrine','Lymphatic'],m:['Iodine','Magnesium'],pr:['Decoction','Tincture'],ev:'limited',
@@ -1793,7 +1795,7 @@ const CATS=[
   prac:['Daily walking and rebounding to move lymph.','Warm/cool alternating hydrotherapy and dry brushing.','Gentle bowel regularity with fibre (psyllium or flax).'],
   trad:'Clear the mucus and acid that "irritate" joints, gut or skin so the body\'s inflammation can settle.',
   mod:'Removing ultra-processed food lowers the dietary inflammatory load. Fibre feeds short-chain-fatty-acid–producing bacteria that regulate immunity. Movement drives lymph flow via muscle pumping. Hydration supports renal clearance. Proposed elimination diets (such as AIP) are tested in small trials and need dietitian supervision.'},
- {name:'Phase 2: Deep Cellular Detox & Chelation',goal:'Move deeper than the surface channels.',
+ {name:'Phase 2: Deeper Diet & Habit Changes',goal:'Move deeper than the surface channels.',
   diet:['Extended plant-only phase or short juice days (Morse/Gerson), medically supervised only.','Sulphur- and glucosinolate-rich vegetables (broccoli, kale, garlic).','Time-restricted eating windows.'],
   bot:['Burdock and sarsaparilla decoctions (Sebi alteratives).','Bitter greens and dandelion root for bile flow.','Turmeric-ginger as culinary anti-inflammatories.'],
   prac:['12-16 h overnight fast (autophagy rationale).','Sweating via sauna or exercise.','Sleep optimisation.'],
@@ -1816,7 +1818,7 @@ const CATS=[
   prac:['Daily 30-45 minute walk.','Home glucose monitoring.','Consistent sleep.'],
   trad:'Clear the "mucus" clogging the pancreas and liver (Sebi); drain the kidneys and colon.',
   mod:'Fibre and lower glycaemic load flatten post-meal glucose and improve insulin sensitivity. Exercise increases GLUT4-mediated glucose uptake independent of insulin. Soluble fibre is the strongest evidence-based element here.'},
- {name:'Phase 2: Deep Cellular Detox & Chelation',goal:'Metabolic reset of the liver and cell.',
+ {name:'Phase 2: Deeper Diet & Habit Changes',goal:'Metabolic reset of the liver and cell.',
   diet:['Time-restricted eating (8-10 h window), only with prescriber approval.','Bitter greens, cruciferous vegetables, coffee-free or moderate coffee.','Lower total energy intake for weight loss.'],
   bot:['Burdock and dandelion root (bile/liver).','Berberine-containing plants are researched; take only under clinician guidance.','Bitter melon is studied but unreliable.'],
   prac:['Resistance training.','Sauna or heat exposure for comfort.','Stress and cortisol management.'],
@@ -1833,19 +1835,19 @@ const CATS=[
  ev:'none',evText:'No diet, herb, juice, fast or enema has been shown to cure or slow cancer. Gerson therapy has no supporting trials. Cancer cells are not killed by "alkaline" conditions; tumour microenvironment acidity is a product of tumour metabolism, not of diet. Supportive nutrition, exercise and symptom-directed integrative care (acupuncture for nausea, ginger, mind–body methods) do improve quality of life.',
  med:'Cancer needs diagnosis, staging and treatment by an oncology team. Choosing alternative medicine alone is associated with about 2.5-fold higher mortality. Many herbs affect chemotherapy metabolism (CYP3A4/P-gp), clotting and liver function; coffee enemas and fasts can be dangerous in cachexia, neutropenia or kidney disease. Tell the oncology team about everything you take.',
  phases:[
- {name:'Phase 1: Elimination & Drainage',goal:'Supportive nutrition and bowel/kidney comfort during treatment.',
+ {name:'Comfort and nutrition during treatment',goal:'Supportive nutrition and bowel/kidney comfort during treatment.',
   diet:['Plant-forward, protein-adequate, calorie-sufficient diet; dietitian-led.','Avoid alcohol and processed meats (established risk factors).','Food safety rules during neutropenia (no raw sprouts, unpasteurised juices).'],
   bot:['Ginger tea or capsules for nausea (evidence-based).','Peppermint or fibre for bowel regularity.','Check every herb with the oncology pharmacist.'],
   prac:['Gentle walking and, when able, resistance training (reduces fatigue).','Hydration and mouth care.','Acupuncture and massage for symptom relief.'],
   trad:'Open channels so that the body can "expel" the growth and its toxins.',
   mod:'Exercise reduces cancer-related fatigue and may improve outcomes in breast and colon cancer. Adequate protein and energy prevent cachexia. No herb "drains" a tumour.'},
- {name:'Phase 2: Deep Cellular Detox & Chelation',goal:'Historically: "deep detox". Today: avoid harmful extremes.',
+ {name:'Claims to avoid',goal:'Historically: "deep detox". Today: avoid harmful extremes.',
   diet:['Historical Gerson: ~13 juices, salt-free, coffee enemas (not recommended).','Modern parallel: Mediterranean pattern, high fibre, plenty of vegetables.','Fasting-mimicking diets are under study; not for undernourished patients.'],
   bot:['Historical: chaparral, poke root, high-dose herbs (unsafe).','Modern: culinary turmeric, green tea in food amounts; supplements only with oncology approval.','Avoid high-dose antioxidants during chemotherapy and radiotherapy.'],
   prac:['Coffee enemas: documented fatalities; do not use.','Sleep, stress reduction, psycho-oncology support.','Smoking cessation.'],
   trad:'Cells are poisoned by toxins and starved of potassium; flushing and hyper-nutrition restore them.',
   mod:'No detox mechanism has been shown to affect tumour biology. High-dose antioxidants may blunt treatment. Reports of coffee-enema-linked infections, electrolyte derangement and deaths led regulators to warn against them.'},
- {name:'Phase 3: Mineralization & Tissue Regeneration',goal:'Recovery and survivorship.',
+ {name:'Life after treatment',goal:'Recovery and survivorship.',
   diet:['Plant-rich, high-fibre diet associated with better survivorship in colorectal cancer.','Maintain a healthy weight; adequate protein, vitamin D and calcium per bloods.','Limit alcohol.'],
   bot:['Culinary herbs and spices in food.','No supplement without checking recurrence or drug interactions.','Soothing demulcents (slippery elm) for mucositis comfort, spaced from medicines.'],
   prac:['Structured exercise (150 min/week).','Survivorship clinic follow-up and screening.','Peer and psychological support.'],
@@ -1862,7 +1864,7 @@ const CATS=[
   prac:['Daily movement and morning light.','Diaphragmatic breathing (vagal tone).','Sleep regularity.'],
   trad:'The "second brain" (gut) is clogged with mucus, so thoughts and nerves are clouded.',
   mod:'Enteric neurons, the vagus nerve and microbial metabolites signal to the brain. Peppermint oil relaxes gut smooth muscle; low-FODMAP reduces fermentation-driven symptoms. Breathing techniques increase vagal tone.'},
- {name:'Phase 2: Deep Cellular Detox & Chelation',goal:'Support neuro-inflammation control and mitochondria.',
+ {name:'Phase 2: Deeper Diet & Habit Changes',goal:'Support neuro-inflammation control and mitochondria.',
   diet:['Mediterranean/MIND-style diet: greens, berries, nuts, olive oil, fish.','Fermented foods for microbiome diversity.','Limit alcohol; time-restricted eating if suitable.'],
   bot:['Blue vervain or lemon balm for nervous tension (limited data).','Culinary turmeric with black pepper.','Magnesium-rich foods; test before supplementing.'],
   prac:['Aerobic exercise (best evidence for cognition).','Cognitive and social engagement.','Heavy-metal testing only when exposure is plausible (chelation drugs only under toxicology).'],
@@ -1994,9 +1996,11 @@ $('#heroSearch').onsubmit=e=>{
   if(word){$('#cq').value=word;drawConds();location.hash='conditions'}else location.hash='guide';
 };
 function route(){
-  if((location.hash.slice(1)||'home').split('?')[0]==='home')queueMicrotask(drawHome);
-  let h=location.hash.slice(1),sub=''; if(h.startsWith('wellness-')){sub=h;h='wellness'} if(h.startsWith('wellness?')){sub='wlResult';h='wellness'} if(h==='database')h='guide'; if(!VIEWS.some(v=>v[0]===h)&&h!=='terms') h='home';
+  if((location.hash.slice(1)||(location.pathname==='/'?'home':'')).split('?')[0]==='home')queueMicrotask(drawHome);
+  const PAGES={'/reverse-diabetes':'reversal','/wellness':'wellness','/conditions':'conditions','/my-plan':'plan','/compare':'terrain','/kitchen-guide':'guide','/safety':'safety'};
+  let h=location.hash.slice(1)||PAGES[location.pathname]||'',sub=''; if(h.startsWith('wellness-')){sub=h;h='wellness'} if(h.startsWith('wellness?')){sub='wlResult';h='wellness'} if(h==='database')h='guide'; if(!VIEWS.some(v=>v[0]===h)&&h!=='terms') h='home';
   document.title=TITLES[h];
+  const path=Object.keys(PAGES).find(p=>PAGES[p]===h)||'/';const cl=document.querySelector('link[rel=canonical]');if(cl)cl.href='https://natural-healing-atlas.vercel.app'+path;
   $$('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+h));
   const g=groupOf(h);
   $$('.navlink').forEach(a=>{const on=!!g&&a.dataset.v===g[0];a.classList.toggle('active',on);on?a.setAttribute('aria-current',g[0]===h?'page':'true'):a.removeAttribute('aria-current')});
@@ -2110,9 +2114,9 @@ const SRC=[
   ['US Federal Register, 9 May 2002: final rule on over-the-counter status of aloe and cascara sagrada laxatives.','Why cascara left OTC laxative products.'],
   ['Booktopia author bio for Robert S. Morse, The Detox Miracle Sourcebook.','Source for the "naturopathic physician, biochemist, herbalist" description; licensure not independently verified.','https://booktopia.com.au/the-detox-miracle-sourcebook-robert-s-morse/book/9781935826194.html']]],
  ['Fact-checks and secondary sources',[
-  ['Science Feedback. No evidence Dr. Sebi could cure AIDS or other diseases.','Medical qualifications, 1987 case and consent agreement.','https://science.feedback.org/review/no-evidence-dr-sebi-could-cure-aids-other-diseases-using-natural-remedies-change-diet/'],
-  ['Lead Stories. Fact check: Dr. Sebi did not cure AIDS.','Consent agreement barring therapeutic claims.','https://leadstories.com/hoax-alert/2022/06/fact-check-dr-sebi-did-not-cure-aids.html'],
-  ['PolitiFact. Dr. Sebi and the circumstances of his 2016 death.','Arrest, charges and death in Honduras.','https://www.politifact.com/factchecks/2023/may/25/facebook-posts/dr-sebi-promoter-of-controversial-diets-died-from'],
+  ['Science Feedback. No evidence Sebi could cure AIDS or other diseases.','Medical qualifications, 1987 case and consent agreement.','https://science.feedback.org/review/no-evidence-dr-sebi-could-cure-aids-other-diseases-using-natural-remedies-change-diet/'],
+  ['Lead Stories. Fact check: Sebi did not cure AIDS.','Consent agreement barring therapeutic claims.','https://leadstories.com/hoax-alert/2022/06/fact-check-dr-sebi-did-not-cure-aids.html'],
+  ['PolitiFact. Sebi and the circumstances of his 2016 death.','Arrest, charges and death in Honduras.','https://www.politifact.com/factchecks/2023/may/25/facebook-posts/dr-sebi-promoter-of-controversial-diets-died-from'],
   ['McGill Office for Science and Society. Dr. Sebi: what do we make of him?','Critical overview of the diet and claims.','https://www.mcgill.ca/oss/article/quackery/dr-sebi-what-do-we-make-him'],
   ['Science-Based Medicine. Australian naturopath Barbara O\'Neill banned for her dangerous health advice.','Detail of the HCCC findings.','https://sciencebasedmedicine.org/australian-naturopath-barbara-oneill-banned-for-her-dangerous-health-advice/'],
   ['Medical Journal of Australia InSight+. Charity status for bunkum: where are the regulators?','Context on O\'Neill\'s ban.','https://insightplus.mja.com.au/2019/41/charity-status-for-bunkum-where-are-the-regulators']]]];
@@ -2184,8 +2188,8 @@ function drawCat(){
   </div>
   <div class="grid grid-cols-3 gap-3 mt-6">${c.phases.map((x,i)=>`
     <button class="ph card p-4 text-left ${i===ph?'ring-2 ring-champagne-500 bg-white shadow-md':'opacity-80 hover:opacity-100'}" data-i="${i}">
-      <div class="text-[12.3px] text-champagne-600 font-bold uppercase tracking-wider">Phase 0${i+1}</div>
-      <div class="serif text-base sm:text-xl font-bold text-obsidian-900 leading-tight mt-0.5">${x.name.split(': ')[1]}</div>
+      ${c.id==='onco'?'':`<div class="text-[12.3px] text-champagne-600 font-bold uppercase tracking-wider">Phase 0${i+1}</div>`}
+      <div class="serif text-base sm:text-xl font-bold text-obsidian-900 leading-tight mt-0.5">${x.name.split(': ').pop()}</div>
     </button>`).join('')}
   </div>
   <div class="h-1.5 rounded-full bg-black/5 mt-3.5 overflow-hidden"><div class="h-full rounded-full bg-obsidian-900 transition-all duration-300" style="width:${(ph+1)/3*100}%"></div></div>
@@ -2193,15 +2197,15 @@ function drawCat(){
     <h3 class="text-3xl font-bold text-obsidian-900">${p.name}</h3>
     <p class="text-sm text-stone-600 mt-1">${p.goal}</p>
   </div>
-  <div class="grid md:grid-cols-3 gap-4 mt-5">${box('Dietary shifts',p.diet)}${box('Botanical support',p.bot)}${box('Detoxification practices',p.prac)}</div>
+  <div class="grid md:grid-cols-3 gap-4 mt-5">${box('Dietary shifts',p.diet)}${box('Botanical support',p.bot)}${box(c.id==='onco'?'Daily practices':'Detoxification practices',p.prac)}</div>
   <div class="card p-6 mt-5">
     <h4 class="font-bold text-obsidian-900 text-xs uppercase tracking-widest mb-3">Physiological rationale</h4>
     ${lens(p.trad,p.mod)}
   </div>
   <details class="card p-6 mt-5"><summary class="flex justify-between items-center font-bold text-obsidian-900"><span>🕰️ Sample Daily Rhythm (Morning / Midday / Evening)</span><span class="text-xs text-champagne-600 font-semibold">tap to expand</span></summary>${rhythmHTML(cat,ph)}</details>
   <div class="flex justify-between mt-6">
-    <button class="pill-btn" id="prev" ${ph===0?'disabled style="opacity:.35;pointer-events:none"':''}>← Previous phase</button>
-    <button class="pill-btn on" id="next" ${ph===2?'disabled style="opacity:.35;pointer-events:none"':''}>Next phase →</button>
+    <button class="pill-btn" id="prev" ${ph===0?'disabled style="opacity:.35;pointer-events:none"':''}>${c.id==='onco'?'← Back':'← Previous phase'}</button>
+    <button class="pill-btn on" id="next" ${ph===2?'disabled style="opacity:.35;pointer-events:none"':''}>${c.id==='onco'?'Next →':'Next phase →'}</button>
   </div>`;
   $$('.ph').forEach(b=>b.onclick=()=>{ph=+b.dataset.i;drawCat()});
   $('#prev').onclick=()=>{if(ph>0){ph--;drawCat()}};$('#next').onclick=()=>{if(ph<2){ph++;drawCat()}};
@@ -2372,7 +2376,7 @@ diabetes:{full:true,
   targets:[['Fibre','25–38 g a day (about 14 g per 1,000 kcal); build up slowly'],['Non-starchy vegetables','At least 5 servings (about 400 g) a day; fill half the plate'],['Legumes','3–4 servings a week or more (1 serving = ½ cup cooked)'],['Whole grains','Replace refined grains; about ½ cup cooked per meal, not more'],['Oily fish','2 servings a week (about 140 g each)'],['Nuts','About 30 g a day (a small handful)'],['Olive oil','2–3 tablespoons a day as the main added fat'],['Added sugar','Under 10% of calories (WHO); under 5% is better; no sugary drinks'],['Fruit','2–3 whole pieces a day; avoid juice']],
   steps:['Eat in order: start the meal with vegetables and protein, and finish with the starchy carbohydrate. In small trials this lowered the after-meal glucose rise compared with eating the same food carbohydrate-first.','Keep carbohydrate to a steady portion at each meal (about a quarter of the plate), rather than one large serving.','Choose intact whole foods over blended or juiced versions: fibre slows absorption and juice removes it.','Walk for 10–15 minutes after the main meal; this lowers the glucose peak.','Check your sugar two hours after a new meal to learn how you personally respond.'],
   cmpT:'How this compares with the practitioners',
-  cmp:'<b>Gerson</b> and <b>Ehret</b> relied heavily on raw juice and fruit. Juicing strips the fibre, so sugar arrives quickly, and fruit-only eating can be a large sugar load. <b>Dr. Sebi</b>’s approved list is plant-based and high in vegetables, which fits the evidence, but it allows concentrated sugars such as dates and agave and bans foods that help (such as most beans and fish). The shared strength is whole plant food; the weakness is the claim that it removes “mucus” or replaces medicine.'},
+  cmp:'<b>Gerson</b> and <b>Ehret</b> relied heavily on raw juice and fruit. Juicing strips the fibre, so sugar arrives quickly, and fruit-only eating can be a large sugar load. <b>Sebi</b>’s approved list is plant-based and high in vegetables, which fits the evidence, but it allows concentrated sugars such as dates and agave and bans foods that help (such as most beans and fish). The shared strength is whole plant food; the weakness is the claim that it removes “mucus” or replaces medicine.'},
  mx:{pri:[
   {h:'Soluble-fibre sources',why:'Form a gel that slows gastric emptying and carbohydrate absorption.',items:[['Oats and barley'],['Lentils, chickpeas, beans'],['Psyllium husk',['dm'],'Can lower glucose and slow absorption of tablets; take medicines about 2 hours apart'],['Chia and ground flaxseed'],['Okra']]},
   {h:'Non-starchy vegetables',why:'Very low glycaemic load, high in fibre, magnesium and potassium.',items:[['Leafy greens (kale, spinach, amaranth greens)',['kid'],'High in potassium; limit if you have advanced kidney disease'],['Broccoli and cauliflower'],['Nopales (prickly pear pads)'],['Cucumber, courgette, tomato'],['Peppers and aubergine']]},
@@ -2384,7 +2388,7 @@ diabetes:{full:true,
   {h:'Heart-risk foods',why:'Diabetes multiplies cardiovascular risk.',items:[['Processed and red meat'],['Fried and ultra-processed foods'],['Excess alcohol',['dm'],'Can cause delayed low blood sugar with insulin or sulfonylureas']]}],
  cau:[
   {h:'Herbs and regimens that clash with treatment',why:'Often marketed as diabetes aids; effects vary between products.',items:[['Cinnamon, bitter melon, fenugreek, ginseng in concentrated form',['dm'],'Add to the effect of diabetes drugs and can cause low sugar'],['Prolonged fasting or juice-only fasts',['dm'],'Low sugar with insulin or sulfonylureas; ketoacidosis risk with SGLT2 inhibitors'],['Potassium-chloride salt substitutes',['bp','kid'],'Raise potassium with ACE inhibitors, ARBs and kidney disease'],['High-protein or very high-potassium plans',['kid'],'Can worsen diabetic kidney disease']]}],
- overlap:'Overlaps with Dr. Sebi and Barbara O’Neill: leafy greens, nopales, okra, courgette, cucumber, tomato, nuts and seeds, avocado, olive oil, whole grains such as spelt and teff.',
+ overlap:'Overlaps with Sebi and Barbara O’Neill: leafy greens, nopales, okra, courgette, cucumber, tomato, nuts and seeds, avocado, olive oil, whole grains such as spelt and teff.',
  differ:'Differs: Sebi’s list excludes most legumes and fish, and allows dates, figs and agave; the evidence supports legumes and fish and favours limiting concentrated sugars.'},
  plan:{slots:[['Morning','🌅','Rolled oats (40 g dry, about ½ cup) cooked with water or unsweetened milk, topped with ½ cup berries, 1 tablespoon ground flaxseed and a few walnuts. Unsweetened tea or coffee.'],['Midday','☀️','Eat first: a large salad (2 cups leaves, cucumber, tomato) with ½ cup chickpeas, 1 tablespoon olive oil and lemon, plus 100–120 g grilled fish or tofu. Then a small wholegrain pitta or ½ cup cooked barley.'],['Snack','🍎','One apple with 1 tablespoon nut butter, or a small handful (20–30 g) of almonds.'],['Evening','🌙','Vegetables and protein first: lentil and vegetable stew (about 1 cup cooked lentils) with 2 cups sautéed greens, then ½ cup brown rice or quinoa.'],['Hydration','💧','1.5–2 litres of water or unsweetened herbal tea across the day. No juice or sugary drinks.']],
   notes:['Plate method: half non-starchy vegetables, a quarter protein, a quarter whole-grain carbohydrate.','Check your glucose about two hours after a new meal and adjust the carbohydrate portion, not the vegetables.','If you take insulin or sulfonylureas, ask your team before changing carbohydrate amounts or meal times.'],
@@ -2395,7 +2399,7 @@ bp:{full:true,
   targets:[['Sodium','2,300 mg a day at most; 1,500 mg a day for the larger effect (about ¾ teaspoon of salt)'],['Potassium','About 4,700 mg a day from food (unless kidney disease or certain tablets)'],['Magnesium','About 500 mg a day from food'],['Calcium','About 1,250 mg a day from food'],['Grains','6–8 servings a day, mostly whole'],['Vegetables','4–5 servings a day'],['Fruit','4–5 servings a day'],['Low-fat dairy','2–3 servings a day'],['Fish, poultry, lean meat','6 servings or fewer a day, each about 30 g (up to about 170 g in total)'],['Nuts, seeds, legumes','4–5 servings a week'],['Fats and oils','2–3 servings a day'],['Sweets','5 or fewer a week'],['Saturated fat','About 6% of calories']],
   steps:['Cut sodium first. Most salt comes from bread, processed meat, canned soup, sauces, cheese and restaurant food, not the salt shaker.','Add potassium-rich whole foods at every meal: beans, potatoes with skin, tomatoes, bananas, oranges, leafy greens, yoghurt.','Use herbs, garlic, lemon, vinegar and spices instead of salt.','Read labels: 5% of the daily value or less per serving is low in sodium; 20% or more is high.','Combine with weight loss, 150 minutes of activity a week and limited alcohol for the biggest effect.'],
   cmpT:'DASH compared with Gerson’s salt-free protocol',
-  cmp:'<b>Gerson</b> banned all added salt and relied on a very large daily volume of fresh juices for potassium. Cutting salt is sound, and DASH shares that principle, but DASH does not need zero salt: 1,500–2,300 mg of sodium is the target. The large juice volumes can be dangerous for people with kidney disease or those taking ACE inhibitors, ARBs or spironolactone, because potassium can build up to a level that disturbs the heart rhythm. DASH also includes low-fat dairy for calcium and fish for omega-3, which the original Gerson plan excluded. <b>Dr. Sebi</b> and <b>Barbara O’Neill</b> favour plant foods and avoid processed food, which overlaps with DASH.'},
+  cmp:'<b>Gerson</b> banned all added salt and relied on a very large daily volume of fresh juices for potassium. Cutting salt is sound, and DASH shares that principle, but DASH does not need zero salt: 1,500–2,300 mg of sodium is the target. The large juice volumes can be dangerous for people with kidney disease or those taking ACE inhibitors, ARBs or spironolactone, because potassium can build up to a level that disturbs the heart rhythm. DASH also includes low-fat dairy for calcium and fish for omega-3, which the original Gerson plan excluded. <b>Sebi</b> and <b>Barbara O’Neill</b> favour plant foods and avoid processed food, which overlaps with DASH.'},
  mx:{pri:[
   {h:'Nitric-oxide boosters',why:'Dietary nitrate is converted to nitric oxide, which relaxes blood vessels.',items:[['Beetroot and beetroot juice',['kid'],'High in oxalate and potassium; check with your kidney team'],['Spinach, rocket (arugula), lettuce, celery'],['Pomegranate'],['Garlic (modest effect)']]},
   {h:'Potassium-rich whole foods',why:'Potassium helps the kidney excrete sodium and relaxes vessel walls.',items:[['White beans, lentils, chickpeas',['kid'],'High potassium and phosphorus in advanced kidney disease'],['Sweet and baked potatoes with skin',['kid'],'Very high in potassium; discuss portions if you have kidney disease'],['Bananas and burro bananas',['kid'],'High potassium'],['Tomatoes, oranges, avocado',['kid'],'High potassium'],['Plain yoghurt']]},
@@ -2407,7 +2411,7 @@ bp:{full:true,
   {h:'Alcohol and caffeine load',why:'Alcohol raises pressure; heavy caffeine raises it briefly.',items:[['More than 1–2 alcoholic drinks a day'],['Energy drinks']]}],
  cau:[
   {h:'Interaction cautions',why:'Foods and herbs that change the effect of blood-pressure tablets or potassium handling.',items:[['Liquorice root and liquorice sweets',['bp'],'Raise blood pressure and lower potassium; counteract tablets'],['Potassium-chloride salt substitutes',['bp','kid'],'Can cause dangerous potassium levels with ACE inhibitors, ARBs, spironolactone or kidney disease'],['Grapefruit and grapefruit juice',['bp'],'Raises levels of some calcium-channel blockers such as felodipine'],['Large volumes of potassium-rich juices (Gerson style)',['bp','kid'],'Hyperkalaemia risk'],['Sea moss, kelp and iodine-rich seaweeds',[],'Very variable sodium and iodine'],['Black cohosh, St John’s wort and ephedra-type herbs',['bp'],'May raise pressure or change medicine levels']]}],
- overlap:'Overlaps with Dr. Sebi and Barbara O’Neill: leafy greens, avocado, burro bananas, nuts and seeds, whole grains, and cutting processed food and added salt.',
+ overlap:'Overlaps with Sebi and Barbara O’Neill: leafy greens, avocado, burro bananas, nuts and seeds, whole grains, and cutting processed food and added salt.',
  differ:'Differs: DASH includes low-fat dairy and fish; Sebi excludes both. DASH accepts modest salt; Gerson bans it.'},
  plan:{slots:[['Morning','🌅','1 cup cooked oats with 1 sliced banana, 1 tablespoon chopped almonds or ground flaxseed, and 1 cup low-fat milk or fortified unsweetened soy milk. Herbal tea.'],['Midday','☀️','Lentil and spinach salad: 1 cup cooked lentils, 2 cups spinach or rocket, grated beetroot, tomato, 1 tablespoon olive oil and lemon. 1 slice wholegrain bread (choose one with 150 mg sodium or less).'],['Snack','🥜','¾ cup plain unsalted yoghurt with berries, or 30 g unsalted nuts.'],['Evening','🌙','120–150 g baked salmon (or a chickpea and vegetable curry), 1 baked sweet potato, 1½ cups steamed broccoli. Season with garlic, lemon and herbs, not salt.'],['Hydration','💧','1.5–2 litres of water. Optional 250 ml beetroot juice with a meal if your kidneys are healthy.']],
   notes:['Sodium budget: 1,500 mg a day is about 500 mg a meal. Most of it is already in bought food.','Cook from scratch where you can, and rinse canned beans and vegetables to remove about a third of the sodium.','Measure your own pressure at home as advised and note the trend over 4 weeks.'],
@@ -2418,7 +2422,7 @@ skin:{full:true,
   targets:[['Oily fish','2–3 servings a week (about 140 g each)'],['Vegetables and fruit','5–7 servings a day, colourful variety'],['Fibre','25–30 g a day from whole grains, legumes, vegetables'],['Olive oil','As the main added fat'],['Alcohol','As little as possible; it worsens psoriasis and interacts with methotrexate'],['Weight','If overweight, a 5–10% loss improves psoriasis severity']],
   steps:['Keep a 4-week diary of foods, flares, stress and sleep before cutting anything out.','Test only one suspected food at a time, and only with a doctor or dietitian, especially in children, where over-restriction harms growth.','Add oily fish or fish oil if you are not allergic; evidence is modest but safe.','Check for coeliac disease before going gluten-free. Avoiding gluten helps psoriasis mainly in people with coeliac antibodies.','Moisturise within three minutes of bathing: this is skin care, not food, but it matters more than any diet.'],
   cmpT:'How this compares with the practitioners',
-  cmp:'<b>Dr. Sebi</b>, <b>Dr. Robert Morse</b> and <b>Dr. Bernard Jensen</b> described the skin as an organ through which the body eliminates mucus or toxins and prescribed fasting, fruit diets and “blood-cleansing” herbs. The skin does not clear toxins; flares reflect immune signalling and barrier damage. Prolonged fasting or fruit-only diets risk deficiencies, especially in children. The helpful overlap is the emphasis on whole plant food and avoiding ultra-processed food.'},
+  cmp:'<b>Sebi</b>, <b>Dr. Robert Morse</b> and <b>Dr. Bernard Jensen</b> described the skin as an organ through which the body eliminates mucus or toxins and prescribed fasting, fruit diets and “blood-cleansing” herbs. The skin does not clear toxins; flares reflect immune signalling and barrier damage. Prolonged fasting or fruit-only diets risk deficiencies, especially in children. The helpful overlap is the emphasis on whole plant food and avoiding ultra-processed food.'},
  mx:{pri:[
   {h:'Omega-3 sources',why:'Anti-inflammatory fats; small benefit for psoriasis and general inflammation.',items:[['Salmon, sardines, mackerel, trout'],['Walnuts'],['Ground flaxseed and chia']]},
   {h:'Colourful plant foods',why:'Polyphenols and carotenoids support an anti-inflammatory pattern.',items:[['Berries'],['Leafy greens (kale, amaranth greens)',['kid'],'High in potassium and oxalate in advanced kidney disease'],['Carrots, pumpkin, tomatoes'],['Olive oil and avocado']]},
@@ -2428,7 +2432,7 @@ skin:{full:true,
   {h:'Possible individual triggers',why:'Only worth removing if a clear pattern or allergy test points to them.',items:[['Cow’s milk and egg in children with confirmed allergy'],['Foods with a clear personal reaction in your diary'],['Fragranced or irritant skin products (not food)']]}],
  cau:[
   {h:'Herbs, fasts and drug clashes',why:'Common in “skin detox” routines.',items:[['Prolonged fasting or fruit-only diets',[],'Deficiency risk; harmful in children'],['Echinacea and immune-stimulating herbs',[],'Can counteract immunosuppressants and biologics'],['St John’s wort',[],'Makes skin more sun-sensitive and lowers levels of many medicines, including ciclosporin'],['Grapefruit with ciclosporin',['bp','kid'],'Raises ciclosporin levels, which raise blood pressure and strain the kidney'],['High-potassium supplements with ciclosporin',['bp','kid'],'Ciclosporin already raises potassium'],['Alcohol with methotrexate',[],'Adds liver injury risk']]}],
- overlap:'Overlaps with Dr. Sebi and Barbara O’Neill: leafy greens, berries, nuts and seeds, avocado, olive oil, avoiding processed food and sugar.',
+ overlap:'Overlaps with Sebi and Barbara O’Neill: leafy greens, berries, nuts and seeds, avocado, olive oil, avoiding processed food and sugar.',
  differ:'Differs: Sebi and Morse’s fasting and fruit-only phases are not supported; evidence-based care adds emollients and prescribed treatment.'},
  plan:{slots:[['Morning','🌅','Oat porridge with blueberries, 1 tablespoon ground flaxseed or chia, and ¾ cup plain yoghurt. Green tea.'],['Midday','☀️','1 tin (about 90–120 g) sardines or mackerel on wholegrain toast with tomato, with a side salad dressed in olive oil; or a chickpea and vegetable salad.'],['Snack','🍊','1 orange and 20 g walnuts.'],['Evening','🌙','140 g baked salmon, roasted carrot and pumpkin, steamed kale, ½ cup cooked quinoa.'],['Hydration','💧','1.5–2 litres of water. Limit alcohol. Moisturise skin within three minutes of bathing (skin care, not diet).']],
   notes:['Keep a daily diary for 4 weeks before removing any food.','Avoid hot showers and harsh soaps; use fragrance-free emollients.','Sun in moderation helps psoriasis, but never burn.'],
@@ -2439,7 +2443,7 @@ digestive:{n:'Chronic constipation & IBS',full:true,
   targets:[['Fibre','25–30 g a day, increased by about 5 g a week to avoid gas'],['Fluid','1.5–2 litres a day, mostly water and herbal tea'],['Kiwifruit','Two a day helped constipation in trials'],['Prunes','Several a day help many people (about 50 g); stop if you have diarrhoea or IBS-D'],['Physical activity','20–30 minutes of walking most days'],['Toilet routine','Sit for about 10 minutes after breakfast; a footstool helps posture'],['Low-FODMAP trial','Strict phase 2–6 weeks, then reintroduce; use a dietitian']],
   steps:['Step 1: add soluble fibre first (oats, psyllium husk, chia, ground flaxseed, kiwi, oranges), with a full glass of water each time.','Step 2: add insoluble fibre (whole grains, vegetables) slowly. Wheat bran can worsen IBS bloating.','Step 3: add movement and a morning routine; coffee or a warm drink can trigger the gastrocolic reflex.','Step 4: if IBS-type bloating persists, try a time-limited low-FODMAP diet with a dietitian, then reintroduce foods one group at a time.','Step 5: peppermint oil capsules and cognitive behavioural therapy have evidence in IBS; a doctor can advise.'],
   cmpT:'How this compares with the practitioners',
-  cmp:'<b>Dr. Bernard Jensen</b>, <b>Arnold Ehret</b> and <b>Dr. Robert Morse</b> taught that colon cleansing, fasting and enemas are essential. <b>Dr. Sebi</b> used laxative herbs such as cascara sagrada and yellow dock, and <b>Max Gerson</b> used coffee enemas. Modern practice finds no need to “cleanse”; stimulant laxatives and repeated enemas can cause dependence, electrolyte disturbance and, with coffee enemas, deaths have been reported. The shared principle that gut health comes first, with plenty of plant fibre, is sound.'},
+  cmp:'<b>Dr. Bernard Jensen</b>, <b>Arnold Ehret</b> and <b>Dr. Robert Morse</b> taught that colon cleansing, fasting and enemas are essential. <b>Sebi</b> used laxative herbs such as cascara sagrada and yellow dock, and <b>Max Gerson</b> used coffee enemas. Modern practice finds no need to “cleanse”; stimulant laxatives and repeated enemas can cause dependence, electrolyte disturbance and, with coffee enemas, deaths have been reported. The shared principle that gut health comes first, with plenty of plant fibre, is sound.'},
  mx:{pri:[
   {h:'Gel-forming and soluble fibre',why:'Soften stool and add bulk; the best evidence in constipation.',items:[['Oats and oat bran'],['Psyllium husk',['dm'],'Take medicines about 2 hours apart; can lower sugar'],['Chia and ground flaxseed'],['Kiwifruit and oranges']]},
   {h:'Natural osmotic foods',why:'Sugar alcohols and fermentable fibre draw water into the bowel.',items:[['Prunes',['kid'],'High in potassium; limit in advanced kidney disease'],['Plums and pears (only if you do not have IBS; they are high in FODMAPs)'],['Ripe bananas, if stools are hard']]},
@@ -2450,7 +2454,7 @@ digestive:{n:'Chronic constipation & IBS',full:true,
   {h:'Constipating habits',why:'Slow the bowel or dry the stool.',items:[['Low-fibre, ultra-processed diets'],['Too little water'],['Ignoring the urge to go']]}],
  cau:[
   {h:'Laxative herbs, cleanses and supplements',why:'Common in “colon cleanse” programmes.',items:[['Senna, cascara sagrada, aloe latex, buckthorn',['bp'],'Long use lowers potassium and can disturb the heart rhythm, especially with diuretics or digoxin'],['Magnesium laxatives and phosphate enemas',['kid'],'Can build up to dangerous levels in kidney disease'],['Coffee enemas',[],'Linked with infections, electrolyte disturbance and deaths'],['Prolonged fasting or colon cleanse kits',['dm'],'Low sugar and dehydration with diabetes medicines'],['Wheat bran in IBS',[],'Often worsens bloating']]}],
- overlap:'Overlaps with Dr. Sebi and Barbara O’Neill: okra, courgette and squash, nopales, leafy greens, chia, flaxseed, whole grains such as oats and spelt.',
+ overlap:'Overlaps with Sebi and Barbara O’Neill: okra, courgette and squash, nopales, leafy greens, chia, flaxseed, whole grains such as oats and spelt.',
  differ:'Differs: Sebi’s laxative herbs and Gerson’s coffee enemas are not recommended; the evidence supports fibre, fluid and movement, and low-FODMAP diets for IBS.'},
  plan:{slots:[['Morning','🌅','On waking: a glass of warm water. Breakfast: 2 kiwifruit, then ½ cup oats cooked in water or lactose-free milk with 1 tablespoon ground flaxseed. Coffee or tea if you like. Sit on the toilet for about 10 minutes afterwards.'],['Midday','☀️','Bowl of ¾ cup cooked quinoa or brown rice, roasted carrot and courgette, a handful of spinach, 100 g chicken or firm tofu, 1 tablespoon olive oil.'],['Snack','🍐','¾ cup plain yoghurt or kefir with 4–5 prunes (leave out the prunes if you have IBS with diarrhoea or high-FODMAP sensitivity).'],['Evening','🌙','Baked fish or small portion of canned lentils (about ¼ cup) in vegetable soup with carrots, courgette and herbs. Ginger or peppermint tea. A 20–30 minute walk.'],['Hydration','💧','6–8 glasses of water or herbal tea through the day, spread evenly.']],
   notes:['Increase fibre gradually over 2–3 weeks.','Change one thing at a time so you know what works.','Take fibre supplements and medicines about two hours apart.'],
@@ -2461,7 +2465,7 @@ liver:{n:'Fatty liver & metabolic syndrome',full:true,
   targets:[['Weight loss','5% reduces liver fat; 7–10% helps inflammation; aim for about 0.5 kg a week'],['Exercise','150–300 minutes of moderate activity a week plus 2 strength sessions'],['Vegetables','5+ servings a day'],['Fibre','About 30 g a day from whole grains, beans, vegetables'],['Oily fish','2 servings a week'],['Olive oil','As the main added fat'],['Sugar-sweetened drinks and juice','None'],['Alcohol','None or minimal'],['Coffee','2–3 cups a day (black) is linked with lower risk; observational evidence']],
   steps:['Cut sugary drinks and fruit juice first; fructose goes to the liver and turns into fat.','Replace refined carbohydrate and processed meat with beans, whole grains, fish and vegetables.','Lose weight gradually: very rapid weight loss or prolonged fasting can worsen liver inflammation.','Move daily; exercise reduces liver fat even without weight loss.','Repeat liver tests and fibrosis assessment with your doctor.'],
   cmpT:'How this compares with the practitioners',
-  cmp:'<b>Dr. Bernard Jensen</b>, <b>Max Gerson</b> and <b>Dr. Robert Morse</b> prescribed liver flushes, castor oil packs, juice fasts and coffee enemas to “detoxify” the liver. These are not supported; liver flushes can provoke gallstone pain and juice fasts add sugar. Some herbs promoted for the liver, including <b>Dr. Sebi</b>’s chaparral, have caused liver failure. The helpful common ground is eating whole plant foods and cutting processed food and alcohol.'},
+  cmp:'<b>Dr. Bernard Jensen</b>, <b>Max Gerson</b> and <b>Dr. Robert Morse</b> prescribed liver flushes, castor oil packs, juice fasts and coffee enemas to “detoxify” the liver. These are not supported; liver flushes can provoke gallstone pain and juice fasts add sugar. Some herbs promoted for the liver, including <b>Sebi</b>’s chaparral, have caused liver failure. The helpful common ground is eating whole plant foods and cutting processed food and alcohol.'},
  mx:{pri:[
   {h:'Monounsaturated and omega-3 fats',why:'Replace saturated fat and improve liver fat and cholesterol.',items:[['Extra-virgin olive oil'],['Salmon, sardines, mackerel'],['Walnuts, almonds'],['Avocado']]},
   {h:'Fibre-rich plant foods',why:'Slow absorption, improve insulin sensitivity and satiety.',items:[['Beans, lentils, chickpeas'],['Oats, barley, brown rice'],['Broccoli, kale, rocket',['kid'],'Leafy greens are high in potassium in advanced kidney disease']]},
@@ -2472,7 +2476,7 @@ liver:{n:'Fatty liver & metabolic syndrome',full:true,
   {h:'Saturated and processed fats',why:'Worsen liver fat and cardiovascular risk.',items:[['Processed and red meat'],['Fried food, fast food'],['Excess alcohol']]}],
  cau:[
   {h:'Herbs and regimens that can injure the liver',why:'Several popular products have caused liver failure.',items:[['Chaparral (internal use)',[],'Documented liver failure'],['Green tea extract capsules, kava, comfrey',[],'Reported liver injury'],['High-dose concentrated turmeric extracts',[],'Rare liver injury; also high in oxalate and a risk with anticoagulants'],['“Liver cleanse” kits and liver flushes',[],'Unproven; can provoke gallstone pain'],['Fasting and very-low-carbohydrate diets',['dm'],'Low sugar with insulin or sulfonylureas'],['High-protein crash diets',['kid'],'Strain the kidneys'],['Grapefruit with certain statins and calcium-channel blockers',['bp'],'Raises drug levels'],['Liquorice',['bp'],'Raises blood pressure']]}],
- overlap:'Overlaps with Dr. Sebi and Barbara O’Neill: leafy greens, avocado, olive oil, nuts and seeds, whole grains, cutting sugar and processed food.',
+ overlap:'Overlaps with Sebi and Barbara O’Neill: leafy greens, avocado, olive oil, nuts and seeds, whole grains, cutting sugar and processed food.',
  differ:'Differs: liver “detoxes”, chaparral and juice fasts are not supported; evidence favours steady weight loss, exercise and a Mediterranean pattern.'},
  plan:{slots:[['Morning','🌅','Two-egg omelette with spinach and tomato cooked in 1 teaspoon olive oil, 1 slice wholegrain toast; or oats with berries. Black coffee or tea.'],['Midday','☀️','Mediterranean bowl: ½ cup cooked chickpeas or lentils, 2 cups mixed salad with cucumber and tomato, a few olives, 1 tablespoon olive oil, 1 small wholegrain pitta. One piece of fruit.'],['Snack','🥜','30 g unsalted nuts, or a small pot of plain yoghurt.'],['Evening','🌙','140 g baked or grilled fish (or tofu), 1½ cups roasted broccoli, courgette and peppers, ½ cup cooked brown rice or bulgur.'],['Hydration','💧','About 2 litres of water; no soft drinks or juice; no alcohol.']],
   notes:['Plate method: half vegetables, a quarter protein, a quarter whole grain.','Aim to lose about 0.5 kg a week; faster is not better for the liver.','Walk 30 minutes most days and add two strength sessions a week.'],
@@ -2484,7 +2488,7 @@ arthritis:{n:'Autoimmune & inflammatory joint pain',full:true,
   targets:[['Oily fish','2–3 servings a week (about 140 g each)'],['Vegetables and fruit','5–7 servings a day'],['Whole grains and legumes','Daily; fibre 25–30 g'],['Olive oil','As the main added fat'],['Calcium','About 1,000–1,200 mg a day from food and supplements if on steroids'],['Vitamin D','Ask your doctor to check; supplements are common in winter'],['Sodium','Under 2,300 mg a day, lower while on steroids'],['Alcohol','Minimal; none with methotrexate unless your team says otherwise']],
   steps:['Build meals around vegetables, legumes, fish and olive oil, and cut ultra-processed food and sugary drinks.','Aim for a healthy weight; each kilo lost takes about four kilos of load off the knees.','Eat calcium-rich foods and get vitamin D checked if on long-term steroids.','For gout: limit alcohol (especially beer), sugary drinks, organ meats and shellfish; cherries and low-fat dairy may help.','Try one change at a time and track your symptoms before making further changes.'],
   cmpT:'How this compares with the practitioners',
-  cmp:'<b>Max Gerson</b>, <b>Dr. Sebi</b> and <b>Dr. Robert Morse</b> claimed their diets and herbs reverse arthritis by clearing mucus, acid or lymph congestion. <b>Arnold Ehret</b> used fasting, which can reduce symptoms temporarily but they return. <b>Barbara O’Neill</b> advises a plant diet, hydration and home remedies such as warm compresses and charcoal poultices. Plant-rich eating and warm compresses can ease symptoms, but they do not stop joint erosion, and stopping disease-modifying drugs for a natural regimen risks permanent damage. The “nightshades worsen arthritis” idea has no good evidence.'},
+  cmp:'<b>Max Gerson</b>, <b>Sebi</b> and <b>Dr. Robert Morse</b> claimed their diets and herbs reverse arthritis by clearing mucus, acid or lymph congestion. <b>Arnold Ehret</b> used fasting, which can reduce symptoms temporarily but they return. <b>Barbara O’Neill</b> advises a plant diet, hydration and home remedies such as warm compresses and charcoal poultices. Plant-rich eating and warm compresses can ease symptoms, but they do not stop joint erosion, and stopping disease-modifying drugs for a natural regimen risks permanent damage. The “nightshades worsen arthritis” idea has no good evidence.'},
  mx:{pri:[
   {h:'Omega-3 fats',why:'May modestly reduce joint tenderness and the need for anti-inflammatory tablets.',items:[['Salmon, sardines, mackerel, trout'],['Walnuts'],['Ground flaxseed and chia']]},
   {h:'Polyphenol-rich foods and spices',why:'Antioxidant and anti-inflammatory plant compounds; modest clinical effect.',items:[['Berries and tart cherries (also helpful in gout)'],['Leafy greens (kale, rocket)',['kid'],'High in potassium and oxalate in advanced kidney disease'],['Olive oil'],['Ginger and turmeric as culinary spices']]},
@@ -2495,7 +2499,7 @@ arthritis:{n:'Autoimmune & inflammatory joint pain',full:true,
   {h:'Gout and bone triggers',why:'Raise uric acid or drain calcium.',items:[['Beer and spirits'],['Organ meats, shellfish and fructose drinks'],['Excess salt and caffeine on steroids',['bp'],'Steroids already cause fluid retention and raise pressure']]}],
  cau:[
   {h:'Supplements, herbs and drug clashes',why:'Common in “arthritis cures”.',items:[['Turmeric / curcumin supplements',['kid'],'High oxalate (stone risk) and may add to blood thinners'],['Echinacea and immune-stimulating herbs',[],'Can counteract immunosuppressants and biologics'],['St John’s wort',[],'Lowers levels of many medicines, including ciclosporin'],['Grapefruit with ciclosporin or tacrolimus',['bp','kid'],'Raises levels and kidney toxicity'],['Willow bark and high-dose NSAIDs',['bp','kid'],'Raise blood pressure and can harm the kidneys'],['Prolonged fasting or juice cleanses',['dm'],'Stress and low sugar when on steroids or diabetes medicines'],['Sarsaparilla, burdock and diuretic herbs',['bp'],'Can add to diuretic effects and upset potassium']]}],
- overlap:'Overlaps with Dr. Sebi and Barbara O’Neill: leafy greens, berries, nuts and seeds, olive oil, ginger, and avoiding processed food.',
+ overlap:'Overlaps with Sebi and Barbara O’Neill: leafy greens, berries, nuts and seeds, olive oil, ginger, and avoiding processed food.',
  differ:'Differs: Sebi and Gerson’s claims of reversal, fasting phases and herbal diuretics are not supported; fish, low-fat dairy and legumes are encouraged by the evidence.'},
  plan:{slots:[['Morning','🌅','Oat porridge made with fortified milk, topped with blueberries, 1 tablespoon ground flaxseed or chia and about 6 walnut halves. Green tea.'],['Midday','☀️','Sardine and white bean salad: 1 tin sardines in olive oil (or ½ cup beans), rocket or leaves, lemon and olive oil, with 1–2 slices wholegrain bread.'],['Snack','🍒','Plain yoghurt with tart cherries or an orange.'],['Evening','🌙','140 g baked salmon (or tofu), cauliflower and vegetables roasted with a pinch of turmeric and black pepper, ½ cup cooked quinoa, steamed greens.'],['Hydration','💧','About 2 litres of water; ginger tea if you like. Limit alcohol.']],
   notes:['Take methotrexate, steroids and other medicines exactly as prescribed, with food if instructed.','If taking methotrexate, your team may prescribe folic acid; do not self-adjust.','Warm baths or compresses ease stiffness; gentle movement keeps joints supple.'],
@@ -2537,7 +2541,7 @@ function panels(c){
     <h4 class="font-bold mt-4 mb-1">How to apply it</h4><ol class="list-decimal pl-5 space-y-1 text-sm">${d.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
     <div class="mt-4 p-3 rounded-xl bg-alabaster-200/70 border border-champagne-300/60 text-sm"><b>${d.cmpT}</b><p class="mt-1">${d.cmp}</p></div>`;
   const mx=`${medBox}<div class="grid xl:grid-cols-3 gap-3">${mxCol('Prioritize','bg-sage-50 border-sage-200 text-sage-800',m.pri)}${mxCol('Limit','bg-[#fbf3df] border-champagne-300 text-[#755320]',m.lim)}${mxCol('Caution','bg-[#a33e30]/5 border-[#a33e30]/25 text-[#7a261b]',m.cau)}</div>
-    <div class="mt-3 grid md:grid-cols-2 gap-3 text-sm"><div class="p-3 rounded-xl bg-sage-50 border border-sage-100"><b class="text-sage-800">Overlap with Dr. Sebi / O’Neill</b><p class="mt-1">${m.overlap.replace(/^Overlaps with Dr\. Sebi and Barbara O’Neill:\s*/,'')}</p></div><div class="p-3 rounded-xl bg-alabaster-200/70 border border-black/5"><b>Where they differ</b><p class="mt-1">${m.differ.replace(/^Differs:\s*/,'')}</p></div></div>`;
+    <div class="mt-3 grid md:grid-cols-2 gap-3 text-sm"><div class="p-3 rounded-xl bg-sage-50 border border-sage-100"><b class="text-sage-800">Overlap with Sebi / O’Neill</b><p class="mt-1">${m.overlap.replace(/^Overlaps with Dr\. Sebi and Barbara O’Neill:\s*/,'')}</p></div><div class="p-3 rounded-xl bg-alabaster-200/70 border border-black/5"><b>Where they differ</b><p class="mt-1">${m.differ.replace(/^Differs:\s*/,'')}</p></div></div>`;
   const plan=`${medBox}<div class="grid md:grid-cols-2 gap-3">${p.slots.map(([t,i,x])=>`<div class="rounded-2xl p-4 border border-black/5 bg-white/70"><div class="flex items-center gap-2 font-bold text-obsidian-900"><span class="text-xl">${i}</span>${t}</div><p class="text-sm mt-1.5 text-stone-700">${x}</p></div>`).join('')}</div>
     <h4 class="font-bold mt-4 mb-1">Practical notes</h4><ul class="list-disc pl-5 space-y-1 text-sm">${p.notes.map(s=>`<li>${s}</li>`).join('')}</ul>
     <div class="mt-3 p-3 rounded-xl bg-[#a33e30]/10 border border-[#a33e30]/20 text-sm text-[#7a261b]"><b>Clinical note:</b> ${p.clin}</div>
@@ -2781,7 +2785,7 @@ const CHARTS={
   pri:['Non-starchy vegetables and leafy greens','Legumes: lentils, chickpeas, beans','Oats, barley and intact whole grains','Oily fish, olive oil, nuts and seeds','Berries and other whole fruit','Plain yoghurt, eggs and tofu'],
   mod:['Starchy vegetables and wholegrain bread or rice (about a quarter of the plate)','Fruit (2–3 whole pieces a day)','Cheese and red meat (small, occasional)','Honey or dates (small, occasional)'],
   avoid:['Sugary drinks and fruit juice, including green juices','Large portions of white bread, white rice, pastries and sweets','Processed meats','Deep-fried and ultra-processed foods','Alcohol in excess'],
-  overlap:'Overlaps with Dr. Sebi and Barbara O’Neill: leafy greens, nopales, okra, courgette, nuts, seeds, olive oil, avocado and whole grains such as spelt and teff. Differs: the evidence supports legumes, fish and yoghurt, which Sebi’s list excludes, and discourages concentrated sugars such as dates and agave.'},
+  overlap:'Overlaps with Sebi and Barbara O’Neill: leafy greens, nopales, okra, courgette, nuts, seeds, olive oil, avocado and whole grains such as spelt and teff. Differs: the evidence supports legumes, fish and yoghurt, which Sebi’s list excludes, and discourages concentrated sugars such as dates and agave.'},
  dash:{title:'DASH pattern (low sodium, rich in potassium, magnesium and calcium)',
   days:[
    ['Oats with sliced banana, almonds and low-fat milk or fortified soy milk','Lentil and spinach salad with beetroot, tomato, olive oil and lemon; 1 slice low-sodium wholegrain bread','Baked salmon with a baked sweet potato and steamed broccoli, seasoned with garlic, lemon and herbs','¾ cup plain unsalted yoghurt with berries'],
@@ -2795,7 +2799,7 @@ const CHARTS={
   pri:['Fruit and vegetables (4–5 servings each a day)','Beans, lentils, and unsalted nuts and seeds','Whole grains','Low-fat dairy or fortified unsweetened plant milk','Fish and skinless poultry','Herbs, garlic, lemon and spices instead of salt'],
   mod:['Lean red meat (occasional)','Bread and cheese (check sodium on labels)','Sweet treats (five or fewer a week)','Coffee (moderate)'],
   avoid:['Added salt, stock cubes and soy sauce','Processed and cured meats, canned soups and takeaway food','Pickles and salted snacks','Liquorice','Sugary drinks','Alcohol in excess'],
-  overlap:'Overlaps with Dr. Sebi and Barbara O’Neill: vegetables, fruit, nuts, seeds and cutting processed food. Differs: DASH includes low-fat dairy and fish; Gerson bans salt completely and relies on large potassium-rich juices, which DASH does not require and which are unsafe with some medicines or kidney disease.'},
+  overlap:'Overlaps with Sebi and Barbara O’Neill: vegetables, fruit, nuts, seeds and cutting processed food. Differs: DASH includes low-fat dairy and fish; Gerson bans salt completely and relies on large potassium-rich juices, which DASH does not require and which are unsafe with some medicines or kidney disease.'},
  gut:{title:'Gut-gentle pattern: soluble fibre with low-FODMAP-aware swaps',
   days:[
    ['Oats made with water or lactose-free milk, 1 tablespoon ground flaxseed and blueberries or strawberries','Rice bowl with grilled chicken or firm tofu, carrot, courgette and spinach, with olive oil','Baked white fish with boiled potatoes and green beans, seasoned with herbs and lemon','Two kiwifruit'],
@@ -2809,7 +2813,7 @@ const CHARTS={
   pri:['Soluble fibre: oats, chia, ground flaxseed, kiwifruit and oranges','Cooked, lower-FODMAP vegetables: carrot, courgette, spinach, pumpkin','Fish, eggs, poultry and firm tofu','Rice, quinoa, potatoes and sourdough or gluten-free bread','Lactose-free dairy, or yoghurt and kefir if tolerated','Ginger tea and water'],
   mod:['Legumes in small, rinsed canned portions','Wholegrain wheat (test tolerance)','Coffee and spicy food (trigger-based)','Nuts (walnuts and macadamias suit most people)'],
   avoid:['Large amounts of onion, garlic, apple, mango and honey when IBS is a trigger','Sorbitol-sweetened foods','Alcohol, fizzy drinks and very fatty meals','Large late meals if you have reflux','Stimulant laxatives and colon cleanses'],
-  overlap:'Overlaps with Dr. Sebi, Barbara O’Neill and Dr. Bernard Jensen: whole plant food, courgette and squash, leafy greens, chia and flaxseed. Differs: laxative herbs, enemas and long fasts are not supported; fibre, fluids and movement are.'},
+  overlap:'Overlaps with Sebi, Barbara O’Neill and Dr. Bernard Jensen: whole plant food, courgette and squash, leafy greens, chia and flaxseed. Differs: laxative herbs, enemas and long fasts are not supported; fibre, fluids and movement are.'},
  anti:{title:'Anti-inflammatory plant-forward pattern',
   days:[
    ['Oat porridge with blueberries, ground flaxseed and walnuts','Sardine or chickpea and white bean salad with rocket, lemon and olive oil; wholegrain bread','Baked salmon, roasted cauliflower with turmeric and black pepper, quinoa and steamed greens','Plain yoghurt with tart cherries'],
@@ -2823,7 +2827,7 @@ const CHARTS={
   pri:['Oily fish two to three times a week','Colourful vegetables and berries','Extra-virgin olive oil','Legumes and whole grains','Nuts and seeds','Culinary spices: ginger, turmeric, cinnamon'],
   mod:['Dairy or fortified alternatives (for calcium)','Eggs and poultry','Coffee and tea','Red meat (small portions)'],
   avoid:['Ultra-processed foods and sugary drinks','Processed meats','Alcohol in excess','Fried fast food','Eliminating whole food groups without a clear reason'],
-  overlap:'Overlaps with Dr. Sebi and Barbara O’Neill: leafy greens, berries, nuts, seeds, olive oil, avocado, ginger and avoiding processed food. Differs: fish, legumes and low-fat dairy are supported by evidence; long fasts and herbal “cleanses” are not.'},
+  overlap:'Overlaps with Sebi and Barbara O’Neill: leafy greens, berries, nuts, seeds, olive oil, avocado, ginger and avoiding processed food. Differs: fish, legumes and low-fat dairy are supported by evidence; long fasts and herbal “cleanses” are not.'},
  renal:{title:'Kidney-protective, potassium-aware, stone- and gout-aware pattern',
   days:[
    ['Porridge oats with blueberries, 1 tablespoon ground flaxseed and low-fat milk','Cucumber, cabbage and carrot salad with 80–100 g grilled chicken and olive oil; white or sourdough bread','Baked white fish with rice, steamed cauliflower and green beans','One apple'],
@@ -2837,7 +2841,7 @@ const CHARTS={
   pri:['Lower-potassium, lower-oxalate vegetables: cabbage, cauliflower, cucumber, peppers, carrots','Lower-potassium fruit: apples, berries, grapes, pineapple','Moderate portions (about 80–120 g) of fish, eggs, poultry or tofu','White or sourdough bread, rice and pasta when potassium or phosphate need limiting','Water and lemon drinks'],
   mod:['Dairy (calcium with meals binds oxalate)','Whole grains and nuts (higher phosphate and oxalate: individualise)','Legumes','Red meat (small and infrequent)'],
   avoid:['Potassium-chloride salt substitutes','Large servings of spinach, rhubarb, beetroot and almonds if you form oxalate stones','Beer, organ meats, shellfish and sugary drinks (gout and uric acid)','NSAIDs and unregulated herbal products','High-protein powders and crash diets'],
-  overlap:'Overlaps with Dr. Sebi and Barbara O’Neill: vegetables and water. Differs strongly: green juices and Gerson-style potassium juices can overload potassium and oxalate and are unsafe with reduced kidney function.'}
+  overlap:'Overlaps with Sebi and Barbara O’Neill: vegetables and water. Differs strongly: green juices and Gerson-style potassium juices can overload potassium and oxalate and are unsafe with reduced kidney function.'}
 };
 /* ===== RECIPE LIBRARY: per serving, approximate. P:[non-veg,veg] protein swap; V:[dk,dp,df] veg macro change; wv veg benefit ===== */
 const RCP={
@@ -3170,7 +3174,7 @@ function generate(inp){
    stab:{n:'Month 1: Stabilisation & Foundations',w:'Weeks 1–4',goals:['Share this plan with your clinician and complete the safety review','Establish the daily habits: meals, hydration, movement, sleep rhythm and check-in','Take baseline readings and book baseline labs'],acts:['Nutrition: the 7-day chart; remove the “avoid” foods','Movement: stage A routine','Circadian: morning light, caffeine cut-off, evening wind-down','Monitoring: weight, blood pressure and symptom logs'],chk:'Week 4: review adherence and symptoms with your clinician.',
     trad:'Traditional systems (Jensen, Ehret, Morse) began with gentle “drainage”: fibre, fluids, rest and removing processed food to unload the elimination organs.',mod:'Fibre, fluids, regular sleep and removing ultra-processed food improve bowel function, glucose and blood pressure within weeks; there is no measurable toxin “drainage” beyond this.'},
    cond:{n:hz===3?'Months 2–3: Metabolic & Habit Remodeling':'Months 2–3: Metabolic Conditioning',w:'Weeks 5–12',goals:['Reach the stage B movement targets','Follow the chart on at least 80% of days','Repeat the key labs and readings at about week 12'],acts:['Nutrition: rotate the chart and cook new meals within the same pattern','Movement: stage B progression','Herbs: only cleared items, one at a time, with your clinician aware','Monitoring: repeat labs at about week 12'],chk:'Week 12: repeat key labs and a clinician review; ask whether medicines can be adjusted as markers improve.',
-    trad:'Dr. Sebi, Gerson and Ehret stressed months of sustained discipline to “rebuild” tissue.',mod:'Metabolic and inflammatory markers shift over 8–12 weeks of consistent change; HbA1c reflects about three months of glucose.'},
+    trad:'Sebi, Gerson and Ehret stressed months of sustained discipline to “rebuild” tissue.',mod:'Metabolic and inflammatory markers shift over 8–12 weeks of consistent change; HbA1c reflects about three months of glucose.'},
    sust:{n:'Months 4–6: Deep Consolidation & Long-Term Sustainability',w:'Weeks 13–26',goals:['Lock in habits and plan for lapses (travel, illness, holidays)','Progress movement to stage C','Set a maintenance routine and an annual screening schedule'],acts:['Nutrition: choose 3–4 favourite meals per slot and keep the “avoid” list','Movement: stage C targets with a recovery week monthly','Monitoring: labs at about week 26 and then per your clinician','Review: decide on a maintenance plan'],chk:'Week 26: full clinician review; decide the maintenance plan and next screening dates.',
     trad:'Long-term traditional programmes moved from intensive phases to a lifelong “way of eating”.',mod:'Weight maintenance and metabolic benefit depend on sustaining the habits: relapse is common after programmes end, so structure and follow-up matter.'}
   };
@@ -3560,7 +3564,8 @@ let wlAns=wlGet('nha:wl:ans',{}), wlLv=wlValid(wlAns)?wlAns.mobility:'all', wlAr
 /* Shared plan links keep answers after the #, so they are not sent to the web server. A ?query form is also read. */
 function wlFromURL(){
   const h=location.hash, q=new URLSearchParams(h.startsWith('#wellness?')?h.slice(h.indexOf('?')+1):location.search);
-  const lg=['en','hi'].includes(q.get('lang'))?q.get('lang'):'';if(lg){wlLang=lg;wlSet('nha:wl:lang',lg)}
+  const lg=['en','hi'].includes(q.get('lang'))?q.get('lang'):'';if(lg){wlLang=lg;wlSet('nha:wl:lang',lg);if(window.I18N&&I18N.lang!==lg)setTimeout(()=>I18N.setLang(lg),0)}
+  else if(window.I18N){wlLang=I18N.lang==='hi'?'hi':'en';wlSet('nha:wl:lang',wlLang)}
   const got={};WL_Q.forEach(([k])=>{if(wlOk(k,q.get(k)))got[k]=q.get(k)});
   if(!Object.keys(got).length)return !!lg;
   if(Object.keys(got).length)wlAns=Object.keys(got).length===WL_Q.length?got:{...(wlValid(wlAns)?wlAns:{}),...got};
@@ -4190,5 +4195,6 @@ onLang();
 <script src="guide.js"></script>
 <script src="mealplan.js"></script>
 <script src="reversal.js"></script>
+<script src="/mobile.js"></script>
 </body>
 </html>
