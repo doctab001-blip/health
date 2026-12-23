@@ -24,12 +24,17 @@ function target(S){
 }
 
 /* ---- building one day ---- */
-const parse=str=>str.split(', ').map(x=>{const [k,q]=x.split(' ');return {k,f:F[k],base:+q,q:+q}});
+/* Nut or seed allergy: these foods are removed or replaced, and dishes named after them are not offered. */
+const nutOn=()=>!!(window.Safe&&Safe.has('nut'));
+const NUTSWAP={nuts:'',pine:'',chia:'',flax:'',psy:'',satay:'chutney',pesto:'oil',amilk:'milk',coco:'',afroti:'roti'};
+const NUTNAME=/nut|almond|walnut|pistachio|cashew|peanut|pesto|satay|chia|flax|sesame|seed/i;
+const food=k=>nutOn()&&k==='oil'?{...F.oil,n:WL_S.oilNut[0]}:F[k];
+const parse=str=>str.split(', ').map(x=>{let [k,q]=x.split(' ');if(nutOn()&&k in NUTSWAP){k=NUTSWAP[k];if(k==='roti')q=1}return k?{k,f:food(k),base:+q,q:+q}:null}).filter(Boolean);
 const tot=(items,i)=>items.reduce((a,x)=>a+x.f.v[i]*x.q,0);
 const all=meals=>meals.reduce((a,m)=>a.concat(m.items),[]);
 const dayTot=(meals,i)=>tot(all(meals),i);
 const snap=(q,step)=>Math.round(q/step)*step;
-function add(meal,k,q,max){let x=meal.items.find(y=>y.k===k);if(!x){x={k,f:F[k],base:q,q:0};meal.items.push(x)}if(x.q+F[k].step>max+1e-9)return false;x.q+=F[k].step;return true}
+function add(meal,k,q,max){if(nutOn()&&k in NUTSWAP)return false;let x=meal.items.find(y=>y.k===k);if(!x){x={k,f:food(k),base:q,q:0};meal.items.push(x)}if(x.q+F[k].step>max+1e-9)return false;x.q+=F[k].step;return true}
 
 function buildDay(dishes,T){
   const c=T.track==='c',maxNet=c?107:61,floorFib=c?36:31,capMeal=34.4;
@@ -142,7 +147,7 @@ function buildDay(dishes,T){
 function pools(m){
   const c=m.cui,d=m.diet,p=[M.b[c][d],M.l[c][d],M.snack[c],M.d[c][d]];
   if(m.track==='b'){p[0]=M.shake;p[3]=M.soup[c][d]}
-  return p;
+  return nutOn()?p.map(list=>list.filter(x=>!NUTNAME.test(x[1]))):p;
 }
 const key=(m,day,slot)=>[m.track,m.cui,m.diet,day,slot].join('-');
 function dayPlan(S,T,day){
@@ -165,11 +170,11 @@ view(S,h,el){
     ${P[j].length>1?`<button type="button" class="rv-swap no-print" data-rvswap="${i}:${j}">🔁 <span>${h(M.swap)}</span></button>`:''}
     ${j===1||j===3?el('p',M.move,'rv-move-tip'):''}</article>`;
   return alarm+(m.track==='b'?el('p',M.phase,'rv-phase'):'')+`<div class="rv-kcal"><div>${el('span',M.rec)}<b dir="ltr">${T.kcal}</b></div><div>${el('span',M.use)}<b dir="ltr">${T.use}</b></div></div>
-  <div class="rv-figs rv-taste no-print">${M.photos[m.cui].map(window.MealPlan.pic).join('')}</div>
+  <div class="rv-figs rv-taste no-print">${M.photos[m.cui].filter(k=>!(nutOn()&&NUTNAME.test((R.img[k]||[])[1]||''))).map(window.MealPlan.pic).join('')}</div>
   <div class="rv-segs rv-days no-print">${names.map((n,i)=>`<button type="button" class="rv-seg" data-rvday="${i}" aria-pressed="${i===d}">${h(n)}</button>`).join('')}</div>
   ${names.map((n,i)=>{const day=dayPlan(S,T,i);return `<div class="rv-dayplan${i===d?' on':''}"><h3 class="rv-h3">${h(n)}</h3>
     <div class="rv-pills">${M.pills.map((l,k)=>`<div>${el('span',l)}${num(day.v[k])}</div>`).join('')}</div>
     <div class="rv-meals">${day.meals.map((meal,j)=>card(meal,i,j)).join('')}</div></div>`}).join('')}
-  ${el('p',M.note,'rv-small')}`;
+  ${el('p',(nutOn()?WL_S.noteNut[0]:M.note),'rv-small')}`;
 }};
 })();

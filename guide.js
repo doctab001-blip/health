@@ -33,7 +33,7 @@ const PH={
 };
 
 /* ---------- safety filter ---------- */
-const CHECKS={thy:'Thyroid medicine',kid:'Kidney disease',bleed:'Blood thinners',dia:'Diabetes medicine',preg:'Pregnancy',bp:'BP medicines'};
+const CHECKS={thy:'Thyroid medicine',kid:'Kidney disease',bleed:'Blood thinners',dia:'Diabetes medicine',preg:'Pregnancy',bp:'BP medicines',nut:'Nut/seed allergy'};
 
 const SLOTS=['Morning, empty stomach','With breakfast','Mid-morning','With lunch','Evening snack','With dinner','Before bed','Only when needed'];
 
@@ -233,7 +233,28 @@ const PLAN='nha:kitchen',TICK='nha:kitchen:ticks',CHK='nha:kitchen:checks';
 const planIds=()=>{const a=get(PLAN,[]);return Array.isArray(a)?a.filter(id=>ALL[id]):[]};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 
-let sel=new Set((get(CHK,[])||[]).filter(k=>CHECKS[k]));
+/* Thyroid, pregnancy and BP are optional highlights here; the other four come from the shared safety check. */
+const OWN=['thy','preg','bp'],FROM={thin:'bleed',dm:'dia',ckd:'kid',nut:'nut'};
+const own=new Set((get(CHK,[])||[]).filter(k=>OWN.includes(k)));
+let sel=new Set();
+const sync=()=>{sel=new Set([...own,...Object.keys(FROM).filter(k=>window.Safe&&Safe.has(k)).map(k=>FROM[k])])};
+/* Automatic swaps by remedy. Kidney rules win over allergy, then diabetes medicines, then blood thinners. */
+const SWAPS={
+ 'b-ragi':{ckd:'aRice'},'b-til':{ckd:'aAsk',nut:'aProt'},'b-makhana':{ckd:'aSnack',nut:'aProt'},'b-moringa':{ckd:'aVeg'},'b-curd':{ckd:'aSmallPro'},
+ 'j-haldi':{ckd:'aCook',thin:'aCook'},'j-methi':{ckd:'aAsk',nut:'aNoSeed',dm:'aWater',thin:'aWater'},'j-ginger':{ckd:'aCook',thin:'aCook'},'j-walnut':{ckd:'aSnack',nut:'aProt'},
+ 'h-coconut':{ckd:'aDrink'},'h-garlic':{thin:'aCook'},'h-hibiscus':{ckd:'aDrink'},'h-banana':{ckd:'aFruit'},'h-curd':{ckd:'aSmallPro'},
+ 's-methi':{ckd:'aAsk',nut:'aNoSeed',dm:'aWater',thin:'aWater'},'s-dalchini':{ckd:'aCook',dm:'aCook',thin:'aCook'},'s-jamun':{ckd:'aFruit'},'s-millet':{ckd:'aRice'},
+ 'g-ajwain':{ckd:'aAsk',thin:'aCook'},'g-chaas':{ckd:'aDrink'},'g-papaya':{ckd:'aFruit'},'g-moong':{ckd:'aSmallPro'},
+ 'i-amla':{ckd:'aFruit',dm:'aAmla'},'i-greens':{ckd:'aVeg'},'i-almond':{ckd:'aSnack',nut:'aProt'},
+ 'z-milk':{ckd:'aDrink',nut:'aPlainMilk',thin:'aCook'},'z-tulsi':{ckd:'aDrink',thin:'aDrink'},'z-almond':{ckd:'aSnack',nut:'aProt'}};
+function swapOf(r){
+ const t=SWAPS[r.id.replace(/^ps-/,'s-')];if(!t||!window.Safe)return null;
+ const k=['ckd','nut','dm','thin'].find(k=>t[k]&&Safe.has(k));
+ if(!k)return null;
+ const badge=t[k]==='aCook'?'bPinch':{ckd:'bKidney',nut:'bNut',dm:'bSugar',thin:'bBleed'}[k];
+ return {text:WL_S[t[k]][0],badge:WL_S[badge][0]};
+}
+const swapHTML=s=>`<p><span class="inline-block px-3 py-1 rounded-full bg-[#8c2318] text-white text-sm font-bold">${s.badge}</span></p><p class="kg-why"><b>${WL_S.instead[0]}</b> <span>${esc(s.text)}</span></p>`;
 let hide=false,tab='senior',cur=null;
 
 const flags=r=>[...sel].filter(k=>r.w[k]);
@@ -251,10 +272,11 @@ function drawTabs(){
  $('#kgConds').innerHTML=COND.filter(c=>c.tab===tab).map(c=>`<button type="button" class="kg-cond ${cur===c.id?'on':''}" data-kgcond="${c.id}" aria-pressed="${cur===c.id}">${photo(c.ph,'kg-cph')}<span class="kg-ct"><span aria-hidden="true">${c.icon}</span> ${esc(c.n)}</span><span class="kg-cs">${esc(c.pick)}</span></button>`).join('');
 }
 function drawChecks(){
- $('#kgChecks').innerHTML=Object.entries(CHECKS).map(([k,l])=>`<button type="button" class="pill-btn ${sel.has(k)?'on':''}" data-kgchk="${k}" aria-pressed="${sel.has(k)}">${l}</button>`).join('');
+ $('#kgChecks').innerHTML=Object.entries(CHECKS).filter(([k])=>OWN.includes(k)).map(([k,l])=>`<button type="button" class="pill-btn ${sel.has(k)?'on':''}" data-kgchk="${k}" aria-pressed="${sel.has(k)}">${l}</button>`).join('');
 }
 function addBtn(r){
  const ids=planIds();
+ if(swapOf(r)&&!ids.includes(r.id))return '';
  if(ids.includes(r.id))return `<button type="button" class="kg-add added" data-kgremove="${r.id}">✓ In My Plan · tap to remove</button>`;
  if(blocked(r))return `<button type="button" class="kg-add" disabled>Not advised with your selection</button>`;
  const same=ids.map(i=>ALL[i]).find(x=>x.ing===r.ing);
@@ -270,6 +292,14 @@ function safety(r){
  ${rest.length?`<details><summary><span>${mine.length?'Other cautions':'Check first if you have'}</span>: ${rest.map(k=>`<span>${CHECKS[k]}</span>`).join(', ')}</summary><ul>${rest.map(row).join('')}</ul></details>`:''}</div>`;
 }
 function card(r){
+ const s=swapOf(r);
+ if(s)return `<article class="kg-card kg-flag" id="kg-${r.id}">
+ <div class="kg-body">
+  <h3>${esc(r.en)} <span>/ ${esc(r.hi)}</span></h3>
+  ${swapHTML(s)}
+  ${safety(r)}
+  ${addBtn(r)}
+ </div></article>`;
  const f=flags(r);
  return `<article class="kg-card ${f.length?(blocked(r)?'kg-block':'kg-flag'):''}" id="kg-${r.id}">
  ${photo(r.ph,'kg-rph',true)}
@@ -288,7 +318,8 @@ function drawRemedies(){
  const c=COND.find(x=>x.id===cur);
  if(!c){box.innerHTML='<p class="kg-hint">👆 Tap a condition above to see its kitchen remedies.</p>';return}
  const list=hide?c.r.filter(r=>!flags(r).length):c.r,n=c.r.filter(r=>flags(r).length).length;
- box.innerHTML=`<h2 class="kg-title" tabindex="-1" id="kgTitle"><span aria-hidden="true">${c.icon}</span> <span>Step 2: Kitchen protocol for</span> <span>${esc(c.n)}</span></h2>
+ if(!window.Safe||!Safe.ready()){box.innerHTML=`<h2 class="kg-title" tabindex="-1" id="kgTitle"><span aria-hidden="true">${c.icon}</span> <span>${esc(c.n)}</span></h2><p class="kg-doc"><b>🩺 See a doctor:</b> ${esc(c.doctor)} <a class="underline font-semibold" href="#get-help">Get help now</a></p>${window.Safe?Safe.gate():''}`;return}
+ box.innerHTML=`${Safe.gate()}<h2 class="kg-title" tabindex="-1" id="kgTitle"><span aria-hidden="true">${c.icon}</span> <span>Step 2: Kitchen protocol for</span> <span>${esc(c.n)}</span></h2>
  <p class="kg-doc"><b>🩺 See a doctor:</b> ${esc(c.doctor)} <a class="underline font-semibold" href="#get-help">Get help now</a></p>
  <p class="kg-sum" aria-live="polite">${sel.size?`<span>${n} of ${c.r.length} remedies carry a caution for your selection.</span>${hide&&n?' <span>They are hidden.</span>':''}`:'<span>Choose any that apply in the safety check above to highlight your warnings.</span>'} <span>You do not need all of them: start with one or two.</span></p>
  <div class="kg-grid">${list.map(card).join('')||'<p class="kg-hint">Every remedy here carries a caution for your selection. Please speak to your doctor or dietitian.</p>'}</div>`;
@@ -301,13 +332,14 @@ function drawPlan(){
  const bar=$('#kgBar');
  if(bar)bar.innerHTML=ids.length?`<a href="#plan" class="kg-go">📋 My Plan has ${ids.length} kitchen remed${ids.length===1?'y':'ies'} →</a>`:'';
  if(!ids.length){box.innerHTML=`<div class="card p-5 mb-6"><h2 class="text-2xl font-bold text-obsidian-900">My Kitchen Remedies</h2><p class="text-sm text-stone-700 mt-1">Nothing added yet. Pick a condition in the <a class="underline font-semibold" href="#guide">Condition Guide</a> and press “+ Add to My Plan”.</p></div>`;return}
+ if(!window.Safe||!Safe.ready()){box.innerHTML=`<div class="card p-5 mb-6"><h2 class="text-2xl font-bold text-obsidian-900">My Kitchen Remedies</h2>${window.Safe?Safe.gate():''}</div>`;return}
  const groups=SLOTS.map(s=>[s,ids.map(i=>ALL[i]).filter(r=>r.slot===s)]).filter(g=>g[1].length);
  box.innerHTML=`<div class="card p-5 mb-6 kg-planbox"><div class="flex flex-wrap items-center justify-between gap-2"><h2 class="text-2xl font-bold text-obsidian-900">My Kitchen Remedies · today</h2><div class="flex gap-2 no-print"><a class="pill-btn" href="#guide">+ Add more</a><button type="button" class="pill-btn" data-kgprint>🖨 Print</button></div></div>
  <p class="text-xs text-stone-600 mt-1">Saved only in this browser. Ticks reset each day. Show this list to your doctor or pharmacist.</p>
- ${groups.map(([s,rs])=>`<h3 class="kg-slot">${s}</h3><ul>${rs.map(r=>`<li class="kg-item ${blocked(r)?'kg-block':''}"><label><input type="checkbox" data-kgtick="${r.id}" ${done[r.id]?'checked':''}><span><b><span>${esc(r.en)}</span> <span>/ ${esc(r.hi)}</span></b><br><span>${esc(r.amt)}</span><br><span class="kg-for"><span>For</span> <span>${esc(r.c.n)}</span> · <span>${esc(r.dur)}</span></span>${flags(r).map(k=>`<br><span class="kg-warn">⚠ <span>${CHECKS[k]}</span>: <span>${esc(r.w[k][1])}</span></span>`).join('')}</span></label><button type="button" class="pill-btn no-print" data-kgremove="${r.id}" aria-label="Remove">Remove</button></li>`).join('')}</ul>`).join('')}</div>`;
+ ${groups.map(([s,rs])=>`<h3 class="kg-slot">${s}</h3><ul>${rs.map(r=>{const s=swapOf(r);return s?`<li class="kg-item kg-block"><div><b><span>${esc(r.en)}</span> <span>/ ${esc(r.hi)}</span></b>${swapHTML(s)}</div><button type="button" class="pill-btn no-print" data-kgremove="${r.id}" aria-label="Remove">Remove</button></li>`:`<li class="kg-item ${blocked(r)?'kg-block':''}"><label><input type="checkbox" data-kgtick="${r.id}" ${done[r.id]?'checked':''}><span><b><span>${esc(r.en)}</span> <span>/ ${esc(r.hi)}</span></b><br><span>${esc(r.amt)}</span><br><span class="kg-for"><span>For</span> <span>${esc(r.c.n)}</span> · <span>${esc(r.dur)}</span></span>${flags(r).map(k=>`<br><span class="kg-warn">⚠ <span>${CHECKS[k]}</span>: <span>${esc(r.w[k][1])}</span></span>`).join('')}</span></label><button type="button" class="pill-btn no-print" data-kgremove="${r.id}" aria-label="Remove">Remove</button></li>`}).join('')}</ul>`).join('')}</div>`;
 }
 
-function redraw(){drawTabs();drawChecks();drawRemedies();drawPlan()}
+function redraw(){sync();drawTabs();drawChecks();drawRemedies();drawPlan()}
 
 /* Redrawing replaces the buttons, so put keyboard focus back on the one that was used. */
 function keepFocus(q){redraw();const el=q&&document.querySelector(q);if(el)el.focus({preventScroll:true})}
@@ -317,7 +349,7 @@ document.addEventListener('click',e=>{
  if(!b)return;const d=b.dataset;
  if(d.kgtab){tab=d.kgtab;cur=null;keepFocus(`[data-kgtab="${tab}"]`)}
  else if(d.kgcond){cur=d.kgcond;redraw();const h=$('#kgTitle');h.focus({preventScroll:true});h.scrollIntoView({behavior:'smooth',block:'start'})}
- else if(d.kgchk){sel.has(d.kgchk)?sel.delete(d.kgchk):sel.add(d.kgchk);set(CHK,[...sel]);keepFocus(`[data-kgchk="${d.kgchk}"]`)}
+ else if(d.kgchk){own.has(d.kgchk)?own.delete(d.kgchk):own.add(d.kgchk);set(CHK,[...own]);keepFocus(`[data-kgchk="${d.kgchk}"]`)}
  else if(d.kgadd){const r=ALL[d.kgadd],ids=planIds();if(!blocked(r)&&!ids.some(i=>ALL[i].ing===r.ing)){ids.push(r.id);set(PLAN,ids)}keepFocus(`[data-kgremove="${r.id}"]`)}
  else if(d.kgremove){set(PLAN,planIds().filter(i=>i!==d.kgremove));keepFocus(`[data-kgadd="${d.kgremove}"]`)}
  else window.print();
@@ -327,7 +359,8 @@ document.addEventListener('change',e=>{
  if(el.id==='kgHide'){hide=el.checked;drawRemedies()}
  else if(el.dataset&&el.dataset.kgtick){const t=get(TICK,{}),done=t.date===today()?t.done||{}:{};done[el.dataset.kgtick]=el.checked;set(TICK,{date:today(),done})}
 });
-window.addEventListener('hashchange',drawPlan);
+window.addEventListener('hashchange',()=>{sync();drawPlan()});
+document.addEventListener('safety-change',redraw);
 
 /* lets the translation checks reach every string the guide can show */
 window.kgData={COND,CHECKS,SLOTS,TABS};

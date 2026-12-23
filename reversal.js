@@ -35,21 +35,23 @@ function labHTML(){
   const L=R.lab;
   return `<div class="rv-tablewrap"><table class="rv-table"><thead><tr>${L.head.map(x=>el('th',x)).join('')}</tr></thead><tbody>${L.rows.map(r=>`<tr>${r.map((x,i)=>i?`<td dir="ltr">${h(x)}</td>`:el('th',x)).join('')}</tr>`).join('')}</tbody></table></div>${el('p',L.note,'rv-small')}`;
 }
+const modBlocks=m=>`<div class="rv-blocks">${m.b.map(([t,items])=>`<div class="rv-block">${el('h4',t)}<ul>${items.filter(kidneyOK).map(x=>el('li',safeText(x))).join('')}</ul></div>`).join('')}</div>`;
 function modPanel(m,i){
   return `<div class="rv-panel ${i===S.mod?'on':''}" id="rvPanel${i}" role="tabpanel" aria-labelledby="rvTab${i}">
   <div class="rv-ph"><span aria-hidden="true">${m.icon}</span><div><p><span>${h(U.mod)}</span> <span>${i+1}</span></p>${el('h3',m.n)}${el('p',m.s,'rv-sub')}</div></div>
   <div class="rv-figs">${m.img.map(pic).join('')}</div>
   ${m.lab?labHTML():''}
-  <div class="rv-blocks">${m.b.map(([t,items])=>`<div class="rv-block">${el('h4',t)}<ul>${items.map(x=>el('li',x)).join('')}</ul></div>`).join('')}</div>
+  ${m.icon==='🥗'&&window.Safe&&Safe.has('ckd')?renalHTML():modBlocks(m)}
   </div>`;
 }
 function monthsHTML(){
   return R.plan[S.len].map(m=>{
     const items=m.items.concat(S.who==='pre'?m.pre:m.dm);
     return `<article class="rv-month"><header><p><span>${h(R.month)}</span> <span dir="ltr">${m.label.length>1?m.label[0]+'–'+m.label[m.label.length-1]:m.label[0]}</span></p>${el('h4',m.title)}</header>${items.map((x,i)=>{
+      if(!kidneyOK(x))return '';
       /* track-specific line keeps its own tick */
       const id=m.label[0]+'.'+(i<m.items.length?i:S.who);
-      return `<label><input type="checkbox" data-rvtick="${id}" ${S.ticks[id]?'checked':''}>${el('span',x)}</label>`;
+      return `<label><input type="checkbox" data-rvtick="${id}" ${S.ticks[id]?'checked':''}>${el('span',safeText(x))}</label>`;
     }).join('')}</article>`;
   }).join('');
 }
@@ -58,6 +60,22 @@ function progress(){
   root.querySelector('#rvDone').textContent=n+' / '+b.length;
   root.querySelector('#rvBar').style.width=(b.length?100*n/b.length:0)+'%';
 }
+const renalHTML=()=>`<div class="rv-alarm" role="note"><div><p><b>${h(WL_S.renalT[0])}</b></p>${el('p',WL_S.renalD[0])}</div></div>`;
+/* Fixed lines that mention nuts, with nut-free wording. */
+const NUTFREE={
+ 'Fried snacks and biscuits → roasted chana, nuts, sprouts or cucumber.':WL_S.nf1[0],
+ 'Mediterranean-style: vegetables, pulses, whole grains, nuts, fish and olive or mustard oil.':WL_S.nf2[0],
+ 'Snack: a small handful of nuts or roasted chana.':WL_S.nf3[0],
+ 'Nuts: a small handful. Oil: a few teaspoons a day':WL_S.nf4[0],
+ 'Curd with nuts and a small fruit':WL_S.nf5[0],
+ 'Vegetable poha with peanuts, more veg than poha':WL_S.nf6[0],
+ 'Sarson or methi saag with 1 roti':WL_S.nf7[0],
+ 'Leafy greens: palak, methi, sarson':WL_S.nf8[0]};
+/* Kidney disease: lines that give food advice are not shown. */
+const FOODLINE=/\b(dal|chana|nuts?|curd|palak|methi|rajma|sabzi|salad|chilla|khichdi|greens|pulses|sprouts|paneer|protein|roti|rice|vegetables?|fruit|grains?|millets?|food|calorie[s]?|kcal|fasting|meal replacement|shakes?|soups?|eggs?|fish|oil)\b/i;
+const kidneyOK=x=>!(window.Safe&&Safe.has('ckd'))||!FOODLINE.test(x);
+const has=k=>window.Safe&&Safe.has(k);
+const safeText=s=>has('nut')?(NUTFREE[s]||s):s;
 /* shared profile: South Asian BMI limits and a 10–15% remission range, none below BMI 23 or under 18 */
 function profile(){
   const w=+S.wt,ht=+S.ht/100,age=+S.meal.age;
@@ -114,16 +132,17 @@ function workHTML(){
 }
 function foodHTML(){
   const F=R.food;
+  if(has('ckd'))return `<section id="rvFood">${head('rvFood',F.h)}${renalHTML()}</section>`;
   return `<section id="rvFood">${head('rvFood',F.h)}${el('p',F.sub)}
-  <div class="rv-lights">${F.cols.map(([c,k,title,items])=>`<article class="rv-l-${c}">${el('h3',title)}${pic(k)}<ul>${items.map(x=>el('li',x)).join('')}</ul></article>`).join('')}</div>
-  <h3 class="rv-h3">${h(F.hand)}</h3><div class="rv-big rv-hands">${F.hands.map(([i,x])=>`<div><span aria-hidden="true">${i}</span>${el('p',x)}</div>`).join('')}</div>
+  <div class="rv-lights">${F.cols.map(([c,k,title,items])=>`<article class="rv-l-${c}">${el('h3',title)}${pic(k)}<ul>${items.map(x=>el('li',safeText(x))).join('')}</ul></article>`).join('')}</div>
+  <h3 class="rv-h3">${h(F.hand)}</h3><div class="rv-big rv-hands">${F.hands.map(([i,x])=>`<div><span aria-hidden="true">${i}</span>${el('p',safeText(x))}</div>`).join('')}</div>
   <button type="button" class="rv-go no-print" data-rvjump="rvMeal">${h(R.meal.go)}</button>
   </section>`;
 }
 function dayHTML(){
   const D=R.day,F=R.food,week=[D.str,D.walk,D.str,D.hiit,D.str,D.walk,D.easy];
   return `<section id="rvDay">${head('rvDay',D.h)}
-  <ol class="rv-slots">${D.slots.map(([i,n,d])=>`<li><span aria-hidden="true">${i}</span>${el('h4',n)}${el('p',d)}</li>`).join('')}</ol>
+  ${has('ckd')?renalHTML():`<ol class="rv-slots">${D.slots.map(([i,n,d])=>`<li><span aria-hidden="true">${i}</span>${el('h4',n)}${el('p',safeText(d))}</li>`).join('')}</ol>`}
   <h3 class="rv-h3">${h(D.weekT)}</h3><ul class="rv-ex">${week.map((x,i)=>`<li class="${x===D.str?'s':x===D.easy?'e':''}">${el('b',F.week[i][0])}${el('span',x)}</li>`).join('')}</ul>${el('p',D.weekN,'rv-small')}
   </section>`;
 }
@@ -182,7 +201,7 @@ function setUnit(u){
 
 /* ---------- meal planner (engine in mealplan.js) ---------- */
 window.MealPlan.pic=pic;
-const mealOut=()=>(S.stage==='long'&&S.meal.track==='b'?`<p class="rv-alarm" role="alert">⚠️ <span>${h(X.longB)}</span></p>`:'')+window.MealPlan.view(S,h,el);
+const mealOut=()=>(S.stage==='long'&&S.meal.track==='b'?`<p class="rv-alarm" role="alert">⚠️ <span>${h(X.longB)}</span></p>`:'')+(!window.Safe?'':!Safe.ready()?Safe.gate():Safe.gate()+(Safe.has('ckd')?renalHTML():window.MealPlan.view(S,h,el)));
 function mealHTML(){
   const M=R.meal,m=S.meal;if(!m.track)m.track='a';
   const pick=(attr,list,cur)=>`<div class="rv-pick">${list.map(([v,i,l])=>`<button type="button" data-${attr}="${v}" aria-pressed="${v===cur}"><span aria-hidden="true">${i}</span>${el('b',l)}</button>`).join('')}</div>`;
@@ -216,7 +235,7 @@ function draw(){
   ${workHTML()}
   ${howHTML()}
   <section>${el('h2',U.evT,'rv-h2')}<div class="rv-ev">${U.ev.map(([n,d,u])=>`<div><b dir="ltr">${n}</b>${el('p',d)}<a href="${u}" target="_blank" rel="noopener">${h(U.src)}</a></div>`).join('')}</div></section>
-  <section id="rvMods">${el('h2',U.modT,'rv-h2')}
+  <section id="rvMods">${el('h2',U.modT,'rv-h2')}${has('ckd')?renalHTML():''}
     <div class="rv-tabs" role="tablist">${R.mods.map((m,i)=>`<button type="button" role="tab" id="rvTab${i}" aria-controls="rvPanel${i}" aria-selected="${i===S.mod}" class="rv-tab ${i===S.mod?'on':''}" data-rvmod="${i}"><span class="rv-n">${i+1}</span><span aria-hidden="true">${m.icon}</span>${el('span',m.n)}</button>`).join('')}</div>
     ${R.mods.map(modPanel).join('')}
   </section>
@@ -277,7 +296,7 @@ root.addEventListener('change',e=>{if(e.target.id==='rvOk'){S.meal.ok=e.target.c
 
 /* summary of the same profile on the My Plan tab */
 function planItems(){
-  return R.plan[S.len].reduce((all,m)=>all.concat(m.items.concat(S.who==='pre'?m.pre:m.dm).map((x,i)=>({id:m.label[0]+'.'+(i<m.items.length?i:S.who),text:x,month:m.label[0]}))),[]);
+  return R.plan[S.len].reduce((all,m)=>all.concat(m.items.concat(S.who==='pre'?m.pre:m.dm).map((x,i)=>({id:m.label[0]+'.'+(i<m.items.length?i:S.who),text:x,month:m.label[0]}))),[]).filter(x=>kidneyOK(x.text));
 }
 function drawMine(){
   const box=document.getElementById('rvMyPlan');if(!box)return;
@@ -288,7 +307,7 @@ function drawMine(){
   const T=window.MealPlan.target(S),stage=S.stage?R.und.st[STAGES.indexOf(S.stage)][0]:(S.who==='dm'?U.dm:U.pre);
   const row=(k,v,num)=>v?`<div>${el('dt',k)}<dd${num?' dir="ltr"':''}>${h(v)}</dd></div>`:'';
   const items=planItems(),done=items.filter(x=>S.ticks[x.id]),todo=items.filter(x=>!S.ticks[x.id]).slice(0,3);
-  const li=x=>`<li><label><input type="checkbox" data-rvtick="${x.id}"${S.ticks[x.id]?' checked':''}>${el('span',x.text)}</label></li>`;
+  const li=x=>`<li><label><input type="checkbox" data-rvtick="${x.id}"${S.ticks[x.id]?' checked':''}>${el('span',safeText(x.text))}</label></li>`;
   box.innerHTML=`<div class="rv-mine">${el('h2',X.mine)}<dl>
     ${row(X.stage,stage)}${row(X.track,m.track&&(m.cui||m.ok)?pick(M.tracks,m.track,1):'')}${row(X.food,pick(M.cui,m.cui,2))}${row(X.diet,pick(M.diet,m.diet,2))}
     ${row(X.kcal,T.kcal?String(T.kcal):'',true)}${row(X.len,S.len===12?U.p12:U.p6)}${p?row(X.bmi,p.bmi.toFixed(1),true)+row(X.range,p.target,true)+row(X.first,p.first,true):''}${row(X.goal,S.own)}</dl>
@@ -324,6 +343,7 @@ addEventListener('scroll',spyLater,{passive:true});addEventListener('resize',spy
 const banner=`<a class="rv-banner" href="#reversal"><span class="rv-bic" aria-hidden="true">🔁</span><span class="rv-btx">${el('strong',U.bannerT)}${el('span',U.bannerD)}</span><span class="rv-go">${h(U.go)}</span></a>`;
 document.querySelectorAll('[data-rvbanner]').forEach(x=>x.innerHTML=banner);
 draw();drawMine();spyLater();
+document.addEventListener('safety-change',()=>{draw();drawMine()});
 /* open every fold-out on paper */
 addEventListener('beforeprint',()=>root.querySelectorAll('details').forEach(x=>x.open=true));
 })();

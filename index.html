@@ -1276,7 +1276,7 @@ document.getElementById('noteClose').onclick=function(){document.getElementById(
       <p>Each entry and doctrine carries one of four grades: some support, limited, unsupported, or safety concern. The grade judges the specific health claim, not whether a food is nutritious. The method is explained on the <a class="underline" href="#sources">Sources</a> page.</p>
       <h2 class="text-2xl font-semibold text-obsidian-900 pt-2">Editorial standards</h2>
       <ul class="list-disc pl-5 space-y-1.5">
-        <li>No medicine or herb doses. The diabetes programme includes calorie targets and timed plans: agree them with your clinician before you start.</li>
+        <li>No medicine doses. The Kitchen Guide gives household food and herb amounts, and the diabetes programme gives calorie targets and timed plans: agree them with your clinician before you start.</li>
         <li>Every condition page lists red-flag symptoms and the medicines it can clash with.</li>
         <li>Statements about real people (credentials, court and regulatory history) cite a record and are corrected when a better source appears.</li>
         <li>Journal citations are listed for checking; verify any you plan to rely on in PubMed.</li>
@@ -1376,6 +1376,7 @@ document.getElementById('noteClose').onclick=function(){document.getElementById(
 <script src="i18n/full-rev4.js"></script>
 <script src="i18n/full-safety.js"></script>
 <script src="i18n/core.js"></script>
+<script src="safety.js"></script>
 <script>
 /* ============ DATA ============ */
 /* ============ IMAGES (Wikimedia Commons, free licences; credited on Sources page) ============ */
@@ -3049,11 +3050,14 @@ function condById(id){return CATALOG.find(c=>c.id===id)}
 const GROUPCHART={cardio:'med',autoimm:'anti',gi:'gut',renal:'renal',endo:'anti',derm:'anti',neuro:'anti',resp:'anti'};
 function customCond(name,g){return {id:'custom',n:name,g,t:[g],p:['ANTI'],ch:GROUPCHART[g],gr:'limited',fu:FU_GEN,note:'This condition is mapped to the closest physiological system. The plan applies general evidence-based lifestyle principles for that system and cannot be specific to your diagnosis; your clinician’s advice always comes first.',L:[],R:[]}}
 function swapText(t,rules){let s=t;rules.forEach(([re,to])=>{s=s.replace(re,to)});return s}
+const SAFE_NUT=/\bnuts?\b|almond|walnut|pistachio|cashew|pecan|hazelnut|peanut|\bpine\b|pesto|satay|\bseeds?\b|chia|flax|linseed|sesame|tahini|hummus|\btil\b|makhana|nutmeg|muesli|granola|fenugreek|methi|psyllium|isabgol|coconut/i;
 function generate(inp){
   const primary=inp.primary.id==='custom'?customCond(inp.primary.name,inp.primary.g):condById(inp.primary.id);
   const conds=[primary];
   (inp.comorb||[]).forEach(k=>{const m=COMORB.find(x=>x[0]===k);if(m){const c=condById(m[2]);if(c&&!conds.some(z=>z.id===c.id))conds.push(c)}});
-  const meds=inp.meds||[];
+  const scr=window.Safe?Safe.get():[];
+  const meds=[...new Set([...(inp.meds||[]),...(scr.includes('dm')?['ins']:[]),...(scr.includes('thin')?['thin']:[])])];
+  if(scr.includes('ckd'))(inp={...inp,comorb:[...new Set([...(inp.comorb||[]),'kid'])]});
   const F=new Set(meds);
   const ids=conds.map(c=>c.id);
   const tagsAll=uniq(conds.flatMap(c=>c.t));
@@ -3091,10 +3095,22 @@ function generate(inp){
   if(meds.includes('preg'))rules.push(...SWAP_PREG);
   const vegDiet=inp.diet==='veg';
   const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
-  const week=MENU[chart].map(day=>day.map(id=>{const r=RCP[id],fill=x=>x.replace(/\{P\}/g,(mm,off)=>{const v=r.P?r.P[vegDiet?1:0]:'';return off===0?cap(v):v.charAt(0).toLowerCase()+v.slice(1)}),sw=x=>swapText(fill(x),rules);
+  const mk=id=>{const r=RCP[id],fill=x=>x.replace(/\{P\}/g,(mm,off)=>{const v=r.P?r.P[vegDiet?1:0]:'';return off===0?cap(v):v.charAt(0).toLowerCase()+v.slice(1)}),sw=x=>swapText(fill(x),rules);
    const nm=sw(r.n),ing=sw(r.i),a1=sw(r.a[1]),b1=sw(r.b[1]),dl=vegDiet&&r.V?r.V:[0,0,0];
    const changed=[nm,ing,a1,b1].join('|').toLowerCase()!==[fill(r.n),fill(r.i),fill(r.a[1]),fill(r.b[1])].join('|').toLowerCase();
-   return {id,t:cap(nm),adapted:changed,i:cap(ing),a:[r.a[0],a1],b:[r.b[0],b1],k:r.k+dl[0],p:r.p+dl[1],f:r.f+dl[2],w:vegDiet&&r.wv?r.wv:r.w}}));
+   return {id,t:cap(nm),adapted:changed,i:cap(ing),a:[r.a[0],a1],b:[r.b[0],b1],k:r.k+dl[0],p:r.p+dl[1],f:r.f+dl[2],w:vegDiet&&r.wv?r.wv:r.w}};
+  let week=MENU[chart].map(day=>day.map(mk));
+  /* Safety screen. Nut or seed allergy: replace the whole dish with one from the same meal slot that has none. */
+  const nutScr=scr.includes('nut'),renal=scr.includes('ckd')||conds.some(c=>c.id==='ckd'),safeDish=m=>!SAFE_NUT.test([m.t,m.i,m.a.join(' '),m.b.join(' ')].join(' '));
+  if(nutScr){
+    const pool=slot=>uniq([chart,...Object.keys(MENU).filter(c=>c!=='renal'&&c!==chart)].flatMap(c=>MENU[c].map(d=>d[slot]))).map(mk).filter(safeDish);
+    const pools=[0,1,2,3].map(pool);
+    week=week.map((day,di)=>day.map((m,slot)=>safeDish(m)?m:{...pools[slot][di%pools[slot].length],adapted:true}));
+    alerts.push(['warn','Nut/seed allergy',WL_S.nutNote[0]]);
+  }
+  /* Kidney disease: no dishes are generated; a renal dietitian sets the diet. */
+  if(renal)week=week.map(day=>day.map(()=>({renal:true,t:WL_S.renalT[0],i:'—',a:['—','—'],b:['—','—'],k:0,p:0,f:0,w:WL_S.renalD[0]})));
+  const noNut=a=>nutScr?a.filter(x=>!SAFE_NUT.test(x)):a;
   const adaptedAny=week.some(d=>d.some(m=>m.adapted));
   const extras=[];
   if(vegDiet)extras.push('Vegetarian (eggs and dairy included): check vitamin B12 and iron with your clinician from time to time, pair beans and lentils with a vitamin-C food, and consider an algal-oil omega-3 if you do not eat walnuts, flaxseed or chia daily.');
@@ -3108,7 +3124,7 @@ function generate(inp){
   if(meds.includes('imm'))avoid.push('Raw or undercooked meat, fish and eggs; unpasteurised dairy','Grapefruit (ciclosporin, tacrolimus)');
   if(meds.includes('preg'))avoid.push('Alcohol','High-mercury fish (swordfish, shark, king mackerel, marlin)','Unpasteurised dairy, raw fish, undercooked eggs and meat, liver');
   if(tagsAll.includes('htn')||F.has('acei'))avoid.push('Liquorice');
-  const hydGlasses=tagsAll.includes('stone')?10:8;
+  const hydGlasses=tagsAll.includes('stone')?10:8; /* kidney disease: no fluid target, one tick instead (see renal below) */
   /* herbs */
   const relevant=HERBS.filter(h=>h.tags.some(t=>tagsAll.includes(t)||(t==='reflux'&&F.has('gerd'))));
   const allowed=[],blocked=[];
@@ -3190,9 +3206,9 @@ function generate(inp){
   const stages=hz===1?['A']:hz===3?['A','B']:['A','B','C'];
   const summary=`${primary.n}${conds.length>1?' with '+conds.slice(1).map(c=>c.n.toLowerCase()).join(', '):''}`;
   return {v:ENGINE_VERSION,title:`${HORIZONS[hz].n} plan: ${primary.n}`,summary,hz,hzInfo:HORIZONS[hz],primary:{id:primary.id,n:primary.n,g:primary.g,gr:primary.gr,note:primary.note},conds:conds.map(c=>({id:c.id,n:c.n,g:c.g,gr:c.gr})),
-   mods,alerts,pats,chart:vegDiet?{...CH,pri:vegText(CH.pri),mod:vegText(CH.mod)}:CH,chartKey:chart,diet:vegDiet?'veg':'nv',week,adaptedAny,extras,avoid:uniq(avoid),hydGlasses,hydNote:CH.hyd,
-   herbs:{allowed,blocked,LV},never:NEVER,move:{stages,base,mcaut,lymph:true},circ,labs:uniq(labs),vitals,red:uniq(red),phases,
-   tracker:{glasses:hydGlasses,habit:circ.habit}};
+   mods,alerts,pats:renal?[]:pats,chart:renal?{...CH,pri:[WL_S.renalD[0]],mod:[]}:{...CH,pri:noNut(vegDiet?vegText(CH.pri):CH.pri),mod:noNut(vegDiet?vegText(CH.mod):CH.mod)},renal,chartKey:chart,diet:vegDiet?'veg':'nv',week,adaptedAny,extras,avoid:uniq(avoid),hydGlasses:renal?1:hydGlasses,hydNote:renal?WL_S.fluidRenal[0]:CH.hyd,
+   herbs:{allowed:renal?[]:nutScr?allowed.filter(x=>!/fenugreek|psyllium|flax|sesame|seed/i.test(x.n||x.id||'')):allowed,blocked,LV},never:NEVER,move:{stages,base,mcaut,lymph:true},circ,labs:uniq(labs),vitals,red:uniq(red),phases,
+   tracker:{glasses:renal?1:hydGlasses,habit:circ.habit}};
 }
 /* ============ STORE ADAPTER (local now; Supabase-ready) ============
  Tables if migrating: profiles(id, name, email, prefs jsonb, created_at),
@@ -3226,7 +3242,7 @@ function planMarkdown(G,input,meta){
   H(2,'1. Nutrition');L.push(`Chart: ${G.chart.title}\n`);G.pats.forEach(p=>L.push(`- **${p.t}** (${EVL[p.g]}): ${p.x}`));
   if(G.adaptedAny)L.push('\n*Meals were adapted to your medicines or conditions (for example lower-potassium or gluten-free swaps).*');
   H(3,'Sample 7-day rotating chart');L.push('| Day | Breakfast | Lunch | Dinner | Snack |\n|---|---|---|---|---|');G.week.forEach((d,i)=>L.push(`| ${i+1} | ${d.map(m=>m.t.replace(/\|/g,'/')).join(' | ')} |`));
-  L.push(`\n**Hydration:** ${G.tracker.glasses} glasses a day. ${G.hydNote}`);G.extras.forEach(e=>L.push('\n- '+e));
+  L.push(G.renal?`\n**Hydration:** ${G.hydNote}`:`\n**Hydration:** ${G.tracker.glasses} glasses a day. ${G.hydNote}`);G.extras.forEach(e=>L.push('\n- '+e));
   H(3,'Prioritize / Moderate / Avoid');L.push('**Prioritize**');G.chart.pri.forEach(x=>L.push('- '+x));L.push('\n**Moderate**');G.chart.mod.forEach(x=>L.push('- '+x));L.push('\n**Avoid**');G.avoid.forEach(x=>L.push('- '+x));L.push('\n'+G.chart.overlap);
   H(2,'2. Botanical & herbal adjuncts (safety-filtered)');
   if(!G.herbs.allowed.length)L.push('No herb is cleared for your combination. This is intentional.');
@@ -3262,7 +3278,7 @@ const dl=(name,txt,type)=>{const b=new Blob([txt],{type});const a=document.creat
 async function plBoot(){PL.me=await Store.session();if(PL.me){PL.plans=await Store.listPlans(PL.me.id);if(PL.me.prefs&&PL.me.prefs.lens)setLens(PL.me.prefs.lens)}plRender()}
 function plRender(){const r=root();if(!r)return;
   if(PL.mode==='wizard')r.innerHTML=wizHTML();
-  else if(PL.mode==='plan'&&PL.cur)r.innerHTML=planHTML();
+  else if(PL.mode==='plan'&&PL.cur)r.innerHTML=Safe.ready()?Safe.gate()+planHTML():Safe.gate();
   else r.innerHTML=homeHTML();
   const m=$('#plMsg');if(m&&PL.msg){m.textContent=PL.msg;PL.msg=''}}
 const note=t=>{PL.msg=t;const m=$('#plMsg');if(m){m.textContent=t;PL.msg=''}};
@@ -3332,7 +3348,7 @@ function planHTML(){const p=PL.cur,G=planG(p),st=stats(G,p);const gdef=GROUPS.fi
    <button class="justify-self-start lg:justify-self-end text-center group" data-act="ptab" data-id="today" aria-label="Today's completion ${pct0} percent. Open today's checklist"><div id="ringBox">${ringHTML(pct0)}</div><div class="text-[11px] uppercase tracking-wider text-champagne-300 mt-1">Today’s completion</div></button></div>
   <div class="mt-7"><div class="flex flex-wrap items-baseline justify-between gap-2"><div class="font-serif text-xl sm:text-2xl font-bold">${esc(tl)}</div><div class="text-sm text-alabaster-200/80">Day ${Math.min(D,Math.max(1,nT+1))} of ${D} · started ${esc(p.input.start)}</div></div>
    <div class="relative mt-2 h-4 rounded-full bg-white/15 overflow-hidden" role="progressbar" aria-valuenow="${Math.round(st.elapsed/D*100)}" aria-valuemin="0" aria-valuemax="100"><div class="h-full rounded-full" style="width:${st.elapsed/D*100}%;background:linear-gradient(90deg,#b48a4e,#e5cfa8)"></div>${ticks}</div>
-   <div class="mt-3 text-sm text-alabaster-200/85">Adherence <b class="text-white">${Math.round(st.adh)}%</b> · Streak <b class="text-white">${st.streak} d</b> · ${G.hydGlasses} glasses of water a day</div></div>
+   <div class="mt-3 text-sm text-alabaster-200/85">Adherence <b class="text-white">${Math.round(st.adh)}%</b> · Streak <b class="text-white">${st.streak} d</b> · ${G.renal?esc(G.hydNote):G.hydGlasses+' glasses of water a day'}</div></div>
   <div class="flex flex-wrap gap-2 mt-6 pl-noprint no-print"><button class="pill-btn" data-act="editplan">✏️ Switch / Edit Condition</button><button class="pill-btn" data-act="print">🖨️ Print PDF Chart</button><button class="pill-btn" data-act="exportmd">⬇ Markdown</button></div></div>
   <p id="plMsg" class="text-sm font-semibold text-[#275c4d] mt-2" aria-live="polite"></p>
   <details class="mt-4 rounded-3xl border-2 border-[#a33e30]/40 bg-white shadow-lg"><summary class="cursor-pointer list-none p-4 sm:p-5 flex items-center gap-3"><span class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl text-white shrink-0" style="background:#a33e30">🛡️</span><span><span class="block text-[11px] font-bold uppercase tracking-[.22em] text-[#a33e30]">Safety guardrails · ${G.alerts.length?G.alerts.length+' active':'none flagged'}</span><span class="block font-serif text-[26px] font-bold text-obsidian-900 leading-tight">Your safety screen</span></span><span class="ml-auto text-sm font-semibold text-[#a33e30] no-print">Tap to view ▾</span></summary><div class="grid gap-2 px-4 pb-4 sm:px-5 sm:pb-5">${G.alerts.map(alertBox).join('')}</div></details>`;
@@ -3363,7 +3379,7 @@ function pToday(G,p){const D=G.hzInfo.days,n=dayN(p,PL.day),e=PL.log[PL.day]||em
    <div class="grid gap-3 mt-4">
    ${blk('🌅','Morning Ritual & Hydration','Wake to 10 am','#b48a4e',
      chk('t_b',e.b,'<b class="text-base">Morning meal</b><br>'+esc(m[0].t),'data-act="tk" data-k="b"')+
-     `<div class="p-2.5 rounded-xl border border-stone-200 bg-white text-sm"><b class="text-base">💧 Hydration</b> · ${e.h} of ${gl} glasses<div class="flex flex-wrap gap-1.5 mt-2">${Array.from({length:gl},(_,i)=>`<button class="w-9 h-9 rounded-full border-2 text-sm font-semibold ${i<e.h?'bg-[#1d6f8a] text-white border-[#1d6f8a]':'bg-white border-stone-300 text-stone-600'}" data-act="glass" data-i="${i+1}" aria-label="${i+1} glasses" aria-pressed="${i<e.h}">${i+1}</button>`).join('')}</div></div>`)}
+     (G.renal?chk('t_h',e.h>=1,'<b class="text-base">💧 Hydration</b><br><span>'+esc(G.hydNote)+'</span>','data-act="fluid"'):`<div class="p-2.5 rounded-xl border border-stone-200 bg-white text-sm"><b class="text-base">💧 Hydration</b> · ${e.h} of ${gl} glasses<div class="flex flex-wrap gap-1.5 mt-2">${Array.from({length:gl},(_,i)=>`<button class="w-9 h-9 rounded-full border-2 text-sm font-semibold ${i<e.h?'bg-[#1d6f8a] text-white border-[#1d6f8a]':'bg-white border-stone-300 text-stone-600'}" data-act="glass" data-i="${i+1}" aria-label="${i+1} glasses" aria-pressed="${i<e.h}">${i+1}</button>`).join('')}</div></div>`))}
    ${blk('☀️','Midday Nourishment','Noon to 3 pm','#275c4d',chk('t_l',e.l,'<b class="text-base">Midday meal</b><br>'+esc(m[1].t),'data-act="tk" data-k="l"')+`<div class="text-xs text-stone-600 px-1">Snack idea: ${esc(m[3].t)}</div>`)}
    ${blk('🚶','Movement & Lymphatic Flow','Any time','#1d6f8a',chk('t_ex',e.ex,'<b class="text-base">Exercise session</b><br>'+esc(ex[0]),'data-act="tk" data-k="ex"')+'')}
    ${blk('🌙','Evening Wind-Down','6 pm to bed','#5a4fa3',chk('t_d',e.d,'<b class="text-base">Evening meal</b><br>'+esc(m[2].t),'data-act="tk" data-k="d"')+chk('t_sl',e.sl,'<b class="text-base">Circadian habit</b><br>'+esc(G.tracker.habit),'data-act="tk" data-k="sl"')+'')}
@@ -3403,7 +3419,7 @@ function pRoadTab(G,p){const w=(n,eye,t,tone,body)=>`<section class="mt-6 rounde
  +w('4','Rhythm','Circadian, Sleep & Hydrotherapy','#5a4fa3',pCirc(G))
  +w('5','Monitoring','Labs, Home Readings & Red Flags','#a33e30',pMon(G))
  +`<details class="card p-4 mt-6 text-sm"><summary class="cursor-pointer font-semibold">Background: why each phase is built this way (traditional and modern views)</summary><div class="grid gap-4 mt-3">${G.phases.map(ph=>`<div><div class="font-serif text-xl font-bold text-obsidian-900 mb-2">${esc(ph.n)}</div>${lens(esc(ph.trad),esc(ph.mod))}</div>`).join('')}</div></details>`}
-function foodGallery(G){const txt=JSON.stringify([G.week,G.chart]);const ks=IMGS.filter(m=>m.re.source!=='^$'&&!['ginger','garlic','chamomile','greentea'].concat(G.diet==='veg'?['salmon']:[]).includes(m.k)&&m.re.test(txt)).slice(0,4);return ks.length?`<div class="mb-5"><div class="text-[11px] font-bold uppercase tracking-[.22em] text-[#3f8a4f] mb-2">Foods that appear in your plan</div><div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pl-noprint">${ks.map(m=>fig(m,'h-32')).join('')}</div></div>`:''}
+function foodGallery(G){if(G.renal||(window.Safe&&Safe.has('nut')))return '';const txt=JSON.stringify([G.week,G.chart]);const ks=IMGS.filter(m=>m.re.source!=='^$'&&!['ginger','garlic','chamomile','greentea'].concat(G.diet==='veg'?['salmon']:[]).includes(m.k)&&m.re.test(txt)).slice(0,4);return ks.length?`<div class="mb-5"><div class="text-[11px] font-bold uppercase tracking-[.22em] text-[#3f8a4f] mb-2">Foods that appear in your plan</div><div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pl-noprint">${ks.map(m=>fig(m,'h-32')).join('')}</div></div>`:''}
 function pMealsTab(G,p){return `<section class="rounded-[1.75rem] p-5 sm:p-6 bg-white shadow-xl ring-1 ring-black/5 mt-1">${sh('1','Rotating meal plan · food matrix','Your Eating Pattern, Food by Food','#3f8a4f')}${foodGallery(G)}${pNutrition(G,p)}</section>`}
 function pHerbsTab(G){return `<section class="rounded-[1.75rem] p-5 sm:p-6 bg-white shadow-xl ring-1 ring-black/5 mt-1">${sh('1','Safety-filtered botanicals','Botanical Apothecary & Safety Guardrails','#6a8f3a')}${pHerbs(G)}</section>`}
 function stats(G,p){const D=G.hzInfo.days,gl=G.tracker.glasses,lg=PL.log;const keys=Object.keys(lg).filter(k=>{const n=dayN(p,k);return n>=0&&n<D});const today=ymd(new Date());const elapsed=Math.max(0,Math.min(D,dayN(p,today)+1));
@@ -3421,7 +3437,7 @@ function pProgress(G,p){const s=stats(G,p),gl=G.tracker.glasses;const today=ymd(
  <div class="card p-5 mt-4">${sec('🏅','Completion by habit','Share of days each habit was met','#275c4d')}<div class="grid sm:grid-cols-2 gap-4">${Object.entries(labels).map(([k,l])=>`<div><div class="flex justify-between text-sm"><span>${l}</span><b>${Math.round(s.cat[k]/s.denom*100)}%</b></div>${bar(s.cat[k]/s.denom*100)}</div>`).join('')}</div></div>
  <div class="card p-5 mt-4">${sec('🗓️','Last 28 days','One square per day','#1d6f8a')}<div class="grid grid-cols-7 gap-1.5 max-w-sm">${cells}</div><div class="text-xs text-stone-600 mt-2">Dark green: 5+ of 6 habits · light green: 3–4 · gold: some · grey: no entry.</div></div>`}
 function pRoadmap(G){return `<div class="grid gap-4">${G.phases.map((ph,i)=>`<div class="card p-5 border-l-[10px]" style="border-left-color:#b48a4e"><div class="flex items-start gap-3"><span class="w-11 h-11 rounded-full bg-obsidian-900 text-white font-serif text-xl font-bold flex items-center justify-center shrink-0">${i+1}</span><div><span class="inline-block px-3 py-0.5 rounded-full bg-[#b48a4e]/15 text-[#755320] text-xs font-bold uppercase tracking-wider">${esc(ph.w)}</span><h3 class="font-serif text-2xl sm:text-[1.7rem] font-bold text-obsidian-900 leading-tight mt-1">${esc(ph.n)}</h3></div></div><div class="grid md:grid-cols-2 gap-4 mt-4"><div class="rounded-2xl p-3 bg-[#275c4d]/6"><div class="font-bold text-obsidian-900 mb-1">🎯 Goals</div>${list(ph.goals)}</div><div class="rounded-2xl p-3 bg-[#b48a4e]/8"><div class="font-bold text-obsidian-900 mb-1">🛠️ Actions</div>${list(ph.acts)}</div></div><div class="mt-2 p-2.5 rounded-xl bg-[#275c4d]/8 text-sm"><b>Checkpoint:</b> ${esc(ph.chk)}</div><div class="mt-3">${lens(esc(ph.trad),esc(ph.mod))}</div></div>`).join('')}</div>`}
-function mealCard(m,lab,ic){return `<article class="card p-4 meal-card"><div class="text-[11px] font-bold uppercase tracking-[.2em] text-[#2f6b3b]">${ic} ${lab}</div><h4 class="font-serif text-xl font-bold text-obsidian-900 leading-snug mt-0.5">${esc(m.t)}${m.adapted?' <span class="text-[10px] text-[#755320]">(adapted)</span>':''}</h4>
+function mealCard(m,lab,ic){if(m.renal)return `<article class="card p-4 meal-card"><div class="text-[11px] font-bold uppercase tracking-[.2em] text-[#2f6b3b]">${ic} ${lab}</div><p class="font-semibold text-obsidian-900 mt-1">${esc(m.t)}</p><p class="text-sm mt-1">${esc(m.w)}</p></article>`;return `<article class="card p-4 meal-card"><div class="text-[11px] font-bold uppercase tracking-[.2em] text-[#2f6b3b]">${ic} ${lab}</div><h4 class="font-serif text-xl font-bold text-obsidian-900 leading-snug mt-0.5">${esc(m.t)}${m.adapted?' <span class="text-[10px] text-[#755320]">(adapted)</span>':''}</h4>
  <div class="flex flex-wrap gap-1.5 mt-2 text-xs font-semibold"><span class="px-2.5 py-1 rounded-full bg-[#b48a4e]/15 text-[#6b4a14]">${m.k} kcal</span><span class="px-2.5 py-1 rounded-full bg-[#275c4d]/10 text-[#143026]">${m.p} g protein</span><span class="px-2.5 py-1 rounded-full bg-[#c0642b]/10 text-[#7a3a12]">${m.f} g fat</span></div>
  <p class="text-sm mt-2"><b>You need:</b> ${esc(m.i)}</p>
  <div class="grid gap-2 mt-2 text-sm"><div class="rounded-xl p-2.5 bg-[#275c4d]/10"><b>Way 1 · ${esc(m.a[0])}.</b> ${esc(m.a[1])}</div><div class="rounded-xl p-2.5 bg-[#b48a4e]/10"><b>Way 2 · ${esc(m.b[0])}.</b> ${esc(m.b[1])}</div></div>
@@ -3431,7 +3447,7 @@ function pNutrition(G,p){const sel=PL.mday!=null?PL.mday:(p?((dayN(p,PL.day)%7)+
  const pills=G.week.map((d,i)=>`<button class="pill-btn ${i===sel?'on':''}" data-act="mday" data-i="${i}" aria-pressed="${i===sel}">Day ${i+1}</button>`).join('');
  const days=G.week.map((d,i)=>{const t=tot(d);return `<div class="mday ${i===sel?'':'hidden'}" data-mday="${i}"><div class="flex flex-wrap items-baseline justify-between gap-2 mb-3"><h3 class="font-serif text-2xl font-bold text-obsidian-900">Day ${i+1}</h3><div class="text-sm font-semibold text-stone-700">Day total ≈ ${t[0].toLocaleString('en')} kcal · ${t[1]} g protein · ${t[2]} g fat</div></div><div class="grid md:grid-cols-2 gap-4">${d.map((m,k)=>mealCard(m,SL[k][0],SL[k][1])).join('')}</div></div>`}).join('');
  return `<div class="card p-5">${sec('🍽️',esc(G.chart.title),(G.diet==='veg'?'Vegetarian version · ':'')+'Your eating pattern','#3f8a4f')}<p class="text-sm text-stone-700 mt-2">Pick a day. Every dish gives two ways to prepare it, with approximate calories, protein and fat per serving. No vegetable repeats on back-to-back days, and the week repeats. Average ≈ ${avg[0].toLocaleString('en')} kcal, ${avg[1]} g protein and ${avg[2]} g fat a day; add whole grains, fruit or nuts if hungry, or trim portions with your dietitian.${G.adaptedAny?' Dishes marked “adapted” were changed for your medicines or conditions, so their figures differ slightly.':''}</p></div>
- <div class="card p-5 mt-4"><div class="flex flex-wrap gap-2 mb-4 pl-noprint no-print" role="group" aria-label="Choose a day">${pills}</div>${days}<p class="text-sm mt-4 pt-3 border-t border-stone-200"><b>Hydration:</b> ${G.hydGlasses} glasses a day. ${esc(G.hydNote)}</p></div>
+ <div class="card p-5 mt-4"><div class="flex flex-wrap gap-2 mb-4 pl-noprint no-print" role="group" aria-label="Choose a day">${pills}</div>${days}<p class="text-sm mt-4 pt-3 border-t border-stone-200"><b>Hydration:</b> ${G.renal?'':G.hydGlasses+' glasses a day. '}<span>${esc(G.hydNote)}</span></p></div>
  <div class="grid md:grid-cols-3 gap-4 mt-4">${[['✅ Prioritize',G.chart.pri,'#275c4d'],['⚖️ Moderate',G.chart.mod,'#b48a4e'],['⛔ Avoid',G.avoid,'#a33e30']].map(([t,L,c])=>`<div class="card overflow-hidden"><h3 class="font-serif text-2xl font-bold text-white px-4 py-3" style="background:${c}">${t}</h3><div class="p-4">${list(L)}</div></div>`).join('')}</div>
  ${G.extras.length?`<div class="card p-4 mt-4">${list(G.extras)}</div>`:''}
  <div class="card p-5 mt-4 border-l-8 border-[#3f8a4f]"><b class="font-serif text-xl block mb-1">🌿 Benefits of this meal plan</b><p class="text-sm">${esc(WKB[G.chartKey]||'')}</p></div>
@@ -3503,6 +3519,7 @@ async function plAct(el,type){const a=el.dataset.act;if(!a)return;const W=PL.W;
   if(a==='wmed'){const k=el.dataset.k;W.meds=el.checked?[...new Set([...W.meds,k])]:W.meds.filter(x=>x!==k);return}
   if(a==='wack'){W.ack=el.checked;return}
   if(a==='wdiet'){W.diet=el.value;return}
+  if(a==='fluid'){await saveDay(e=>{e.h=el.checked?1:0});refreshToday();return}
   if(a==='tk'){const k=el.dataset.k;await saveDay(e=>{e[k]=el.checked});refreshToday();return}
   if(a==='dpick'){if(!el.value)return;const D=HORIZONS[PL.cur.input.horizon].days;const n=Math.max(0,Math.min(D-1,dayN(PL.cur,el.value)));PL.day=addDays(PL.cur.input.start,n);plRender();return}
   if(a==='restoreFile'){const f=el.files[0];if(!f)return;try{const t=await f.text();const d=JSON.parse(t);if(!PL.me){const name=(d.user&&d.user.name)||($('#rgName')||{}).value||'Restored user';const email=(d.user&&d.user.email)||($('#rgEmail')||{}).value||'';if(!/^\S+@\S+\.\S+$/.test(email)){const er=$('#authErr');er&&(er.textContent='Enter your name and email above first, then restore.');el.value='';return}PL.me=await Store.register({name,email,prefs:(d.user&&d.user.prefs)||undefined})}const n=await Store.importAll(d,PL.me.id);PL.plans=await Store.listPlans(PL.me.id);plRender();note('Restored '+n+' plan'+(n===1?'':'s')+'.')}catch(err){const er=$('#authErr');(er||$('#plMsg'))&&((er||$('#plMsg')).textContent='Could not restore: '+err.message)}el.value='';return}
@@ -3650,7 +3667,7 @@ function wlSwap(steps,a,l,feel){
   const join=(...x)=>x.filter(Boolean).join(' ');
   return steps.map(s=>{
     const o={...s,badges:[],notes:[]},mark=(b,e)=>{if(b&&!o.badges.includes(b))o.badges.push(b);if(e)o.notes.push(e)};
-    if(s.id==='sun'&&(thin||dm||nut)){ /* methi water out */
+    if(s.id==='sun'&&(thin||dm||nut)&&!ckd){ /* methi water out */
       if(dm)mark('bSugar','eSugar');
       if(thin)mark('bBleed','eBleed');
       if(nut){mark('bNut','eSeed');mark('bNut','eNuts');if(!soft)o.notes.push('eChana')}
@@ -3675,6 +3692,17 @@ function wlSwap(steps,a,l,feel){
     if(s.id==='milk'){
       if(thin)mark('bPinch','ePinch');
       if(nut){mark('bNut','eNutmeg');o.n=S('mkN');o.d=join(S('mkD'),bp&&S('noSugarM'));o.s=S('mkS');o.c=''}
+    }
+    /* Kidney disease replaces every food step; applied last so no other swap can put a restricted food back. */
+    if(ckd&&s.id!=='move'&&s.id!=='fruit'){
+      mark('bKidney');
+      const soften=s.id==='snack'&&soft,unwell=feel==='unwell';
+      if(s.id==='sun'){o.n=S(unwell?'kRestN':'kSunN');o.d=S(unwell?'kRestD':'kSunD');o.s=S('kSunS');o.c=''}
+      if(s.id==='bf'){o.n=S('kBfN');o.d=S('kBfD');o.s=S('kBfS');o.a=S('kBfA');o.c=''}
+      if(s.id==='lunch'){if(feel==='good')o.n=s.n;o.d=S('kLuD');o.s=S('kLuS');o.c=''}
+      if(s.id==='snack'){o.n=S('kSnN');o.d=S(soften?'kSnDSoft':'kSnD');o.s=S(soften?'kSnSSoft':'kSnS');o.c=''}
+      if(s.id==='dinner'){o.n=S('kDiN');o.d=S('kDiD');o.s=S('kDiS');o.c=''}
+      if(s.id==='milk'){o.n=S('kMkN');o.d=S('kMkD');o.s=S('kMkS');o.c=''}
     }
     return o;
   });
@@ -3944,6 +3972,14 @@ function wlGroceries(a){
    ['spice','Turmeric, cardamom, whole nutmeg, a little cow ghee','हल्दी, इलायची, साबुत जायफल, थोड़ा गाय का घी']
   ];
   const thin=wlHas('thin'),dm=wlHas('dm'),ckd=wlHas('ckd'),nut=wlHas('nut'),softT=a.texture==='soft';
+  if(ckd)return [
+    ['suji','Suji (semolina) or rice for porridge, 500 g','दलिया के लिए सूजी या चावल, 500 ग्राम'],
+    ['rice','Rice and wheat atta, 1 kg each','चावल और गेहूँ का आटा, 1-1 किलो'],
+    ['veg','Lauki, tori, tinda or cabbage, 2 kg','लौकी, तोरी, टिंडा या पत्तागोभी, 2 किलो'],
+    !soft&&['murmura','Unsalted puffed rice, 200 g','बिना नमक के मुरमुरे, 200 ग्राम'],
+    ['fruit','Apples or pears (7), a few lemons','सेब या नाशपाती (7), कुछ नींबू'],
+    ['protein',egg?'Moong dal (small amount) and eggs for whites':'Moong dal (small amount)',egg?'थोड़ी मूंग दाल और सफ़ेदी के लिए अंडे':'थोड़ी मूंग दाल']
+  ].filter(Boolean);
   return g.filter(Boolean).flatMap(row=>{const id=row[0];
     if(id==='methi'&&(thin||dm||nut))return [];
     if((id==='nuts'||id==='til'||(id==='makhana'&&!softT))&&nut)return [];
@@ -3964,7 +4000,7 @@ function wlDrawPrep(){
   const row=(attr,id,en,h,on)=>`<li><label class="wl-opt !min-h-[52px]"><input type="checkbox" ${attr}="${id}" ${on?'checked':''}><span>${wlBi(h,en)}</span></label></li>`;
   $('#wlPrep').innerHTML=`<details class="card p-4 sm:p-6" ${open?'open':''}><summary class="cursor-pointer text-2xl font-bold text-obsidian-900 serif">🛒 ${hi?'हफ़्ते का राशन और रात की तैयारी':'Weekly groceries & night-before prep'}</summary>
    <h3 class="text-xl font-bold text-obsidian-900 mt-4">${wlBi('रात की 2 मिनट की तैयारी','Night-before 2-minute prep')}</h3>
-   <ul class="mt-2 space-y-2">${ok?WL_PREP.filter(([id])=>!(id==='p1'&&(wlHas('thin')||wlHas('dm')||wlHas('nut')))&&!(id==='p2'&&wlHas('nut'))).map(([id,en,h])=>row('data-night',id,en,h,night.includes(id))).join(''):`<li class="text-base">${wlBi(wlS('need','hi'),wlS('need','en'))}</li>`}</ul>
+   <ul class="mt-2 space-y-2">${ok?WL_PREP.filter(([id])=>!wlHas('ckd')&&!(id==='p1'&&(wlHas('thin')||wlHas('dm')||wlHas('nut')))&&!(id==='p2'&&wlHas('nut'))).map(([id,en,h])=>row('data-night',id,en,h,night.includes(id))).join(''):`<li class="text-base">${wlBi(wlS('need','hi'),wlS('need','en'))}</li>`}</ul>
    <h3 class="text-xl font-bold text-obsidian-900 mt-5">${wlBi('इस हफ़्ते की ख़रीदारी','This week’s shopping')}</h3>
    ${ok?`<p class="text-sm text-stone-600">${wlBi('एक व्यक्ति के लिए अंदाज़न मात्रा। एलर्जी हो या डॉक्टर ने मना किया हो तो वह चीज़ छोड़ दें।','Rough amounts for one person. Leave out anything you are allergic to or told to avoid.')}</p>
    <ul class="mt-2 grid sm:grid-cols-2 gap-2">${wlGroceries(wlAns).map(([id,en,h])=>row('data-shop',id,en,h,got.includes(id))).join('')}</ul>
@@ -3973,7 +4009,7 @@ function wlDrawPrep(){
 
 /* ---------- Daily reminders (.ics calendar file) ---------- */
 function wlIcs(){
-  const water=wlHas('thin')||wlHas('dm')||wlHas('nut');
+  const water=wlHas('thin')||wlHas('dm')||wlHas('nut')||wlHas('ckd');
   const hi=wlH(),d=new Date(),p=n=>String(n).padStart(2,'0'),day=''+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate());
   const stamp=d.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',url=location.origin+'/#wellness';
   const ev=[
@@ -4023,6 +4059,7 @@ function wlSub(id,a,feel,l){
    milk:['Haldi (turmeric) & Jaiphal (nutmeg) milk','हल्दी-जायफल दूध (Haldi, Jaiphal Doodh)','ہلدی جائفل دودھ (Haldi, Jaiphal Doodh)']
   }[id];
   const i={en:0,hi:1,ur:2}[l]||0;
+  if(wlHas('ckd')&&id!=='move'&&id!=='fruit')return wlS({sun:'kSunS',bf:'kBfS',lunch:'kLuS',snack:soft?'kSnSSoft':'kSnS',dinner:'kDiS',milk:'kMkS'}[id],l);
   const nut=wlHas('nut'),thin=wlHas('thin'),out=T[i]+(T.length>3?T[3+i]:'');
   if(id==='sun'&&(thin||wlHas('dm')||nut))return T[i]+wlS(!nut?'subWater':a.diet!=='lacto-veg'?'subEgg':'subCurd',l);
   if(id==='bf'&&nut)return wlS('bfSub',l);
@@ -4037,7 +4074,7 @@ const WL_UR={'Print Plan':'پلان پرنٹ کریں','Save as PDF':'PDF محف
 const WL_PH={sun:['Liat Portal for Foodie Disorder - Raw almonds in a bowl.jpg','HaJunkiyada','CC BY-SA 4.0'],bf:['Ragi Porridge.jpg','DaCentaur','CC BY-SA 3.0'],fruit:['Sliced pawpaw.jpg','Halima Waziri','CC BY-SA 4.0'],lunch:['Indian Vegetarian Thali with Roti and Curries.jpg','Vanshiikaa','CC BY-SA 4.0'],lunchNv:['Rice and fish curry.jpg','Dolon Prova','CC BY-SA 4.0'],snack:['Phool Makhana (Roasted Fox Nuts).jpg','Sannidhishetty','CC BY-SA 4.0'],snackSoft:['Moringa oleifera drumstick pods.JPG','Erector','CC BY-SA 4.0'],dinner:['MoongDal Khichdi.jpg','Mrudit161187','CC BY-SA 4.0'],milk:['Golden turmeric latte - Hello My Moon 2024-04-07.jpg','Andy Li','CC0']};
 function wlThumb(id,a){
   if(id==='move'){const x=wlToday(wlRoutine(a))[0];return x?`<img class="rt-thumb" src="images/wellness/${x.file}.webp" alt="" loading="lazy">`:''}
-  if((id==='sun'&&wlHas('nut'))||(id==='fruit'&&wlHas('ckd'))||(id==='snack'&&a.texture!=='soft'&&wlHas('nut')))return '';
+  if(wlHas('ckd')||(id==='sun'&&wlHas('nut'))||(id==='fruit'&&wlHas('ckd'))||(id==='snack'&&a.texture!=='soft'&&wlHas('nut')))return '';
   const p=WL_PH[id==='lunch'&&a.diet==='non-veg'?'lunchNv':id==='snack'&&a.texture==='soft'?'snackSoft':id];
   return p?`<img class="rt-thumb" src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(p[0])}?width=360" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:'';
 }
@@ -4211,11 +4248,12 @@ async function wlShare(){
 function wlPrint(){if(!wlReady()){wlMsg('Answer the five questions first, then print.');return}wlStop();document.body.classList.add('printing-fridge');window.print()}
 /* "None of these" and the other boxes exclude each other */
 $('#wlForm').addEventListener('change',e=>{if(e.target.name!=='wl_screen'||!e.target.checked)return;const none=e.target.value==='none';$$('#wlForm [name=wl_screen]').forEach(c=>{if((c.value==='none')!==none)c.checked=false})});
+document.addEventListener('safety-change',()=>{wlScreen=Safe.get();wlSet('nha:wl:shop',[]);wlSet('nha:wl:night',{});wlStop();wlDrawForm();wlDrawResult();wlDrawPrep();drawHome();wlFold();plRender()});
 $('#wlForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),a={};WL_Q.forEach(([k])=>a[k]=f.get('wl_'+k));
   if(!wlValid(a)){$('#wlErr').textContent=wlP('Please answer all five questions.');return}
   let sc=f.getAll('wl_screen');
   if(!sc.length){$('#wlErr').textContent=wlS('err',uiLang()==='hi'?'hi':uiLang()==='ur'?'ur':'en');$('#wlScreen').scrollIntoView({behavior:'smooth'});return}
-  wlScreen=sc;wlSet('nha:wl:screen',sc);wlSet('nha:wl:shop',[]);wlSet('nha:wl:night',{});
+  wlScreen=sc;Safe.set(sc);wlSet('nha:wl:shop',[]);wlSet('nha:wl:night',{});
   wlStop();$('#wlErr').textContent='';$('#wlShare').innerHTML='';wlAns=a;wlSet('nha:wl:ans',a);wlSet('nha:wl:done',{date:ymd(new Date()),ids:[]});wlLv=a.mobility;wlArea='all';
   if(location.search||location.hash.startsWith('#wellness?'))history.replaceState(null,'',location.pathname+'#wellness');
   wlLog();wlDrawResult();wlDrawEx();wlDrawWeek();wlDrawPrep();drawHome();wlFold();$('#wlFeel').scrollIntoView({behavior:'smooth'});$('#wlResultH').focus({preventScroll:true})});

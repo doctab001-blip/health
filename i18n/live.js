@@ -1,5 +1,5 @@
-window.I18N_SKIP='#view-get-help,#view-ramadan,#view-wellness,#wlPrint,#fsBar,#langBar,#rhythmCard';
-window.I18N_SKIP_UR='#view-get-help,#view-ramadan,#fsBar,#langBar,#rhythmCard';
+window.I18N_SKIP='.safe-own,#view-get-help,#view-ramadan,#view-wellness,#wlPrint,#fsBar,#langBar,#rhythmCard';
+window.I18N_SKIP_UR='.safe-own,#view-get-help,#view-ramadan,#fsBar,#langBar,#rhythmCard';
 window.I18N_NOTES=[];
 (function(){
  var UI=window.UI=window.UI||{};
