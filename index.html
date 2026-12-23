@@ -867,7 +867,7 @@
 
 <!-- TOP EDUCATIONAL BANNER -->
 <div class="top-note no-print" role="note" id="topNote">
-  <p><span>Free educational guide</span> <i aria-hidden="true">•</i> <span>Not medical advice</span> <i aria-hidden="true">•</i> <span>Consult your doctor</span> <i aria-hidden="true">•</i> <a href="#safety"><span>Read safety &amp; evidence guidelines</span> <span aria-hidden="true">→</span></a></p>
+  <p><span>Free educational guide</span> <i aria-hidden="true">•</i> <span>Not medical advice</span> <i aria-hidden="true">•</i> <span>Consult your doctor</span> <i aria-hidden="true">•</i> <a href="#safety"><span>Read safety &amp; evidence guidelines</span> <span aria-hidden="true">→</span></a> <i aria-hidden="true">•</i> <a href="#get-help"><span>Get help now</span></a></p>
   <button type="button" id="noteClose" aria-label="Close this notice">×</button>
 </div>
 <script>try{if(sessionStorage.getItem('nha:note'))document.getElementById('topNote').hidden=true}catch(e){}
@@ -1045,6 +1045,8 @@ document.getElementById('noteClose').onclick=function(){document.getElementById(
   </div>
   <div class="card p-4 mt-5 border-l-8 border-[#a33e30] text-sm text-stone-800" data-t="before"><b>Before you start:</b> this is general education, not a prescription. Please ask your doctor or physiotherapist first if you have had a fracture or a fall in the past year, have heart or kidney disease, take insulin or blood thinners, or feel dizzy on standing. <b>Call emergency services</b> for chest pain, breathlessness, fainting, sudden severe back pain, new leg weakness or numbness, or if you cannot stand after a fall.</div>
 
+  <p class="mt-2 text-sm wl-noprint"><a class="underline font-semibold text-[#8c2318]" href="#get-help" data-t="helpline">Emergency signs and phone numbers: Get help now</a></p>
+
   <details id="wellness-planner" class="card p-5 sm:p-8 mt-8 scroll-mt-4" open>
     <summary class="wl-qsum">
     <h2 class="text-3xl font-bold text-obsidian-900" data-t="q">Your five questions</h2>
@@ -1076,6 +1078,9 @@ document.getElementById('noteClose').onclick=function(){document.getElementById(
   </div>
   <div class="card p-5 mt-10 border-l-8 border-[#a33e30] text-sm text-stone-800" role="contentinfo" data-t="disclaimer"><b>Medical safety disclaimer:</b> this section is general education for older adults and their families. It is not a diagnosis, prescription or substitute for care, and naturopathic ideas here are not proven treatments for osteoporosis, arthritis, blood pressure, diabetes or heart disease. Do not stop or change medicines because of it. Check food and exercise changes with your own doctor, especially with kidney or heart disease, diabetes medicines, blood thinners, a recent fall or a fracture.</div>
 </section>
+
+<section id="view-get-help" class="view"></section>
+<section id="view-ramadan" class="view"></section>
 
 <!-- TERRAIN HUB -->
 <section id="view-terrain" class="view">
@@ -1369,6 +1374,7 @@ document.getElementById('noteClose').onclick=function(){document.getElementById(
 <script src="i18n/full-rev2.js"></script>
 <script src="i18n/full-rev3.js"></script>
 <script src="i18n/full-rev4.js"></script>
+<script src="i18n/full-safety.js"></script>
 <script src="i18n/core.js"></script>
 <script>
 /* ============ DATA ============ */
@@ -1935,7 +1941,7 @@ const evBadge=e=>`<span class="ev ev-${e}">${EVL[e]}</span>`;
 const lens=(trad,mod)=>`<div class="trad lensL text-sm mb-2.5"><div class="text-[11.2px] uppercase tracking-widest text-champagne-600 font-bold mb-0.5">Traditional reasoning</div>${trad}</div><div class="modern lensM text-sm"><div class="text-[11.2px] uppercase tracking-widest text-sage-700 font-bold mb-0.5">Modern biochemical parallel</div>${mod}</div>`;
 
 /* ============ NAV & ROUTING ============ */
-const VIEWS=[['home','Home'],['guide','Condition Guide'],['wellness','Senior Wellness'],['reversal','Reverse Diabetes'],['plan','My Plan'],['terrain','Practitioners'],['conditions','Condition Library'],['protocols','Protocols'],['physiology','Physiology'],['safety','Safety'],['sources','Sources'],['learn','Glossary & FAQ'],['about','About']];
+const VIEWS=[['home','Home'],['guide','Condition Guide'],['wellness','Senior Wellness'],['reversal','Reverse Diabetes'],['plan','My Plan'],['terrain','Practitioners'],['conditions','Condition Library'],['protocols','Protocols'],['physiology','Physiology'],['safety','Safety'],['sources','Sources'],['learn','Glossary & FAQ'],['about','About'],['get-help','Get Help Now'],['ramadan','Ramadan 2027']];
 const TITLES={home:'Nature & Wellness — A free guide to natural health options',terms:'Terms, Privacy & Disclaimer'};
 VIEWS.forEach(([k,l])=>TITLES[k]=TITLES[k]||l+' · Nature & Wellness');TITLES.terms+=' · Nature & Wellness';
 const NAV=[
@@ -1997,7 +2003,7 @@ $('#heroSearch').onsubmit=e=>{
 };
 function route(){
   if((location.hash.slice(1)||(location.pathname==='/'?'home':'')).split('?')[0]==='home')queueMicrotask(drawHome);
-  const PAGES={'/reverse-diabetes':'reversal','/wellness':'wellness','/conditions':'conditions','/my-plan':'plan','/compare':'terrain','/kitchen-guide':'guide','/safety':'safety'};
+  const PAGES={'/reverse-diabetes':'reversal','/wellness':'wellness','/conditions':'conditions','/my-plan':'plan','/compare':'terrain','/kitchen-guide':'guide','/safety':'safety','/get-help':'get-help','/ramadan':'ramadan'};
   let h=location.hash.slice(1)||PAGES[location.pathname]||'',sub=''; if(h.startsWith('wellness-')){sub=h;h='wellness'} if(h.startsWith('wellness?')){sub='wlResult';h='wellness'} if(h==='database')h='guide'; if(!VIEWS.some(v=>v[0]===h)&&h!=='terms') h='home';
   document.title=TITLES[h];
   const path=Object.keys(PAGES).find(p=>PAGES[p]===h)||'/';const cl=document.querySelector('link[rel=canonical]');if(cl)cl.href='https://natural-healing-atlas.vercel.app'+path;
@@ -2531,7 +2537,7 @@ function panels(c){
     <ul class="space-y-1.5">${c.taught.map(([k,t])=>`<li><b>${PR[k].name}:</b> ${t}</li>`).join('')}</ul></div>
     <div class="modern lensM text-sm"><div class="text-[10px] uppercase tracking-widest text-sage-700 font-bold mb-0.5">What modern evidence says</div>${c.modern}</div>
     <div class="mt-3 p-3 rounded-xl bg-sage-50 border border-sage-100 text-sm"><b class="text-sage-800">Reasonable to try alongside medical care</b><ul class="list-disc pl-5 mt-1 space-y-0.5">${c.safe.map(s=>`<li>${s}</li>`).join('')}</ul></div>
-    <div class="mt-3 p-3 rounded-xl bg-[#a33e30]/10 border border-[#a33e30]/20 text-sm text-[#7a261b]"><b>See a doctor:</b> ${c.doctor}</div>
+    <div class="mt-3 p-3 rounded-xl bg-[#a33e30]/10 border border-[#a33e30]/20 text-sm text-[#7a261b]"><b>See a doctor:</b> ${c.doctor} <a class="underline font-semibold" href="#get-help">Get help now</a></div>
     ${c.rev?'<div class="mt-3"><a href="#reversal" class="rv-cta">🔁 Open the Diabetes Reversal Programme →</a></div>':''}
     ${KGMAP[c.id]?`<div class="mt-3"><a href="#guide" class="pill-btn" data-kgopen="${KGMAP[c.id]}">🍲 See kitchen remedies in the Condition Guide →</a></div>`:''}`;
   if(!c.full)return [ov];
@@ -3568,6 +3574,7 @@ function wlFromURL(){
   else if(window.I18N){wlLang=I18N.lang==='hi'?'hi':'en';wlSet('nha:wl:lang',wlLang)}
   const got={};WL_Q.forEach(([k])=>{if(wlOk(k,q.get(k)))got[k]=q.get(k)});
   if(!Object.keys(got).length)return !!lg;
+  if(Object.entries(got).some(([k,v])=>wlAns[k]!==v)){wlScreen=[];wlSet('nha:wl:screen',[])}
   if(Object.keys(got).length)wlAns=Object.keys(got).length===WL_Q.length?got:{...(wlValid(wlAns)?wlAns:{}),...got};
   if(wlValid(wlAns)){wlSet('nha:wl:ans',wlAns);wlLv=wlAns.mobility}
   return true;
@@ -3612,6 +3619,7 @@ const WL_TEAM_HI=[
  ['चिकित्सीय योग और श्वास मार्गदर्शक',['साँस रोके बिना, रीढ़ के लिए सुरक्षित प्राणायाम','दीवार के सहारे संतुलन वाले आसन','ज़बरदस्ती आगे झुकना नहीं']]
 ];
 const WL_PAGE_HI={
+ helpline:WL_S.helpLine[1],
  qedit:'जवाब देखें या बदलें',
  kicker:'वरिष्ठजनों के लिए हड्डी और चलने-फिरने की सेहत',title:'मज़बूत हड्डियाँ, सधे हुए क़दम',intro:'बुज़ुर्गों के लिए एक कोमल दिनचर्या: जाना-पहचाना भारतीय भोजन, सहारे के साथ सुरक्षित व्यायाम और शांत साँस। पाँच सवालों के जवाब दें और इसे अपने हिसाब से ढालें।',
  share:'🔗 योजना का लिंक भेजें',remind:'⏰ रोज़ के फ़ोन रिमाइंडर लगाएँ',print:'🖨 फ्रिज चार्ट प्रिंट करें',start:'सवाल शुरू करें',see:'व्यायाम देखें',roles:'विशेषज्ञ भूमिकाएँ',
@@ -3626,6 +3634,51 @@ const wlP=en=>wlH()?(WL_HI[en]||en):en;                       /* plain text, cur
 const wlBi=(hi,en)=>wlH()?`<span class="wl-bi">${hi}<span class="wl-en" lang="en">${en}</span></span>`:en;
 const wlT=en=>wlBi(WL_HI[en]||en,en);                          /* Hindi with small English underneath */
 const wlExN=(x,l=wlLang)=>l==='hi'?WL_EX_HI[x.id].n:x.n;
+
+
+/* ---------- Safety screen: mandatory before any food routine. Stored on this device only, never in share links. ---------- */
+const WL_SCREEN=['thin','dm','ckd','nut','none'];
+let wlScreen=wlGet('nha:wl:screen',[]).filter(k=>WL_SCREEN.includes(k));
+const wlHas=k=>wlScreen.includes(k);
+const wlReady=()=>wlValid(wlAns)&&wlScreen.length>0;
+const wlS=(k,l)=>WL_S[k][l==='hi'?1:l==='ur'?2:0];
+/* Automatic swaps. CLINICAL RULES: change them only with the site owner's sign-off. */
+function wlSwap(steps,a,l,feel){
+  if(!wlScreen.length||wlHas('none'))return steps;
+  const S=k=>wlS(k,l),thin=wlHas('thin'),dm=wlHas('dm'),ckd=wlHas('ckd'),nut=wlHas('nut');
+  const soft=a.texture==='soft',egg=a.diet!=='lacto-veg',bp=a.focus==='cardiometabolic';
+  const join=(...x)=>x.filter(Boolean).join(' ');
+  return steps.map(s=>{
+    const o={...s,badges:[],notes:[]},mark=(b,e)=>{if(b&&!o.badges.includes(b))o.badges.push(b);if(e)o.notes.push(e)};
+    if(s.id==='sun'&&(thin||dm||nut)){ /* methi water out */
+      if(dm)mark('bSugar','eSugar');
+      if(thin)mark('bBleed','eBleed');
+      if(nut){mark('bNut','eSeed');mark('bNut','eNuts');if(!soft)o.notes.push('eChana')}
+      const kind=!nut?'Nuts':egg?'Egg':'Curd';
+      if(feel==='unwell'){o.n=S('restN');o.d=S('restD');o.s=S('restN')}
+      else{o.n=S('sunN');o.d=S(!nut?(soft?'sunNutsSoft':'sunNuts'):'sun'+kind);o.s=S('sunS'+kind)}
+      o.c=S('sunC');
+    }
+    if(s.id==='bf'&&nut){mark('bNut','eTil');
+      o.d=join(S(soft?(egg?'bfSoftEgg':'bfSoftVeg'):(egg?'bfEgg':'bfVeg')),bp&&S('noSugar'));o.s=S(soft?'bfSSoft':'bfS');o.a=S('bfA')}
+    if(s.id==='fruit'&&ckd){mark('bKidney','eKidney');
+      o.n=S('frN');o.d=S((nut?'frDN':'frD')+(soft?'Soft':''));o.s=S('frS');o.a=S('frA');o.c=S('frC')}
+    if(s.id==='lunch'&&nut&&a.diet!=='non-veg'){mark('bNut','eGreens');
+      const g=t=>t.replace(/palak\/methi/g,'palak').replace(/palak or methi/g,'palak').replace(/पालक या मेथी/g,'पालक').replace(/पालक\/मेथी/g,'पालक').replace(/methi, mustard/g,'mustard').replace(/मेथी, सरसों/g,'सरसों');
+      o.d=g(o.d);o.s=g(o.s);o.c=g(o.c)}
+    else if(s.id==='lunch'&&nut){const g=t=>t.replace(/methi, mustard/g,'mustard').replace(/मेथी, सरसों/g,'सरसों');o.c=g(o.c)}
+    if(s.id==='snack'){
+      if(!soft&&nut){mark('bNut','eMakhana');if(thin)mark('bBleed','eTea');
+        o.n=S('snN');o.d=join(S(thin?'snPlain':'snTea'),bp&&S('unsalted'));o.s=S('snS')}
+      else if(!soft&&thin){mark('bBleed','eTea');o.n=S('snMakN');o.d=join(S('snMak'),bp&&S('unsalted'));o.s=S('snSMak')}
+    }
+    if(s.id==='milk'){
+      if(thin)mark('bPinch','ePinch');
+      if(nut){mark('bNut','eNutmeg');o.n=S('mkN');o.d=join(S('mkD'),bp&&S('noSugarM'));o.s=S('mkS');o.c=''}
+    }
+    return o;
+  });
+}
 
 function wlRhythm(a,lang='en',feel='good'){
   const L=(en,hi)=>lang==='hi'?hi:en;
@@ -3675,9 +3728,9 @@ function wlRhythm(a,lang='en',feel='good'){
   if(feel!=='good'){const w=by('lunch');w.n=L('Lunch and rest','दोपहर का भोजन और आराम')}
   if(feel==='unwell'){
     const sun=by('sun');sun.n=L('Rest, water & soaked seeds','आराम, पानी और भीगे बीज');sun.d=L('No sun or breathing practice today. Stay indoors and sit. Take your soaked seeds and water as usual if you feel able.','आज धूप या प्राणायाम नहीं। अंदर बैठकर आराम करें। ठीक लगे तो भीगे बीज और पानी रोज़ की तरह लें।');sun.a=L('Open a window for fresh air and let someone know how you feel.','ताज़ी हवा के लिए खिड़की खोलें और किसी को अपनी तबीयत बताएँ।');
-    return steps.filter(x=>x.id!=='move');
+    return wlSwap(steps.filter(x=>x.id!=='move'),a,lang,feel);
   }
-  return steps;
+  return wlSwap(steps,a,lang,feel);
 }
 
 /* ---------- Read aloud (browser speech) ---------- */
@@ -3750,7 +3803,7 @@ function wlText(key){
   if(kind==='ex'){const x=WL_EX.find(e=>e.id===id),h=WL_EX_HI[id],s=wlH()?h:x;
     return [wlExN(x),...s.steps,wlP('Reps')+': '+(wlFeel()==='stiff'&&WL_GENTLE[id]?WL_GENTLE[id][wlH()?1:0]:s.reps),wlP('Breathing')+': '+s.breath,wlP('Safety warning')+': '+s.safe]}
   const s=wlRhythm(wlAns,wlLang,wlFeel()).find(m=>m.id===id);
-  return [s.t,s.n,s.d,s.a,s.c.replace('*','')].filter(Boolean);
+  return [s.t,s.n,s.d,...(s.notes||[]).map(k=>wlS(k,wlLang)),s.a,s.c.replace('*','')].filter(Boolean);
 }
 async function wlRead(btn){
   if(btn===wlBtn)return wlStop();
@@ -3808,7 +3861,7 @@ async function wlCount(btn){
 
 /* ---------- WhatsApp check-in ---------- */
 function wlCheckinText(){
-  const hi=wlH(), meals=wlDay('nha:wl:done').ids, ex=wlDay('nha:wl:ex').ids, ok=wlValid(wlAns);
+  const hi=wlH(), meals=wlDay('nha:wl:done').ids, ex=wlDay('nha:wl:ex').ids, ok=wlReady();
   const date=new Date().toLocaleDateString(hi?'hi-IN':'en-GB',{day:'numeric',month:'long',year:'numeric'});
   const list=wlToday(ok?wlRoutine(wlAns):WL_EX), did=WL_EX.filter(x=>ex.includes(x.id));
   const out=[hi?`🌿 आज की मेरी प्रगति (${date})`:`🌿 My progress today (${date})`,''];
@@ -3890,7 +3943,16 @@ function wlGroceries(a){
    ['coco','Tender coconuts (only if safe for you: see the 11 AM note)','नारियल पानी (केवल अगर आपके लिए सुरक्षित हो: 11 बजे की सावधानी देखें)'],
    ['spice','Turmeric, cardamom, whole nutmeg, a little cow ghee','हल्दी, इलायची, साबुत जायफल, थोड़ा गाय का घी']
   ];
-  return g.filter(Boolean);
+  const thin=wlHas('thin'),dm=wlHas('dm'),ckd=wlHas('ckd'),nut=wlHas('nut'),softT=a.texture==='soft';
+  return g.filter(Boolean).flatMap(row=>{const id=row[0];
+    if(id==='methi'&&(thin||dm||nut))return [];
+    if((id==='nuts'||id==='til'||(id==='makhana'&&!softT))&&nut)return [];
+    if(id==='tulsi'&&thin)return [];
+    if(id==='coco'&&ckd)return [];
+    if(id==='fruit'&&ckd)return [['fruit','Apples or pears (7), a few lemons','सेब या नाशपाती (7), कुछ नींबू']];
+    if(id==='greens'&&nut)return [['greens','Greens: palak, mustard or amaranth, 1 kg','हरी पत्तेदार सब्ज़ी: पालक, सरसों या चौलाई, 1 किलो']];
+    if(id==='spice'&&nut)return [['spice','Turmeric, cardamom, a little cow ghee','हल्दी, इलायची, थोड़ा गाय का घी']];
+    return [row]});
 }
 const WL_PREP=[
  ['p1','Soak 1 teaspoon of methi seeds in a covered glass of water.','1 छोटी चम्मच मेथी दाना ढके गिलास में भिगोएँ।'],
@@ -3898,11 +3960,11 @@ const WL_PREP=[
  ['p3','Rinse and soak moong dal for tomorrow’s chilla, khichdi or soup (keep it in the fridge in hot weather).','कल के चीले, खिचड़ी या सूप के लिए मूंग दाल धोकर भिगोएँ (गर्मी में फ्रिज में रखें)।']
 ];
 function wlDrawPrep(){
-  const hi=wlH(),open=$('#wlPrep details')?.open,ok=wlValid(wlAns),got=wlGet('nha:wl:shop',[]),night=wlDay('nha:wl:night').ids;
+  const hi=wlH(),open=$('#wlPrep details')?.open,ok=wlReady(),got=wlGet('nha:wl:shop',[]),night=wlDay('nha:wl:night').ids;
   const row=(attr,id,en,h,on)=>`<li><label class="wl-opt !min-h-[52px]"><input type="checkbox" ${attr}="${id}" ${on?'checked':''}><span>${wlBi(h,en)}</span></label></li>`;
   $('#wlPrep').innerHTML=`<details class="card p-4 sm:p-6" ${open?'open':''}><summary class="cursor-pointer text-2xl font-bold text-obsidian-900 serif">🛒 ${hi?'हफ़्ते का राशन और रात की तैयारी':'Weekly groceries & night-before prep'}</summary>
    <h3 class="text-xl font-bold text-obsidian-900 mt-4">${wlBi('रात की 2 मिनट की तैयारी','Night-before 2-minute prep')}</h3>
-   <ul class="mt-2 space-y-2">${WL_PREP.map(([id,en,h])=>row('data-night',id,en,h,night.includes(id))).join('')}</ul>
+   <ul class="mt-2 space-y-2">${ok?WL_PREP.filter(([id])=>!(id==='p1'&&(wlHas('thin')||wlHas('dm')||wlHas('nut')))&&!(id==='p2'&&wlHas('nut'))).map(([id,en,h])=>row('data-night',id,en,h,night.includes(id))).join(''):`<li class="text-base">${wlBi(wlS('need','hi'),wlS('need','en'))}</li>`}</ul>
    <h3 class="text-xl font-bold text-obsidian-900 mt-5">${wlBi('इस हफ़्ते की ख़रीदारी','This week’s shopping')}</h3>
    ${ok?`<p class="text-sm text-stone-600">${wlBi('एक व्यक्ति के लिए अंदाज़न मात्रा। एलर्जी हो या डॉक्टर ने मना किया हो तो वह चीज़ छोड़ दें।','Rough amounts for one person. Leave out anything you are allergic to or told to avoid.')}</p>
    <ul class="mt-2 grid sm:grid-cols-2 gap-2">${wlGroceries(wlAns).map(([id,en,h])=>row('data-shop',id,en,h,got.includes(id))).join('')}</ul>
@@ -3911,10 +3973,11 @@ function wlDrawPrep(){
 
 /* ---------- Daily reminders (.ics calendar file) ---------- */
 function wlIcs(){
+  const water=wlHas('thin')||wlHas('dm')||wlHas('nut');
   const hi=wlH(),d=new Date(),p=n=>String(n).padStart(2,'0'),day=''+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate());
   const stamp=d.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',url=location.origin+'/#wellness';
   const ev=[
-   ['sun','073000',hi?'🌞 सुबह की धूप और मेथी पानी':'🌞 Morning sun & methi water',hi?'थोड़ी धूप लें और भीगी मेथी का पानी पिएँ।':'A little sunlight and your soaked methi water.'],
+   ['sun','073000',water?(hi?'🌞 सुबह की धूप और गुनगुना पानी':'🌞 Morning sun & warm water'):hi?'🌞 सुबह की धूप और मेथी पानी':'🌞 Morning sun & methi water',water?(hi?'थोड़ी धूप लें और सादा गुनगुना पानी पिएँ।':'A little sunlight and plain warm water.'):hi?'थोड़ी धूप लें और भीगी मेथी का पानी पिएँ।':'A little sunlight and your soaked methi water.'],
    ['move','103000',hi?'🌿 घर पर हड्डियों का व्यायाम':'🌿 Home bone routine',hi?'धीरे-धीरे, सहारे के साथ। चक्कर या तबीयत ठीक न हो तो आज आराम करें।':'Slowly and with support. If dizzy or unwell, rest today.'],
    ['dinner','193000',hi?'🍲 जल्दी और हल्का रात का भोजन':'🍲 Early, light dinner',hi?'आराम से बैठकर खाएँ।':'Sit comfortably and eat unhurried.']
   ];
@@ -3927,6 +3990,7 @@ function wlIcs(){
   return lines.map(fold).join('\r\n')+'\r\n';
 }
 function wlReminders(){
+  if(!wlReady()){wlMsg(wlS('need','en'));return}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([wlIcs()],{type:'text/calendar;charset=utf-8'}));a.download='daily-wellness-reminders.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
   $('#wlShare').innerHTML=`<p class="text-base font-semibold text-sage-700">${wlBi('रिमाइंडर फ़ाइल डाउनलोड हो गई। उसे खोलें और “Add All” या “कैलेंडर में जोड़ें” चुनें: 7:30 सुबह, 10:30 सुबह और 7:30 शाम।','Reminder file downloaded. Open it and choose “Add All” or “Add to calendar”: 7:30 AM, 10:30 AM and 7:30 PM.')}</p><p class="text-sm text-stone-600">${wlBi('यह कैलेंडर सूचना है, घड़ी का अलार्म नहीं। कुछ Android फ़ोन पर फ़ाइल न खुले तो Google Calendar को कंप्यूटर पर खोलकर इंपोर्ट करें।','These are calendar notifications, not clock alarms. If an Android phone cannot open the file, import it into Google Calendar from a computer.')}</p>`;
 }
@@ -3958,13 +4022,22 @@ function wlSub(id,a,feel,l){
    dinner:['Moong Dal Khichdi, Desi Ghee (मूंग दाल खिचड़ी)','मूंग दाल खिचड़ी, देसी घी (Khichdi, Ghee)','مونگ دال کھچڑی، دیسی گھی (Khichdi, Ghee)'],
    milk:['Haldi (turmeric) & Jaiphal (nutmeg) milk','हल्दी-जायफल दूध (Haldi, Jaiphal Doodh)','ہلدی جائفل دودھ (Haldi, Jaiphal Doodh)']
   }[id];
-  const i={en:0,hi:1,ur:2}[l]||0;return T[i]+(T.length>3?T[3+i]:'');
+  const i={en:0,hi:1,ur:2}[l]||0;
+  const nut=wlHas('nut'),thin=wlHas('thin'),out=T[i]+(T.length>3?T[3+i]:'');
+  if(id==='sun'&&(thin||wlHas('dm')||nut))return T[i]+wlS(!nut?'subWater':a.diet!=='lacto-veg'?'subEgg':'subCurd',l);
+  if(id==='bf'&&nut)return wlS('bfSub',l);
+  if(id==='fruit'&&wlHas('ckd'))return wlS('frSub',l);
+  if(id==='snack'&&!soft&&(nut||thin))return wlS(nut?'snSub':'snSubMak',l);
+  if(id==='milk'&&nut)return wlS('mkSub',l);
+  if(id==='lunch'&&nut)return out.replace(/Palak or Methi/g,'Palak').replace(/पालक या मेथी/g,'पालक').replace(/پالک یا میتھی/g,'پالک');
+  return out;
 }
 const WL_UR={'Print Plan':'پلان پرنٹ کریں','Save as PDF':'PDF محفوظ کریں','Choose Save as PDF in the print window':'پرنٹ ونڈو میں Save as PDF چنیں','Customize Routine':'معمول بدلیں','Clinical Safety Caution':'طبی احتیاط','Listen to audio guide':'آواز میں سنیں','Rest':'آرام','Food photos: Wikimedia Commons':'کھانے کی تصاویر: Wikimedia Commons',
  'Morning awakening':'صبح کا آغاز','Core habit':'بنیادی عادت','Breakfast':'ناشتہ','Dietary routine':'غذائی معمول','Mobility & strength':'حرکت اور طاقت','Movement':'ورزش','Mid-morning':'دوپہر سے پہلے','Midday meal':'دوپہر کا کھانا','Evening snack':'شام کا ناشتہ','Dinner':'رات کا کھانا','Wind-down':'سونے کی تیاری','Sleep routine':'نیند کا معمول'};
 const WL_PH={sun:['Liat Portal for Foodie Disorder - Raw almonds in a bowl.jpg','HaJunkiyada','CC BY-SA 4.0'],bf:['Ragi Porridge.jpg','DaCentaur','CC BY-SA 3.0'],fruit:['Sliced pawpaw.jpg','Halima Waziri','CC BY-SA 4.0'],lunch:['Indian Vegetarian Thali with Roti and Curries.jpg','Vanshiikaa','CC BY-SA 4.0'],lunchNv:['Rice and fish curry.jpg','Dolon Prova','CC BY-SA 4.0'],snack:['Phool Makhana (Roasted Fox Nuts).jpg','Sannidhishetty','CC BY-SA 4.0'],snackSoft:['Moringa oleifera drumstick pods.JPG','Erector','CC BY-SA 4.0'],dinner:['MoongDal Khichdi.jpg','Mrudit161187','CC BY-SA 4.0'],milk:['Golden turmeric latte - Hello My Moon 2024-04-07.jpg','Andy Li','CC0']};
 function wlThumb(id,a){
   if(id==='move'){const x=wlToday(wlRoutine(a))[0];return x?`<img class="rt-thumb" src="images/wellness/${x.file}.webp" alt="" loading="lazy">`:''}
+  if((id==='sun'&&wlHas('nut'))||(id==='fruit'&&wlHas('ckd'))||(id==='snack'&&a.texture!=='soft'&&wlHas('nut')))return '';
   const p=WL_PH[id==='lunch'&&a.diet==='non-veg'?'lunchNv':id==='snack'&&a.texture==='soft'?'snackSoft':id];
   return p?`<img class="rt-thumb" src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(p[0])}?width=360" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:'';
 }
@@ -3977,16 +4050,19 @@ const WL_SAMPLE={mobility:'independent',focus:'bones',spine:'no',diet:'lacto-veg
 const UR_TITLE={sun:'صبح کی دھوپ، انولوم ولوم اور بھیگے بیج',bf:'کیلشیم سے بھرپور ناشتہ',move:'ہڈیوں اور حرکت کی 15 منٹ کی ورزش',fruit:'پھل اور ناریل پانی',lunch:'دوپہر کا کھانا اور مختصر چہل قدمی'};
 function drawHome(){
   const box=$('#rhythmCard');if(!box)return;
-  const l=uiLang(),L=(en,hi,ur)=>l==='hi'?hi:l==='ur'?ur:en,ok=wlValid(wlAns),a=ok?wlAns:WL_SAMPLE,feel=wlFeel();
+  const l=uiLang(),L=(en,hi,ur)=>l==='hi'?hi:l==='ur'?ur:en,ok=wlReady(),a=ok?wlAns:WL_SAMPLE,feel=wlFeel();
+  if(!ok){box.innerHTML=`<div class="rt-card"><span class="rt-eyebrow">${L('Today’s routine','आज की दिनचर्या','آج کا معمول')}</span>
+   <h2 class="serif rt-h">${L('Your Daily Rhythm','आपकी रोज़ की दिनचर्या','آپ کا روزانہ معمول')}</h2><p class="rt-note">${wlS('needHome',l)}</p>
+   <a class="hx-cta rt-open" href="#wellness">${wlS('needBtn',l)} <span aria-hidden="true">${l==='ur'?'←':'→'}</span></a></div>`;return}
   const steps=wlRhythm(a,l==='hi'?'hi':'en',feel),done=ok?wlDay('nha:wl:done').ids:[],n=steps.filter(x=>done.includes(x.id)).length,pct=Math.round(n/steps.length*100);
-  const title=x=>{if(l!=='ur')return x.n;if(feel==='unwell'&&x.id==='sun')return 'آرام، پانی اور بھیگے بیج';if(feel==='stiff'&&x.id==='move')return 'مختصر اور ہلکی بیٹھ کر ورزش';if(feel!=='good'&&x.id==='lunch')return 'دوپہر کا کھانا اور آرام';return UR_TITLE[x.id]||x.n};
+  const title=x=>{if(l!=='ur')return x.n;if(x.badges&&x.badges.length&&I18N.has(x.n))return I18N.has(x.n);if(feel==='unwell'&&x.id==='sun')return 'آرام، پانی اور بھیگے بیج';if(feel==='stiff'&&x.id==='move')return 'مختصر اور ہلکی بیٹھ کر ورزش';if(feel!=='good'&&x.id==='lunch')return 'دوپہر کا کھانا اور آرام';return UR_TITLE[x.id]||x.n};
   const chips=[['good','☀️',L('Energetic','चुस्त','چاق و چوبند')],['stiff','🛋️',L('Stiff','अकड़न','اکڑاؤ')],['unwell','🤒',L('Unwell','तबीयत ख़राब','طبیعت خراب')]];
   box.innerHTML=`<div class="rt-card">
    <span class="rt-eyebrow">${L('Today’s routine','आज की दिनचर्या','آج کا معمول')}</span>
    <h2 class="serif rt-h">${L('Your Daily Rhythm','आपकी रोज़ की दिनचर्या','آپ کا روزانہ معمول')}</h2>
    <div class="rt-chips" role="group" aria-label="${L('How are you feeling today?','आज आप कैसा महसूस कर रहे हैं?','آج آپ کیسا محسوس کر رہے ہیں؟')}">${chips.map(([k,i,t])=>`<button type="button" data-hfeel="${k}" aria-pressed="${feel===k}"><span aria-hidden="true">${i}</span> ${t}</button>`).join('')}</div>
-   ${feel==='unwell'?`<p class="rt-alert" role="alert">${L('Rest today. No exercises. Call emergency services for chest pain, breathlessness, fainting, a drooping face, a weak arm or leg, trouble speaking, a sudden severe headache or a fall.','आज आराम करें। कोई व्यायाम नहीं। सीने में दर्द, साँस फूलना, बेहोशी, चेहरा टेढ़ा होना, हाथ या पैर में कमज़ोरी, बोलने में दिक्कत, अचानक तेज़ सिरदर्द या गिरने पर तुरंत आपातकालीन सेवा को फ़ोन करें।','آج آرام کریں، کوئی ورزش نہیں۔ سینے میں درد، سانس پھولنا، بے ہوشی، چہرہ ٹیڑھا ہونا، بازو یا ٹانگ میں کمزوری، بولنے میں دشواری، اچانک شدید سر درد یا گرنے پر فوراً ایمرجنسی سروس کو فون کریں۔')}</p>`:''}
-   <ol class="rt-list">${steps.slice(0,3).map(x=>{const on=done.includes(x.id);return `<li class="${on?'on':''}"><label class="rt-check"><input type="checkbox" data-home="${x.id}" ${on?'checked':''} ${ok?'':'disabled'} aria-label="${esc(title(x))}"></label><div class="rt-txt"><b><bdi dir="ltr">${x.t}</bdi> • ${title(x)}</b><span>${wlSub(x.id,a,feel,l)}</span>${x.id==='fruit'&&x.c?`<span class="rt-warn">⚠ ${x.c.replace('*','')}</span>`:''}</div>${wlThumb(x.id,a)}</li>`}).join('')}</ol>
+   ${feel==='unwell'?`<p class="rt-alert" role="alert">${L('Rest today. No exercises. Call emergency services for chest pain, breathlessness, fainting, a drooping face, a weak arm or leg, trouble speaking, a sudden severe headache or a fall.','आज आराम करें। कोई व्यायाम नहीं। सीने में दर्द, साँस फूलना, बेहोशी, चेहरा टेढ़ा होना, हाथ या पैर में कमज़ोरी, बोलने में दिक्कत, अचानक तेज़ सिरदर्द या गिरने पर तुरंत आपातकालीन सेवा को फ़ोन करें।','آج آرام کریں، کوئی ورزش نہیں۔ سینے میں درد، سانس پھولنا، بے ہوشی، چہرہ ٹیڑھا ہونا، بازو یا ٹانگ میں کمزوری، بولنے میں دشواری، اچانک شدید سر درد یا گرنے پر فوراً ایمرجنسی سروس کو فون کریں۔')}<br><a class="underline font-semibold" href="#get-help">${L('Get help now','अभी मदद लें','ابھی مدد لیں')}</a></p>`:''}
+   <ol class="rt-list">${steps.slice(0,3).map(x=>{const on=done.includes(x.id);return `<li class="${on?'on':''}"><label class="rt-check"><input type="checkbox" data-home="${x.id}" ${on?'checked':''} ${ok?'':'disabled'} aria-label="${esc(title(x))}"></label><div class="rt-txt"><b><bdi dir="ltr">${x.t}</bdi> • ${title(x)}</b><span>${wlSub(x.id,a,feel,l)}</span>${(x.badges||[]).map(b=>`<span class="tag">${wlS(b,l)}</span>`).join(' ')}${x.id==='fruit'&&x.c?`<span class="rt-warn">⚠ ${x.c.replace('*','')}</span>`:''}</div>${wlThumb(x.id,a)}</li>`}).join('')}</ol>
    <p class="rt-note">${ok?L('Read each step’s safety caution on the full page before you try it.','हर क़दम अपनाने से पहले पूरे पेज पर उसकी सावधानी पढ़ें।','ہر قدم اپنانے سے پہلے پورے صفحے پر اس کی احتیاط پڑھیں۔'):L('This is a sample day. Answer five questions to make it yours and tick off steps.','यह एक नमूना दिन है। अपनी दिनचर्या बनाने और निशान लगाने के लिए पाँच सवालों के जवाब दें।','یہ ایک نمونے کا دن ہے۔ اپنا معمول بنانے اور نشان لگانے کے لیے پانچ سوالوں کے جواب دیں۔')}</p>
    <div class="rt-prog"><span>${L(`${n} of ${steps.length} completed today • ${pct}%`,`आज ${steps.length} में से ${n} पूरे • ${pct}%`,`آج ${steps.length} میں سے ${n} مکمل • ${pct}%`)}</span><span aria-hidden="true">${steps.map(x=>`<i class="${done.includes(x.id)?'on':''}">✓</i>`).join('')}</span></div>
    <div class="rt-bar" aria-hidden="true"><i style="width:${pct}%"></i></div>
@@ -4000,8 +4076,10 @@ $('#rhythmCard').addEventListener('change',e=>{const c=e.target.closest('[data-h
 const wlDay=k=>{const d=wlGet(k,{}),today=ymd(new Date());return d.date===today?d:{date:today,ids:[]}};
 function wlTick(k,id,on){const d=wlDay(k);d.ids=d.ids.filter(i=>i!==id);if(on)d.ids.push(id);wlSet(k,d)}
 function wlDrawForm(){
-  const picked=Object.fromEntries(new FormData($('#wlForm')));
-  $('#wlForm').innerHTML=WL_Q.map(([k,q,o])=>`<fieldset><legend class="serif text-2xl font-semibold text-obsidian-900 mb-2">${wlT(q)}</legend><div class="grid gap-3 ${o.length===3?'sm:grid-cols-3':'sm:grid-cols-2'}">${o.map(([v,l])=>`<label class="wl-opt"><input type="radio" name="wl_${k}" value="${v}" ${(picked['wl_'+k]||wlAns[k])===v?'checked':''}>${wlT(l)}</label>`).join('')}</div></fieldset>`).join('')+`<button type="submit" class="pill-btn on wl-big w-full sm:w-auto !px-10">${wlT('Make my daily rhythm')}</button>`;
+  const fd=new FormData($('#wlForm')),picked=Object.fromEntries(fd),sel=fd.getAll('wl_screen').length?fd.getAll('wl_screen'):wlScreen;
+  const lg=uiLang()==='hi'?'hi':'en';
+  const screen=`<fieldset id="wlScreen" class="card p-2 sm:p-4 border-s-8 border-[#a33e30]"><legend class="serif text-2xl font-semibold text-obsidian-900 px-1">${wlS('q',lg)}</legend><p class="text-sm text-stone-700 mb-3">${wlS('qsub',lg)}</p><div class="grid gap-3 sm:grid-cols-2">${WL_SCREEN.map(k=>`<label class="wl-opt"><input type="checkbox" name="wl_screen" value="${k}" ${sel.includes(k)?'checked':''}><span>${wlS(k,lg)}${k==='ckd'?`<small class="block text-stone-600">${wlS('ckdHint',lg)}</small>`:''}</span></label>`).join('')}</div></fieldset>`;
+  $('#wlForm').innerHTML=WL_Q.map(([k,q,o])=>`<fieldset><legend class="serif text-2xl font-semibold text-obsidian-900 mb-2">${wlT(q)}</legend><div class="grid gap-3 ${o.length===3?'sm:grid-cols-3':'sm:grid-cols-2'}">${o.map(([v,l])=>`<label class="wl-opt"><input type="radio" name="wl_${k}" value="${v}" ${(picked['wl_'+k]||wlAns[k])===v?'checked':''}>${wlT(l)}</label>`).join('')}</div></fieldset>`).join('')+screen+`<button type="submit" class="pill-btn on wl-big w-full sm:w-auto !px-10">${wlT('Make my daily rhythm')}</button>`;
 }
 const wlBadge=()=>wlAns.spine==='yes'?`<span class="inline-block px-3 py-1 rounded-full bg-[#8c2318] text-white text-sm font-bold">🛡 ${wlT('Spine-Safe Filter Active')}</span>`:'';
 const wlListen=key=>`<button type="button" class="pill-btn wl-big" data-say="${key}">🔊 ${wlP('Listen')}</button>`;
@@ -4009,8 +4087,8 @@ function wlDrawResult(){
   const box=$('#wlResult'), top=`<div class="flex flex-wrap gap-3 mt-4">${wlCheckinBtn()}</div>`;
   /* returning visitors see today first; the five questions move below */
   const plan=$('#wellness-planner'),feelBox=$('#wlFeel');
-  if(wlValid(wlAns))box.after(plan);else feelBox.before(plan);
-  if(!wlValid(wlAns)){box.innerHTML='';$('#wlPrint').innerHTML='';return}
+  if(wlReady())box.after(plan);else feelBox.before(plan);
+  if(!wlReady()){const lg=uiLang()==='hi'?'hi':'en';box.innerHTML=wlValid(wlAns)?`<p class="card p-4 border-s-8 border-[#a33e30] text-base font-semibold" role="status">${wlS('need',lg)}</p>`:'';$('#wlPrint').innerHTML='';return}
   const a=wlAns,hi=wlH(),feel=wlFeel(),en=wlRhythm(a,'en',feel),steps=wlRhythm(a,wlLang,feel),done=wlDay('nha:wl:done'),wEn=wlRhythm(a),wk=wlRhythm(a,wlLang);
   const label=WL_Q.map(([k,,o])=>{const l=o.find(x=>x[0]===a[k])[1];return k==='spine'?wlP('Back history')+': '+wlP(l):wlP(l)});
   const warn='Forward-bending poses (Paschimottanasana, Uttanasana, toe touches), sit-ups, deep twists and the Pelvic Bridge are left out. Please get your doctor or physiotherapist’s clearance before starting. New or sudden back pain needs prompt medical review.';
@@ -4022,11 +4100,13 @@ function wlDrawResult(){
    ${a.texture==='soft'?`<p class="mt-3 text-sm text-stone-700">${wlT('Coughing or choking when you swallow is not just a chewing problem: please see a doctor for a swallowing assessment.')}</p>`:''}
    <div class="rt-tools"><div class="rt-meter"><p id="wlProg" aria-live="polite"></p><div class="rt-bar" aria-hidden="true"><i id="wlBar"></i></div></div>
      <div class="rt-actions wl-noprint"><button type="button" data-act="print">🖨️ ${T('Print Plan','प्लान छापें')}</button><button type="button" data-act="print" title="${T('Choose Save as PDF in the print window','प्रिंट विंडो में Save as PDF चुनें')}">↓ ${T('Save as PDF','PDF सेव करें')}</button><button type="button" data-act="custom">⚙️ ${T('Customize Routine','दिनचर्या बदलें')}</button></div></div>
+   ${wlHas('ckd')?`<p class="mt-4 p-4 rounded-xl border-s-8 border-[#a33e30] bg-[#a33e30]/5 text-base font-semibold">${wlBi(wlS('kidneyTop','hi'),wlS('kidneyTop','en'))}</p>`:''}
    <ol class="tl">${steps.map((s,i)=>{const on=done.ids.includes(s.id),e=en[i],tag=WL_TAG[s.id];return `<li>
      <div class="tl-axis"><span class="tl-time">${s.t}</span><span class="tl-ico" aria-hidden="true">${WL_ICON[s.id]}</span><label class="rt-check"><input type="checkbox" data-wl="${s.id}" ${on?'checked':''} aria-label="${esc(s.n)}"></label></div>
      <article class="tl-card ${on?'wl-done':''}" data-wlcard>
        <div class="tl-head"><div class="min-w-0"><p class="tl-eyebrow">${T(tag[0][0],tag[0][1])}</p><h3 class="serif">${wlBi(s.n,e.n)}</h3><p class="tl-sub" ${ul==='ur'?'lang="ur" dir="rtl"':''}>${wlSub(s.id,a,feel,ul==='ur'?'ur':wlLang)}</p></div>${wlThumb(s.id,a)}</div>
        <div class="tl-desc">${wlBi(s.d,e.d)}</div>
+       ${s.badges&&s.badges.length?`<div class="mt-2"><p class="flex flex-wrap gap-2">${s.badges.map(b=>`<span class="tag">🔄 ${wlBi(wlS(b,'hi'),wlS(b,'en'))}</span>`).join('')}</p>${s.notes.map(k=>`<p class="text-stone-700 mt-1" style="font-size:.875rem;line-height:1.45">${wlBi(wlS(k,'hi'),wlS(k,'en'))}</p>`).join('')}</div>`:''}
        ${s.id==='move'?wlMoves(a,wlLang):''}
        <div class="tl-advice ${s.c?'':'one'}"><div class="tl-anchor"><b>🌿 ${wlP('Nature & Lifestyle Anchor')}</b>${wlBi(s.a,e.a)}</div>${s.c?`<div class="tl-caution"><b>⚠️ ${T('Clinical Safety Caution','सेहत से जुड़ी सावधानी')}</b>${wlBi(s.c,e.c)}</div>`:''}</div>
        <div class="tl-foot"><button type="button" class="tl-listen wl-noprint" data-say="meal:${s.id}">▶ ${T('Listen to audio guide','आवाज़ में सुनें')}</button><span class="tl-badge">★ ${feel==='unwell'&&s.id==='sun'?T('Rest','आराम'):T(tag[1][0],tag[1][1])}</span></div>
@@ -4119,18 +4199,23 @@ function wlDrawPage(){
 function wlAll(){wlStop();wlVoiceBar();wlDrawPage();wlDrawForm();wlDrawFeel();wlDrawResult();wlDrawEx();wlDrawWeek();wlDrawPrep();wlDrawInstall();wlDrawTeam();drawHome();$('#wlShare').innerHTML='';$('#wlErr').textContent='';wlAttrs()}
 function wlPickLang(l){window.I18N&&I18N.lang==='ur'?I18N.setLang(l):wlSetLang(l)} /* leaving Urdu switches the whole site */
 /* The five questions fold into a drop-down once there is a plan. */
-function wlFold(){$('#wellness-planner').open=!wlValid(wlAns)}
+function wlFold(){$('#wellness-planner').open=!wlReady()}
 function wlSetLang(l){wlLang=l==='hi'?'hi':'en';wlSet('nha:wl:lang',wlLang);wlAll()}
 
 const wlMsg=t=>{$('#wlShare').innerHTML=`<p class="text-base font-semibold text-[#8c2318]">${wlT(t)}</p>`};
 async function wlShare(){
-  if(!wlValid(wlAns)){wlMsg('Answer the five questions first, then share.');return}
+  if(!wlReady()){wlMsg('Answer the five questions first, then share.');return}
   const url=wlLink();let copied=false;try{await navigator.clipboard.writeText(url);copied=true}catch(e){}
   $('#wlShare').innerHTML=`<p class="text-base font-semibold text-sage-700">${wlP(copied?'Link copied.':'Copy this link:')} ${wlP('It contains the five answers, including health details, so send it only to family.')}</p><div class="flex flex-wrap gap-2 mt-2"><input readonly aria-label="Plan link" value="${esc(url)}" class="!w-full sm:!w-auto sm:grow"><a class="pill-btn on wl-big" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=${encodeURIComponent(wlP('Your daily wellness plan')+': '+url)}">${wlP('Send on WhatsApp')}</a></div>`;
 }
-function wlPrint(){if(!wlValid(wlAns)){wlMsg('Answer the five questions first, then print.');return}wlStop();document.body.classList.add('printing-fridge');window.print()}
+function wlPrint(){if(!wlReady()){wlMsg('Answer the five questions first, then print.');return}wlStop();document.body.classList.add('printing-fridge');window.print()}
+/* "None of these" and the other boxes exclude each other */
+$('#wlForm').addEventListener('change',e=>{if(e.target.name!=='wl_screen'||!e.target.checked)return;const none=e.target.value==='none';$$('#wlForm [name=wl_screen]').forEach(c=>{if((c.value==='none')!==none)c.checked=false})});
 $('#wlForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),a={};WL_Q.forEach(([k])=>a[k]=f.get('wl_'+k));
   if(!wlValid(a)){$('#wlErr').textContent=wlP('Please answer all five questions.');return}
+  let sc=f.getAll('wl_screen');
+  if(!sc.length){$('#wlErr').textContent=wlS('err',uiLang()==='hi'?'hi':uiLang()==='ur'?'ur':'en');$('#wlScreen').scrollIntoView({behavior:'smooth'});return}
+  wlScreen=sc;wlSet('nha:wl:screen',sc);wlSet('nha:wl:shop',[]);wlSet('nha:wl:night',{});
   wlStop();$('#wlErr').textContent='';$('#wlShare').innerHTML='';wlAns=a;wlSet('nha:wl:ans',a);wlSet('nha:wl:done',{date:ymd(new Date()),ids:[]});wlLv=a.mobility;wlArea='all';
   if(location.search||location.hash.startsWith('#wellness?'))history.replaceState(null,'',location.pathname+'#wellness');
   wlLog();wlDrawResult();wlDrawEx();wlDrawWeek();wlDrawPrep();drawHome();wlFold();$('#wlFeel').scrollIntoView({behavior:'smooth'});$('#wlResultH').focus({preventScroll:true})});
@@ -4181,6 +4266,7 @@ function onLang(l){
   requestAnimationFrame(fitNav);
   try{wlSetLang(l)}catch(e){} /* Urdu renders the English page, which the translator then turns into Urdu */
   try{drawHome()}catch(e){console.error(e)}
+  try{window.helpDraw&&helpDraw()}catch(e){console.error(e)}
 }
 $('#view-sources').lastElementChild.querySelector('ul')?.insertAdjacentHTML('beforeend',`<li>Daily rhythm food photos (home card and Senior Wellness), Wikimedia Commons: ${wlCredits()}</li>`);
 $('#view-sources').lastElementChild.querySelector('ul')?.insertAdjacentHTML('beforeend','<li>Senior Wellness exercise pictures: AI-generated illustrations (Google Gemini), provided by the site author. They show the general idea; follow the written steps and safety notes.</li><li>Senior Wellness exercise videos: AI-generated (Google Gemini), provided by the site author. They show the general idea; follow the written steps and safety notes.</li>');setLens('both');route();
@@ -4192,6 +4278,7 @@ $('#view-sources').lastElementChild.querySelector('ul')?.insertAdjacentHTML('bef
 I18N.boot({DB,PR,COND,RISKS,onLang});
 onLang();
 </script>
+<script src="help.js"></script>
 <script src="guide.js"></script>
 <script src="mealplan.js"></script>
 <script src="reversal.js"></script>

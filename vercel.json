@@ -47,6 +47,14 @@
     {
       "source": "/safety",
       "destination": "/"
+    },
+    {
+      "source": "/get-help",
+      "destination": "/"
+    },
+    {
+      "source": "/ramadan",
+      "destination": "/"
     }
   ]
 }

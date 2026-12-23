@@ -196,7 +196,7 @@ const COND=[
   w:{dia:care('Raisins are concentrated sugar: take 4–5 or skip them.'),kid:care('Contains potassium, phosphorus and oxalate.')},note:'Do not use with a nut allergy.'}
 ]},
 {id:'sleep',tab:'adult',icon:'🌙',ph:'milk',n:'Stress, Anxiety & Poor Sleep',pick:'Jaiphal-Haldi Milk · Tulsi Tea · Almonds',
- doctor:'Talk to a doctor if poor sleep, worry or low mood lasts more than 2 weeks, or if you snore loudly and wake gasping. If you have thoughts of harming yourself, call your local emergency number or a crisis line now (India: Tele-MANAS 14416).',
+ doctor:'Talk to a doctor if poor sleep, worry or low mood lasts more than 2 weeks, or if you snore loudly and wake gasping. If you have thoughts of harming yourself, call your local emergency number or a crisis line now.',
  r:[
  {id:'z-milk',ing:'milk',ph:'milk',en:'Warm Nutmeg-Turmeric Milk',hi:'Jaiphal wala Haldi Doodh',
   why:'A warm, familiar bedtime drink helps the body wind down; the sleep evidence for these spices themselves is weak.',
@@ -289,7 +289,7 @@ function drawRemedies(){
  if(!c){box.innerHTML='<p class="kg-hint">👆 Tap a condition above to see its kitchen remedies.</p>';return}
  const list=hide?c.r.filter(r=>!flags(r).length):c.r,n=c.r.filter(r=>flags(r).length).length;
  box.innerHTML=`<h2 class="kg-title" tabindex="-1" id="kgTitle"><span aria-hidden="true">${c.icon}</span> <span>Step 2: Kitchen protocol for</span> <span>${esc(c.n)}</span></h2>
- <p class="kg-doc"><b>🩺 See a doctor:</b> ${esc(c.doctor)}</p>
+ <p class="kg-doc"><b>🩺 See a doctor:</b> ${esc(c.doctor)} <a class="underline font-semibold" href="#get-help">Get help now</a></p>
  <p class="kg-sum" aria-live="polite">${sel.size?`<span>${n} of ${c.r.length} remedies carry a caution for your selection.</span>${hide&&n?' <span>They are hidden.</span>':''}`:'<span>Choose any that apply in the safety check above to highlight your warnings.</span>'} <span>You do not need all of them: start with one or two.</span></p>
  <div class="kg-grid">${list.map(card).join('')||'<p class="kg-hint">Every remedy here carries a caution for your selection. Please speak to your doctor or dietitian.</p>'}</div>`;
 }
